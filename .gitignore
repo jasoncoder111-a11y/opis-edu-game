@@ -9,8 +9,24 @@ test-results/
 .env*
 !.env.example
 
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.coverage
+htmlcov/
+
 # 전처리 중간 산출물 (최종 정적 JSON은 public/data/에 둔다)
+# 쪽별 텍스트 캐시는 커밋하지 않는다 — data-src/의 PDF에서 다시 만든다 [기본값 적용, 변경 가능]
 scripts/preprocess/.cache/
 
-# 원본 OPIS 자료의 커밋 여부는 사용자 결정 전까지 보류 — 결정 후 아래 줄을 조정한다
-# data-src/
+# 소리 생성 중간 산출물 (원본 응답·후처리 전 파일). 승인된 최종 파일만 public/audio/에 커밋한다
+scripts/audio/.raw/
+scripts/audio/.work/
+
+# 원본 OPIS 자료(data-src/)는 공개 문서이므로 커밋한다 (결정됨 2026-12-16, 도메인 BR-41)
+# 단, 원본 DB·캐시·개인 파일은 data-src/에 두지 않는다
+data-src/**/*.db
+data-src/**/*.db-*
+data-src/**/*.sqlite

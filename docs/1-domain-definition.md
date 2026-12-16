@@ -4,9 +4,9 @@
 |---|---|
 | 문서 ID | DOC-1 (`docs/1-domain-definition.md`) |
 | 프로젝트 / 저장소 | opis-edu-game · https://github.com/jasoncoder111-a11y/opis-edu-game |
-| 버전 / 상태 | v0.3 · 사용자 제공 한수원 모델·추가 결정 반영(2026-12-16) |
+| 버전 / 상태 | v0.4 · 사망사고 원문 확인·기본값 반영, 기획 단계 완료(2026-12-16) |
 | 작성일 | 2026-12-16 (KST) |
-| 후속 문서 | 2-prd.md (v0.1 작성됨) |
+| 후속 문서 | 2-prd.md (v0.3), 3-architecture.md, 4-style-guide.md, 5-plan.md (v0.1) |
 | 독자 | 기획 검토자(사용자), Claude Code 에이전트(business-analyst, api-designer, backend-expert, frontend-expert, ui-designer, security-auditor, technical-writer, document-engineer) |
 
 > **이 문서를 읽는 Claude Code 에이전트에게**
@@ -22,13 +22,13 @@
 
 | 순번 | 파일 | 내용 | 상태 |
 |---|---|---|---|
-| 1 | `docs/1-domain-definition.md` | 도메인 정의서(본 문서): 용어, 엔터티, 규칙, 데이터 소스, 경계 | 초안 |
-| 2 | `docs/2-prd.md` | 게임 컨셉 비교 → 추천안 상세, 기능 요구(`FR-xx`, `NFR-xx`), 화면 흐름, 지표 | v0.1 |
-| 3 | `docs/3-architecture.md` (가칭) | AI Studio Build 런타임 구조, 저장소 구조, 데이터 파이프라인, API | 미정(TBD) |
-| 4 | `docs/4-style-guide.md` (가칭) | 모바일 우선 UI 스타일 가이드(develop-frontend 스킬이 필수 적용) | 미정(TBD) |
-| 5 | `docs/5-plan.md` | 번호 붙은 Task 목록, 각 Task의 "완료 조건" 체크박스, 테스트 커버리지 ≥90% | 예정 |
+| 1 | `docs/1-domain-definition.md` | 도메인 정의서(본 문서): 용어, 엔터티, 규칙, 데이터 소스, 경계 | v0.4 |
+| 2 | `docs/2-prd.md` | 게임 컨셉 비교 → 추천안 상세, 기능 요구(`FR-xx`, `NFR-xx`), 화면 흐름, 지표 | v0.3 |
+| 3 | `docs/3-architecture.md` | AI Studio Build 런타임 구조, 저장소 구조, 정적 JSON 스키마, 전처리 파이프라인, 저장소·테스트·보안 | v0.1 |
+| 4 | `docs/4-style-guide.md` | 모바일 우선 UI 스타일 가이드(`develop-feature` 스킬이 필수 적용) | v0.1 |
+| 5 | `docs/5-plan.md` | 번호 붙은 작업 목록, 각 작업의 "완료 조건" 체크박스, 레이어별 커버리지(90/80/70) | v0.1 |
 
-Claude Code 개발 스킬은 `docs/` 전체와 `docs/5-plan.md`의 Task 번호를 읽습니다. 저장소 구조는 `claude-setup/CLAUDE.md`에 정리된 **AI Studio 호환 단일 패키지 구조**(루트 `package.json` + `server.ts` + `src/`, `frontend/`·`backend/` 분리 없음)를 따릅니다(`OQ-01` 참조).
+Claude Code 개발 스킬은 `docs/` 전체와 `docs/5-plan.md`의 Task 번호를 읽습니다. 저장소 구조는 저장소 루트 `CLAUDE.md`에 정리된 **AI Studio 호환 단일 패키지 구조**(루트 `package.json` + `server.ts` + `src/`, `frontend/`·`backend/` 분리 없음)를 따릅니다(`OQ-01` 참조).
 
 ---
 
@@ -137,11 +137,16 @@ Claude Code 개발 스킬은 `docs/` 전체와 `docs/5-plan.md`의 Task 번호�
 | `GL-56` | 특성 숙련도 | Trait mastery / `traitMastery` | 플레이어의 특성별 진행 지표 |
 | `GL-57` | 플레이어 | Player / `player` | 게임 사용자(익명 또는 로그인) |
 | `GL-58` | 콘텐츠 검수 게이트 | Content review gate / `reviewGate` | 사건 데이터·시나리오가 게임에 들어가기 전 작성·자체점검과 교차검증 승인을 거치는 단계(`BR-40`) |
+| `GL-59` | 효과음 | Sound effect / `sfx` | 버튼 탭, 카드 공개처럼 짧은 화면 동작에 맞춰 나는 0.1~3초 길이의 소리. 정보는 항상 화면 표시와 함께 전달하고 소리만으로 전달하지 않는다(`BR-43`) |
+| `GL-60` | 배경음악 | Background music / `bgm` | 화면 구간(타이틀·메뉴, 브리핑·조사, 공개·성찰)에 깔리는 반복(loop) 연주곡. 보컬·내레이션 없음(`BR-42`) |
+| `GL-61` | 오디오 큐 | Audio cue / `audioCue` | 게임 이벤트(예: 교훈 카드 획득)와 소리 자산을 잇는 이름표. 코드에서는 큐 ID(`VO-17`)로만 소리를 부른다 |
+| `GL-62` | 라우드니스(LUFS) | Loudness / LUFS | 사람이 느끼는 음량을 재는 단위(EBU R128·ITU-R BS.1770). 소리 자산은 목표 라우드니스로 정규화한다(`docs/4-style-guide.md` 11절) |
+| `GL-63` | 청취 검수 | Listening review | 사람이 실제로 들어 보고 톤·불쾌감·경보음 유사성을 판단하는 검수. 소리 자산 승인에 필수(`BR-44`) |
 
 ### 3.4 안전문화 원칙·속성 체계 (결정됨 2026-12-16)
 
 **정본(authoritative)**: **사용자 제공 한수원 모델 (2026-12-16), INPO 12-012 기반**.
-- 원문 사본: `docs/ref-khnp-safety-culture-model.md` (사용자 파일 `ref/khnp-safety-culture-10-principles-40-attributes.md`와 동일).
+- 원문 사본: `docs/ref-khnp-safety-culture-model.md` (사용자가 2026-12-16 대화로 제공한 원문과 동일).
 - 아래 표의 한국어 문장·속성명·영문 병기는 모두 이 원문을 **그대로** 옮긴 것이다(띄어쓰기 포함). 다른 출처에서 도출한 번역·명칭은 쓰지 않는다.
 - 구조는 2단계: **SafetyCulturePrinciple(10)** → **SafetyCultureAttribute(40)** (`ENT-07`, `ENT-18`).
 - 코드 표기: 속성 코드는 사용자 원문 표기인 **`PA1` 형식(점 없음)** 으로 통일한다. 이전 초안의 `PA.1` 표기는 쓰지 않는다.
@@ -347,6 +352,8 @@ Claude Code 개발 스킬은 `docs/` 전체와 `docs/5-plan.md`의 Task 번호�
 | `ENT-17` | DatasetRelease(데이터셋 릴리스) | contentVersion, builtAt, sourceSnapshotDate, masterSetId(`opis_30yrs_list.csv`), counts, excludedIncidentIds[], checksum | 전처리 산출 | `BC-04` |
 | `ENT-18` | SafetyCultureAttribute(안전문화 속성) | attributeCode(`VO-11`, 예: QA2), principleCode, labelKo(속성명, 예: "불확실성 확인"), statementKo(속성 문장 원문), gameTier(`VO-14`), sourceCitation | 사용자 제공 한수원 모델 [사용자제공] | `BC-03` |
 | `ENT-19` | ExclusionRecord(제외 기록) | incidentId, reason(`FATALITY` 등), decidedBy, decidedAt | 큐레이터 | `BC-04` |
+| `ENT-20` | AudioCue(오디오 큐) | cueId(`VO-17`), kind(`VO-16`), triggerKo(재생 시점 설명), assetId, loop, defaultGainDb, visualPairKo(함께 보이는 화면 표시) | 설계(`docs/2-prd.md` FR-40·FR-41) | `BC-08` |
+| `ENT-21` | SoundAsset(소리 자산) | assetId, cueId, file(`public/audio/...`), format, bytes, durationMs, loop, loudnessLufs, truePeakDbtp, provider(`ElevenLabs`), endpoint, modelId, params{...}, prompt, generatedAt, licenseNote, reviewStatus(`VO-08`) | 로컬 생성 스크립트 산출(`DS-10`) + 청취 검수 | `BC-08` |
 
 ### 4.2 값 객체(열거형)
 
@@ -364,6 +371,8 @@ Claude Code 개발 스킬은 `docs/` 전체와 `docs/5-plan.md`의 Task 번호�
 | `VO-11` | AttributeCode | PA1~PA3, QA1~QA4, CO1~CO4, LA1~LA8, DM1~DM3, WE1~WE4, CL1~CL4, PI1~PI4, RC1~RC2, WP1~WP4 (40개, `3.4`). 표기: 원칙 코드 + 숫자, **점 없음** | [사용자제공] |
 | `VO-14` | GameTier | `CORE`(핵심 A), `SUPPORTING`(보조 B), `ORGANIZATIONAL`(조직·배경 C) — 설계 제안(`3.5`) | [가정] |
 | `VO-15` | ReviewerRole | `AUTHOR_SELF_CHECK`(Claude Code 작성·자체점검), `CROSS_CHECK_APPROVER`(기획 어시스턴트 독립 교차검증 승인), `OWNER_FINAL`(사용자 — 분쟁·정책 결정 최종 판단) | 결정됨 2026-12-16 |
+| `VO-16` | AudioKind | `SFX`(효과음), `BGM`(배경음악) | 설계 |
+| `VO-17` | AudioCueId | 효과음 `sfx.ui.tap`, `sfx.card.reveal`, `sfx.decision.select`, `sfx.feedback.insight`, `sfx.breakpoint.found`, `sfx.lesson.earned`, `sfx.radar.update` / 배경음악 `bgm.title`, `bgm.briefing`, `bgm.reveal` (초기 목록) | 설계 [기본값 적용, 변경 가능] |
 | `VO-12` | PracticeTag | `STAR`, `PEER_CHECK`, `THREE_WAY_COMM`, `PROCEDURE_USE`, `STOP_WHEN_UNSURE`, `REPORT`, `PRE_JOB_BRIEF` (초기 목록) | [가정] 업계 통용 도구, 정의 출처 추가 필요. 특성 점수에는 반영하지 않음 |
 | `VO-13` | ExclusionReason | `FATALITY`(사망사고; 이전 이름 `FATALITY_OR_INJURY`는 폐기 — 부상만 있는 사건은 제외하지 않음), `UNDER_INVESTIGATION`, `NO_SOURCE_DOC`(시나리오만 제외), `OTHER` | 설계 |
 | `VO-09` | ReviewGate | `G1_SOURCE`(출처·의미 검수), `G2_SCENARIO`(시나리오·교육 메시지), `G3_RELEASE`(데이터셋 릴리스) | 설계 — 사용자의 기존 H1~H4 게이트 방식을 참고한 제안 [가정] |
@@ -434,13 +443,14 @@ classDiagram
 |---|---|---|---|
 | `DS-01` | OPIS 원전사고·고장 검색 https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do | 서버 렌더링 HTML 표(페이지당 10건), 검색 파라미터: 시작/종료 일자(연·월·일), 호기 코드(`searchPwrStnUnitCd`), 사건명(`searchEventNm`). 상세는 팝업 `/accident/AccidentFailPresentDetailPop.do` | [검증] 2026-12-16. 열: 순번, 시설, 일자, 원전상태, 사건제목, 원자로 출력, 발전기 출력, 계통, 원인, 정지유형, 등급. 연도 필터 1997~2026 |
 | `DS-02` | OPIS 원전운전현황 검색 https://opis.kins.re.kr/operation/SearchNationNuclearOperationPresent.do | 서버 렌더링 HTML(전 세계 원전, 페이지 단위). 원전명 검색(`searchPlantNm`)으로 국내 호기 확인 | [검증] 열: 국가명, 원전명, 노형, 총용량, 순용량, 최초설계순용량(MWe), 원자로 공급자, 착공일, 운영허가일, 임계일, 상업운전일, 정지일, 운영 상태, 상세 정보. 국내 32개 호기 확인(부록 A) |
-| `DS-03` | **정본(master) 사건 집합** — 사용자 로컬: `opis_30yrs_list.csv` (결정됨 2026-12-16) | 읽기 전용 확인 | [사용자데이터] 472행, 사건일 1996-01-23 ~ 2025-09-19. 열: 순번, 시설, 발생일자, 원전 상태, 사건제목, 원자로출력(%), 발전기 출력(MWe), 계통, 원인, 정지 유형, 등급, 다운로드 완료 여부(완료 384 / 완료(HWP) 3 / 미등록 85) |
-| `DS-04` | 사용자 로컬: 원인별 폴더의 PDF/HWP(계측 결함, 기계 결함, 기타, 외부 영향, 인적 오류, 전기 결함) | 파일명 `YYYY-MM-DD_사건제목.pdf|hwp` | [사용자데이터] 6개 폴더 내 pdf/hwp 396개 집계(하위 폴더 구조는 미확인) |
+| `DS-03` | **정본(master) 사건 집합** — 사용자 로컬: `opis_30yrs_list.csv` (결정됨 2026-12-16). 저장소 사본: `data-src/opis/opis_30yrs_list.csv` | 읽기 전용 확인 | [사용자데이터] 472행, 사건일 1996-01-23 ~ 2025-09-19. 열: 순번, 시설, 발생일자, 원전 상태, 사건제목, 원자로출력(%), 발전기 출력(MWe), 계통, 원인, 정지 유형, 등급, 다운로드 완료 여부(완료 384 / 완료(HWP) 3 / 미등록 85) |
+| `DS-04` | 사용자 로컬: 원인별 폴더의 PDF/HWP(계측 결함, 기계 결함, 기타, 외부 영향, 인적 오류, 전기 결함). 저장소 사본: `data-src/opis/reports/<원인 폴더>/`(PDF 393 + HWP 3, `data-src/README.md`) | 파일명 `YYYY-MM-DD_사건제목.pdf|hwp` | [사용자데이터] 6개 폴더 내 pdf/hwp 396개 집계(하위 폴더 구조는 미확인) |
 | `DS-05` | 사용자 로컬: `cause_mapping.json` | 파일명(확장자 유무 2가지 키) → 원인 분류 | [사용자데이터] |
 | `DS-06` | 사용자 로컬: `opis_knowledge.db` (SQLite, 테이블 `incidents`, `diagrams`, FTS5 색인) | 읽기 전용 스키마 확인 | [사용자데이터] `incidents` 열: incident_id, seq, date, datetime_raw, year, era, facility, plant_name, unit, plant_type, plant_state, rx_power, gen_power, system_col, category, system_category, trip_type, ines_grade, title, pdf_filename, has_local_pdf, diagram_count, detected_tags_json, linked_diagrams_json, sections_json, qa_pairs_json, drill_scenario_json, self_quiz_json |
 | `DS-07` | 사용자 로컬 JSONL: `master_incidents_811.jsonl`(811줄), `educational_knowledge_base.jsonl`(818), `educational_graph_cot_v1.jsonl`(811), `distilled_diagram_graphs_v1.jsonl`(1,736), `metadata.jsonl`(저장소 루트, 72줄) | 키 이름만 확인 | [사용자데이터] 키 예: qa_pairs, drill_scenario, self_quiz, system_causal_graph, branching_decision_tree, nodes/edges. **내용의 정확성은 미검증** — AI 생성 가능성이 있어 게임 사실 출처로 바로 쓰지 않음(`BR-03`) |
 | `DS-08` | 안전문화 정의 | IAEA INSAG-4 정의(IAEA GNSSN 발표자료), 개개인의 자세 3요소(SNU Atomic Wiki "원자력 안전문화 구성요소") | [검증] 정의·3요소. 그 외 HU 도구(STAR 등)는 출처 추가 필요 |
 | `DS-09` | 안전문화 원칙·속성 체계(**정본**) | 사용자 제공 한수원 모델 (2026-12-16), INPO 12-012 기반 — `docs/ref-khnp-safety-culture-model.md` | [사용자제공] 10원칙·40속성(`3.4`). 배경: INPO 12-012(NRC 공개본), KHNP 2019 KNS 논문 |
+| `DS-10` | ElevenLabs 소리 생성 API(로컬 생성 전용) — Sound Effects `POST https://api.elevenlabs.io/v1/sound-generation`, Music `POST https://api.elevenlabs.io/v1/music` | 공식 문서 확인(2026-12-16): https://elevenlabs.io/docs/api-reference/text-to-sound-effects/convert, https://elevenlabs.io/docs/api-reference/music/compose, 이용 조건 https://elevenlabs.io/music-terms, https://help.elevenlabs.io/hc/en-us/articles/13313564601361 | [검증] 앱 런타임에서는 호출하지 않는다(`BR-45`). 생성물은 사실 자료가 아니라 표현 자산이다 |
 
 > **정본 결정(2026-12-16)**: 사건 정본은 `DS-03` CSV 472행(1996-01-23~2025-09-19)이다. 로컬 파일(396개)·`master_incidents_811.jsonl`·SQLite는 정본이 아니며, CSV 행과 매칭될 때만 원문·보조 자료로 쓴다(`BR-35`). CSV 이후 OPIS에 올라온 2026년 사건과 "(조사중)" 사건은 MVP 범위 밖이다. CSV 다운로드 상태: 완료(PDF) 384, 완료(HWP) 3, 미등록 85 → 원문이 없는 행은 시나리오로 만들지 않는다(`BR-37`).
 
@@ -501,7 +511,7 @@ classDiagram
 |---|---|
 | `BR-10` | **비선정성**: 폭발·공포 연출, 과장 수식어, 재난 영화식 연출을 쓰지 않는다. 결과 표현은 출처의 사실 수준을 넘지 않는다. |
 | `BR-11` | **실명 존중**: 실제 발전소·조직을 조롱하거나 비난하는 연출을 하지 않는다. 개인(운전원 등)을 특정하거나 실명을 쓰지 않는다. 초점은 개인 탓이 아니라 태도·시스템·문화다. |
-| `BR-12` | **사망사고 완전 제외(결정됨 2026-12-16; 같은 날 범위 조정 — 부상만 있는 사건은 포함 가능)**: 사망사고(인명 사망) 사건은 게임의 어떤 화면·모드·데이터셋(카드, 시나리오, 도감, 통계, 검색)에도 넣지 않는다. 전처리 단계에서 `ExclusionRecord`(`ENT-19`, 사유 `FATALITY`)로 기록하고 릴리스 JSON에서 뺀다. 제목 키워드(인명, 사망, 부상, 안전사고 등)로 후보를 뽑고 사람이 확정한다. CSV 기준 키워드 후보 7건 중 부상만 있는 2007-05-07(영광2 작업자 부상)은 **남기고**, 나머지 6건이 제외 후보 [사용자데이터] — 확정 목록은 `OQ-14`. |
+| `BR-12` | **사망사고 완전 제외(결정됨 2026-12-16; 같은 날 범위 조정 — 부상만 있는 사건은 포함 가능)**: 사망사고(인명 사망) 사건은 게임의 어떤 화면·모드·데이터셋(카드, 시나리오, 도감, 통계, 검색)에도 넣지 않는다. 전처리 단계에서 `ExclusionRecord`(`ENT-19`, 사유 `FATALITY`)로 기록하고 릴리스 JSON에서 뺀다. 제목 키워드(인명, 사망, 부상, 안전사고 등)와 원문 전체 검색("사망", "별표 1.7")으로 후보를 뽑고 원문으로 확정한다. 확정 제외 5건: 2014-01-06 한빛5, 2014-09-27 월성3, 2017-08-31 신고리1, 2007-03-31 영광3(사망 확인), 2016-07-25 한울5(원문 없음, 보수적 제외 [기본값 적용, 변경 가능]). 유지: 2007-05-07 영광2, 2019-03-08 한울6(부상만). 근거 쪽수는 `OQ-14`. | 
 | `BR-13` | **가상 요소 표시**: 시나리오 선택지 중 실제 사건에 없던 가상 분기는 isFictional=true로 두고 화면에 "가상 상황"으로 구분한다. 실제 경과(`GL-55`)와 섞지 않는다. |
 | `BR-14` | **원칙·속성 연결 근거**: 사건-원칙·속성 연결(`ENT-08`)은 원문 근거(인용·쪽)와 근거 설명이 있어야 승인된다. 원인이 "기계 결함"이어도 특성 연결은 가능하지만(예: 이상 징후 보고) 근거가 필수다. |
 | `BR-15` | **정답 강요 금지**: 피드백은 "왜 이 태도가 안전에 도움이 되는가"를 설명하며, 실제 종사자를 깎아내리는 정답/오답 표현을 피한다. |
@@ -533,6 +543,16 @@ classDiagram
 | `BR-38` | **특성 체계 고정**: 사건-원칙·속성 연결과 선택지 효과는 `VO-10`/`VO-11` 코드만 쓰고, 원칙·속성 문구는 사용자 제공 한수원 모델 원문과 글자 단위로 일치해야 한다(데이터 테스트). 실천 태그(`VO-12`)는 표시·필터용이며 점수 계산에 쓰지 않는다. |
 | `BR-34` | 비밀값(예: GCP 서비스 계정 키)은 저장소에 절대 커밋하지 않는다. (참고: 기존 opis-assets 루트에 키 파일이 있음 — 새 저장소로 복사 금지) |
 
+### 6.5 소리(효과음·배경음악)
+
+| ID | 규칙 |
+|---|---|
+| `BR-42` | **차분한 톤, 경보음 모방 금지**: 소리는 차분하고 절제된 교육용 톤으로 만든다. 다음은 쓰지 않는다: 사이렌·클랙슨·경보 혼, 주제어실 경보(annunciator)나 비상 대피 신호처럼 들리는 반복 비프·고음 경고음, 폭발·굉음·붕괴음, 비명·심장박동 같은 공포 연출, 실제 경보로 착각할 수 있는 소리. 사건과 연결된 장면(브리핑·공개)에서는 사건을 소리로 재현하지 않는다(물 소리, 기계 파손음 등으로 사고 장면을 묘사하지 않음, `BR-10`·`BR-12`). MVP에는 보컬·내레이션을 넣지 않는다 [기본값 적용, 변경 가능]. |
+| `BR-43` | **소리만으로 정보 전달 금지**: 모든 효과음은 같은 의미의 화면 표시(텍스트·아이콘·움직임)와 함께 나온다. 소리를 꺼도 게임 진행과 이해에 지장이 없어야 한다(WCAG 1.3.3). |
+| `BR-44` | **소리 자산 승인 흐름**: `BR-40` 흐름에 **사람 청취 검수**를 더한다. ① Claude Code가 생성·자동 점검(길이, 용량, 라우드니스, 피크, 무음·클리핑, 프롬프트 금지어)하고 `AUTHOR_SELF_CHECK` 기록 → ② 기획 어시스턴트가 프롬프트·매니페스트·규칙(`BR-42`) 교차검증(`CROSS_CHECK_APPROVER`) → ③ **사용자가 직접 들어 보고 승인(`OWNER_FINAL`, 청취 검수 `GL-63`)**. AI 역할은 소리를 실제로 듣지 못하므로 ③은 생략할 수 없다. 승인(`APPROVED`)된 자산만 `public/audio/manifest.json`에 들어간다. |
+| `BR-45` | **ElevenLabs는 로컬 전처리 전용**: 소리 생성은 사용자 PC의 로컬 스크립트에서만 한다(Gemini 초안과 같은 원칙, `BR-21`). 앱(클라이언트·서버)은 런타임에 ElevenLabs를 호출하지 않는다. `ELEVENLABS_API_KEY`는 로컬 `.env.local`에만 두고 AI Studio Secrets·클라이언트 번들·저장소에 넣지 않는다(`BR-23`, `BR-34`). |
+| `BR-46` | **이용 조건 기록**: 각 소리 자산에는 생성 시점의 제공자·모델·플랜 확인 결과와 이용 조건 메모(licenseNote)를 남긴다. 무료 플랜 생성물은 상업적 이용이 안 되고 출처 표기가 필요하며, Music API는 유료 플랜에서만 제공된다(`DS-10` 출처). 저장소의 소리 파일은 재사용 허락 대상이 아님을 `public/audio/NOTICE.md`에 밝힌다(음원 라이브러리 배포 금지 조항 대응, `OQ-16`). |
+
 ---
 
 ## 7. 경계 컨텍스트(Bounded Contexts)
@@ -546,6 +566,7 @@ classDiagram
 | `BC-05` | 게임 플레이 (Gameplay) | 시나리오 진행, 선택 처리, 피드백·실제 경과 공개 | `ENT-15` (+읽기: `ENT-10`~`ENT-12`) | 앱 프런트엔드(+서버) |
 | `BC-06` | 플레이어 진행 (Player Progress) | 프로필, 특성 숙련도, 기록 저장 | `ENT-14`, `ENT-16` | **브라우저 기기 내 저장만**(localStorage/IndexedDB, `BR-36`) |
 | `BC-07` | AI 보조 (AI Assist, 선택) | Gemini 호출, 검증기, 출력 표시 | — | 앱 서버(Node) 또는 로컬 전처리 |
+| `BC-08` | 사운드 (Audio Assets) | 오디오 큐 정의, 로컬 생성(ElevenLabs), 청취 검수, 재생 | `ENT-20`, `ENT-21` | 로컬 생성 스크립트 + 브라우저 재생 |
 
 컨텍스트 지도:
 
@@ -574,7 +595,7 @@ PRD·아키텍처 문서에서 상세화하되, 도메인 결정에 영향을 �
 - 위 문서에서 파일 크기·저장소 크기 제한은 확인하지 못했다 → 정적 JSON 데이터셋 크기 상한은 [가정]으로 두고 측정 후 결정(`OQ-09`).
 - 모바일 우선: 사건 카드·판단 지점은 한 화면(세로 스크롤 최소) 단위로 쪼갤 수 있게 엔터티를 작게 유지한다(`ENT-11` 단위가 화면 1장).
 - 오프라인 친화: 정적 JSON 탑재와 기기 내 진행도 저장(`BR-36`)이므로 핵심 플레이는 서버 API 없이 동작한다. 서버(`server.ts`)는 정적 서빙과 선택적 기능에만 쓴다.
-- 저장소 구조: `claude-setup/CLAUDE.md`의 단일 패키지 구조(`public/data/`에 정적 JSON, `scripts/preprocess/`에 로컬 전처리)를 따른다.
+- 저장소 구조: 저장소 루트 `CLAUDE.md`와 `docs/3-architecture.md` 3절의 단일 패키지 구조(`public/data/`에 정적 JSON, `public/audio/`에 소리, `content/`에 콘텐츠 소스, `data-src/`에 원천 자료, `scripts/preprocess/`·`scripts/audio/`에 로컬 스크립트)를 따른다.
 
 ---
 
@@ -589,6 +610,7 @@ PRD·아키텍처 문서에서 상세화하되, 도메인 결정에 영향을 �
 | `ASM-05` | 국내 노형 모델(OPR1000/APR1400/CANDU-6 등)은 별도 출처로 확정한다 | 사업자·KINS 자료 |
 | `ASM-06` | 초기 MVP는 20~40개 사건 수준의 큐레이션으로 시작한다 [예시] | PRD에서 결정(2-prd `FR` 참조) |
 | `ASM-07` | 한수원 모델의 원칙·속성 구성은 2019 KNS 논문 시점 기준이며 이후 개정이 없었다 | 한수원 공개 자료 또는 사용자 확인 |
+| `ASM-08` | 이 게임은 판매·광고 등 수익화를 하지 않는 교육용이므로 Music Terms의 "Studio Game"(수익화된 공개 게임)에 해당하지 않는다 | 사용자 확인, https://elevenlabs.io/music-terms 4.8절 |
 
 ---
 
@@ -596,21 +618,22 @@ PRD·아키텍처 문서에서 상세화하되, 도메인 결정에 영향을 �
 
 | ID | 질문 |
 |---|---|
-| `OQ-01` | **[잠정 해소 2026-12-16]** `claude-setup/CLAUDE.md`가 AI Studio 호환 단일 패키지 구조(`frontend/`·`backend/` 분리 없음, 개발 스킬 `develop-feature`)로 정리했다. 첫 Import 후 AI Studio가 바꾼 구조를 pull해서 확인하는 절차가 남아 있다. (원래 질문) **frontend/backend 분리 vs AI Studio 단일 앱**: Claude Code 스킬은 `frontend/`, `backend/` 디렉토리를 전제하지만, AI Studio Build는 하나의 React+Node 앱으로 실행되고 GitHub 가져오기 후 첫 동기화에서 코드를 자기 런타임에 맞게 바꾼다(force push 필요). 선택지: (a) 루트 package.json 하나에 `frontend/`(Vite React) + `backend/`(Node 서버가 빌드된 프런트를 서빙)를 두는 모노레포를 만들고 AI Studio가 그대로 인식하는지 시험, (b) AI Studio 기본 구조를 따르고 스킬의 디렉토리 규칙을 수정, (c) 초기엔 서버가 거의 없는 정적 앱으로 가서 `backend/`를 최소화. **첫 Task로 "빈 골격을 import해 보고 구조가 유지되는지 확인"하는 스파이크를 권장**. |
+| `OQ-01` | **[잠정 해소 2026-12-16]** 저장소 루트 `CLAUDE.md`가 AI Studio 호환 단일 패키지 구조(`frontend/`·`backend/` 분리 없음, 개발 스킬 `develop-feature`)로 정리했다. 첫 Import 후 AI Studio가 바꾼 구조를 pull해서 확인하는 절차가 남아 있다. (원래 질문) **frontend/backend 분리 vs AI Studio 단일 앱**: Claude Code 스킬은 `frontend/`, `backend/` 디렉토리를 전제하지만, AI Studio Build는 하나의 React+Node 앱으로 실행되고 GitHub 가져오기 후 첫 동기화에서 코드를 자기 런타임에 맞게 바꾼다(force push 필요). 선택지: (a) 루트 package.json 하나에 `frontend/`(Vite React) + `backend/`(Node 서버가 빌드된 프런트를 서빙)를 두는 모노레포를 만들고 AI Studio가 그대로 인식하는지 시험, (b) AI Studio 기본 구조를 따르고 스킬의 디렉토리 규칙을 수정, (c) 초기엔 서버가 거의 없는 정적 앱으로 가서 `backend/`를 최소화. **첫 Task로 "빈 골격을 import해 보고 구조가 유지되는지 확인"하는 스파이크를 권장**. |
 | `OQ-02` | **[결정됨 2026-12-16] 발전소 직원·신입사원(`SH-02`).** (원래 질문) 1순위 타깃은 누구인가요? (원전 종사자·신입 / 전공 학생 / 일반 시민·청소년) — 난이도, 용어 수준, 계통 설명 깊이가 달라집니다. |
 | `OQ-03` | **[결정됨 2026-12-16] `opis_30yrs_list.csv` 472행이 정본(`BR-35`).** 나머지는 정본 아님. (원래 질문) 기준 사건 집합: CSV 472건, 로컬 파일 396개, master_incidents 811건 중 무엇이 정본인가요? 811건은 어떤 범위인가요? |
-| `OQ-04` | 사건별 OPIS 직접 링크(상세 팝업 식별자)를 확보할 수 있나요? 없으면 "목록 URL + 일자·제목 검색 안내"로 출처를 표시합니다. |
-| `OQ-05` | **[부분 결정됨 2026-12-16] OPIS 보고서 PDF는 공개 자료이며 공개 저장소에 커밋해도 된다(`BR-41`).** 보고서 속 도면·사진을 게임 화면에 쓸지는 아직 정하지 않았습니다. (원래 질문) KINS OPIS 자료의 인용·요약·도면 이미지 사용 범위를 어떻게 할까요? |
+| `OQ-04` | **[기본값 적용, 변경 가능]** MVP 출처 표시는 "OPIS 목록 URL + 일자·호기·제목 검색 안내"로 한다(`FM-12`). 상세 팝업 식별자는 확보되면 `detailPopupId`로 추가한다. (원래 질문) 사건별 OPIS 직접 링크(상세 팝업 식별자)를 확보할 수 있나요? | 
+| `OQ-05` | **[부분 결정됨 2026-12-16] OPIS 보고서 PDF는 공개 자료이며 공개 저장소에 커밋해도 된다(`BR-41`).** 보고서 속 도면·사진은 **MVP 게임 화면에 쓰지 않는다 [기본값 적용, 변경 가능]**(텍스트 인용 + 원문 링크만). (원래 질문) KINS OPIS 자료의 인용·요약·도면 이미지 사용 범위를 어떻게 할까요? | 
 | `OQ-06` | **[결정됨 2026-12-16] 한수원 원자력안전문화 모델(INPO 12-012 기반, 10개 원칙·40개 속성, `3.4`).** (원래 질문) 안전문화 특성의 기준 체계를 무엇으로 할까요? (INSAG-4 3요소만 / IAEA GSR Part 2·안전문화 특성 / KINS 안전문화 체계 / 업계 HU 도구 STAR·동료 확인 포함) 원문 출처를 지정해 주시면 `ENT-07`을 확정합니다. |
-| `OQ-07` | 명칭 별칭(영광→한빛, 울진→한울, 신고리3·4→새울1·2 등)의 공식 근거 자료를 함께 확인할까요? |
+| `OQ-07` | **[기본값 적용, 변경 가능]** 별칭표(`content/aliases.yaml`)의 각 항목에 근거(보고서 쪽 또는 공개 자료 URL)를 필수로 두고, 근거가 없는 별칭은 빌드에서 실패시킨다(`BR-08`). 공식 근거 자료 조사는 `docs/5-plan.md` 작업 8에서 한다. (원래 질문) 명칭 별칭의 공식 근거 자료를 함께 확인할까요? | 
 | `OQ-08` | **[결정됨 2026-12-16] 로그인 없음, 기기 내 저장만(`BR-36`). MVP에서 Firebase Auth/Firestore 미사용.** (원래 질문) 로그인·진행도 저장: 익명 로컬 저장으로 시작할지, AI Studio의 Firebase Auth(Google 로그인)+Firestore를 처음부터 쓸지? |
-| `OQ-09` | 정적 데이터셋 크기 상한과 이미지 포함 여부(AI Studio 파일 제한 미확인). |
+| `OQ-09` | **[기본값 적용, 변경 가능]** 초기 로딩 JSON 합계 300KB(gzip) 이하, 시나리오 파일 1개 50KB 이하, 이미지 없음(`NFR-04`, `OQ-05`). PDF 약 360MB(로컬 확인 기준 추정)를 저장소에 넣은 뒤 AI Studio Import·pull이 되는지는 `docs/5-plan.md` 작업 1(골격 Import 검증)에서 확인한다. (원래 질문) 정적 데이터셋 크기 상한과 이미지 포함 여부. | 
 | `OQ-10` | **[결정됨 2026-12-16] Claude Code 작성·자체점검 → 기획 어시스턴트 독립 교차검증 승인(`BR-40`).** (원래 질문) 콘텐츠 검수 게이트를 기존 영상 제작 파이프라인의 H1~H4처럼 운영할까요? 누가 승인자인가요? |
 | `OQ-11` | **[결정됨 2026-12-16] 게임에서 완전히 제외(`BR-12`).** (원래 질문) 인명 사고 사건(`BR-12`)은 게임에서 완전히 제외할까요, 별도 추모·교훈 형식으로 다룰까요? |
 | `OQ-13` | **[결정됨 2026-12-16] 사용자 제공 한수원 모델(10원칙·40속성, `docs/ref-khnp-safety-culture-model.md`)의 한국어 원문을 그대로 쓴다(`3.4`).** (원래 질문) 한수원 안전문화 모델의 공식 한국어 원칙·속성 명칭과 정의 문구를 제공해 주실 수 있나요? |
-| `OQ-14` | **[부분 결정됨 2026-12-16] 부상만 있는 사건은 포함 가능 — 2007-05-07 영광2 작업자 부상은 남긴다. 사망사고만 제외(`BR-12`).** 제외 후보 6건(제목 기준): 2019-03-08 한울6 계획예방정비 중 원자로건물 작업자 안전사고 발생, 2017-08-31 신고리1 순환수 거품제거장치 작업 중 작업자 사망, 2016-07-25 한울5 현장직무교육 직원 인명사고 발생, 2014-09-27 월성3 계획예방정비 중 취수구 잠수작업자 인명사고 발생, 2014-01-06 계획예방정비 중 방수로 작업자 인명사건 발생, 2007-03-31 영광3 해수위 급상승으로 직원 사망사고 발생. 제목만으로 사망 여부가 불분명한 건("안전사고", "인명사고/사건")은 원문으로 확인이 필요합니다. 제목에 드러나지 않은 사망사고가 있는지도 확인이 필요합니다. |
-| `OQ-15` | 속성 게임 적용 등급(`3.5`)과 조직·배경(C) 속성을 MVP 점수에서 빼는 안(`BR-39`)에 동의하나요? |
-| `OQ-12` | 기존 opis-assets의 Python 파이프라인(SQLite, JSONL)을 전처리 도구로 재사용할지, 새 저장소에 Node/TS 전처리 스크립트를 둘지? (앱 런타임은 Node지만 전처리는 로컬이라 Python도 가능) |
+| `OQ-14` | **[결정됨 2026-12-16, 원문 확인 완료 — 1건은 [기본값 적용, 변경 가능]]** 부상만 있는 사건은 남기고 사망사고만 제외한다(`BR-12`). 제목 키워드 후보 7건의 원문(보고서 PDF) 확인 결과는 다음과 같다(읽기 전용, 사용자 로컬 PDF를 `pdftotext`로 확인). ① **2014-01-06 한빛5 "계획예방정비 중 방수로 작업자 인명사건 발생" → 제외(사망)**: 보고서 p.2 요약 "방수로 작업자(2인)가 사망하는 인명사고", p.3 개요에 보고규정 별표 1.7 "사망사고 발생". ② **2014-09-27 월성3 "계획예방정비 중 취수구 잠수작업자 인명사고 발생" → 제외(사망)**: p.2 요약, p.3 "잠수원(1인)이 사망하는 인명사고"와 별표 1.7 "사망사고 발생", p.5 3.2.2항(추정 사망 원인). ③ **2019-03-08 한울6 "계획예방정비 중 원자로건물 작업자 안전사고 발생" → 유지(부상)**: p.2, p.3 시간대별 경위 "22:10 원자로건물 작업자 부상(왼쪽 새끼손가락 2마디 절단)", p.4. 사망 기술 없음. ④ **2016-07-25 한울5 "현장직무교육 직원 인명사고 발생" → 제외 [기본값 적용, 변경 가능]**: CSV 원문 상태가 "미등록"이라 원문 PDF가 없어 사망 여부를 확인할 수 없다. 사망 가능성을 배제할 수 없으므로 보수적으로 제외하고, 원문이 확보돼 부상만 있는 사건으로 확인되면 되돌린다(원문이 없어 어차피 시나리오 대상은 아님, `BR-37`). ⑤ **2017-08-31 신고리1 "순환수 거품제거장치 작업 중 작업자 사망" → 제외(제목에 사망 명시)**. ⑥ **2007-03-31 영광3 "해수위 급상승으로 직원 사망사고 발생" → 제외(제목에 사망 명시)**. ⑦ **2007-05-07 영광2 작업자 부상 → 유지**(사용자 결정). 확정 제외 목록: 2014-01-06, 2014-09-27, 2017-08-31, 2007-03-31(이상 사망 확인), 2016-07-25([기본값 적용, 변경 가능]). 참고: 보고서의 "보고규정 별표 1.7 사망사고 발생" 문구는 사망사고 판별에 쓸 수 있는 원문 표지다. 제목에 드러나지 않은 사망사고가 있는지는 텍스트 추출(CP-05) 후 원문 전체에서 "사망" 키워드를 검색해 다시 확인한다(`docs/5-plan.md` 작업 11). | 
+| `OQ-15` | **[기본값 적용, 변경 가능]** 속성 게임 적용 등급(`3.5`)을 그대로 쓰고, 조직·배경(C) 속성은 MVP 점수에서 뺀다(`BR-39`). (원래 질문) 이 안에 동의하나요? | 
+| `OQ-16` | ElevenLabs **플랜과 이용 자격**을 확인해 주세요. Music Terms(2026-10-09 갱신)에 따르면 Starter~Pro 플랜은 "개인 사용 전용(For Individual Use Only)"이고, 조직 명의 사용은 Scale(10인 미만)·Business(50인 미만)·Enterprise가 필요합니다. 무료 플랜은 상업적 이용 불가·출처 표기 필요, Music API 미제공입니다. 이 게임을 개인 프로젝트로 만드는지, 소속 기관 업무로 만드는지에 따라 필요한 플랜이 달라집니다. 현재 저장된 키는 권한이 제한돼 플랜을 조회할 수 없었습니다. **[기본값 적용, 변경 가능]**: 개인 유료 플랜(Starter 이상)에서 생성한다고 가정하고 매니페스트에 플랜을 기록한다. |
+| `OQ-12` | **[결정됨 2026-12-16] 전처리는 Python으로 한다(`docs/3-architecture.md`).** 기존 opis-assets의 Python 자산 중 PDF 텍스트 추출·호기명 정규화 같은 **추출 로직만** 참고·이식하고, 기존 SQLite·JSONL의 AI 생성 요약·QA는 정본으로 쓰지 않는다(`BR-03`). 전처리 코드는 `scripts/preprocess/`(pytest, 커버리지 90%)에 두고 앱 런타임은 Node 그대로다. | 
 
 ---
 
@@ -619,8 +642,9 @@ PRD·아키텍처 문서에서 상세화하되, 도메인 결정에 영향을 �
 | 버전 | 날짜 | 변경 |
 |---|---|---|
 | v0.1 | 2026-12-16 | 초안 작성 |
-| v0.2 | 2026-12-16 | 사용자 결정 반영: 1순위 플레이어 = 발전소 직원·신입사원(`SH-02`, `OQ-02`); 정본 사건 집합 = CSV 472행(`DS-03`, `BR-35`, `BR-37`, `OQ-03`); 로그인 없는 기기 내 저장(`ENT-14`, `BC-06`, `BR-36`, `OQ-08`); 인명사고 완전 제외(`BR-12` 개정, `ENT-19`, `VO-13`, `OQ-11`, `OQ-14`); 특성 체계 = 한수원 모델/INPO 12-012(`3.4`, `GL-39`·`GL-41`~`GL-43`, `ENT-07`·`ENT-18`, `VO-10`~`VO-12`, `BR-38`, `DS-09`, `OQ-06`, `OQ-13`); 저장소 구조를 `claude-setup/CLAUDE.md` 단일 패키지 구조에 맞춤(`OQ-01` 잠정 해소) |
+| v0.2 | 2026-12-16 | 사용자 결정 반영: 1순위 플레이어 = 발전소 직원·신입사원(`SH-02`, `OQ-02`); 정본 사건 집합 = CSV 472행(`DS-03`, `BR-35`, `BR-37`, `OQ-03`); 로그인 없는 기기 내 저장(`ENT-14`, `BC-06`, `BR-36`, `OQ-08`); 인명사고 완전 제외(`BR-12` 개정, `ENT-19`, `VO-13`, `OQ-11`, `OQ-14`); 특성 체계 = 한수원 모델/INPO 12-012(`3.4`, `GL-39`·`GL-41`~`GL-43`, `ENT-07`·`ENT-18`, `VO-10`~`VO-12`, `BR-38`, `DS-09`, `OQ-06`, `OQ-13`); 저장소 구조를 단일 패키지 구조(당시 `claude-setup/CLAUDE.md`, 현재 저장소 루트 `CLAUDE.md`)에 맞춤(`OQ-01` 잠정 해소) |
 
+| v0.4 | 2026-12-16 | 사망사고 후보 원문 확인 결과 반영(`OQ-14` 결정, `BR-12` 확정 목록·쪽수 근거, 2016-07-25는 원문 없음으로 보수적 제외 [기본값 적용, 변경 가능]); `OQ-12` 결정(전처리 Python); `OQ-04`·`OQ-05`(도면 미사용)·`OQ-07`·`OQ-09`·`OQ-15` 기본값 적용; 후속 문서 `docs/3-architecture.md`, `docs/4-style-guide.md`, `docs/5-plan.md` 작성; **소리(ElevenLabs 효과음·배경음악) 추가**: `GL-59`~`GL-63`, `ENT-20`·`ENT-21`, `VO-16`·`VO-17`, `DS-10`, `BR-42`~`BR-46`(6.5절), `BC-08`, `ASM-08`, `OQ-16` |
 | v0.3 | 2026-12-16 | (a) 사용자 제공 한수원 모델(10원칙·40속성)로 안전문화 체계 교체: 번역 제안 한국어 명칭 삭제, 원문 문구 그대로 반영(`3.4`); 2단계 SafetyCulturePrinciple(`ENT-07`) → SafetyCultureAttribute(`ENT-18`)로 이름 변경(ID 유지), 코드 표기 `PA1` 형식으로 통일; 속성 게임 적용 등급 추가(`3.5`, `GL-44`, `VO-14`, `BR-39`, `OQ-15`); `DS-09` 정본 교체; `OQ-13` 결정됨; 원문 사본 `docs/ref-khnp-safety-culture-model.md`. (b) 추가 결정: OPIS PDF 공개 저장소 커밋 허용(`BR-32` 개정, `BR-41`, `FM-13`, `OQ-05` 부분 결정); 부상만 있는 사건은 제외하지 않음, 2007-05-07 유지(`BR-12` 범위 조정, `VO-13` `FATALITY`, `OQ-14`); 콘텐츠 승인 흐름 = Claude Code 작성·자체점검 → 기획 어시스턴트 교차검증 승인(`BR-40`, `ENT-13`, `VO-15`, `GL-45`, `OQ-10` 결정) |
 
 ## 부록 A. 국내 원전 호기 기본정보 [검증: OPIS 원전운전현황, 원전명 검색 KORI/HANBIT/HANUL/WOLSONG/SAEUL, 2026-12-16]

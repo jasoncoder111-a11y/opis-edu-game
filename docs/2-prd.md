@@ -3,15 +3,15 @@
 | 항목 | 값 |
 |---|---|
 | 문서 ID | DOC-2 (`docs/2-prd.md`) |
-| 버전 / 상태 | v0.2 · 사용자 제공 한수원 모델·추가 결정 반영(2026-12-16) |
+| 버전 / 상태 | v0.3 · 기본값·아키텍처·소리 요구 반영, 기획 단계 완료(2026-12-16) |
 | 작성일 | 2026-12-16 (KST) |
-| 선행 문서 | `docs/1-domain-definition.md` v0.3 (이하 "도메인 문서"), `docs/ref-khnp-safety-culture-model.md`(사용자 제공 한수원 모델 원문) |
-| 후속 문서 | `docs/3-architecture.md`(가칭), `docs/4-style-guide.md`(가칭), `docs/5-plan.md` |
+| 선행 문서 | `docs/1-domain-definition.md` v0.4 (이하 "도메인 문서"), `docs/ref-khnp-safety-culture-model.md`(사용자 제공 한수원 모델 원문) |
+| 후속 문서 | `docs/3-architecture.md`, `docs/4-style-guide.md`, `docs/5-plan.md` (모두 v0.1) |
 | 저장소 | https://github.com/jasoncoder111-a11y/opis-edu-game (공개) |
 
 > **Claude Code 에이전트에게**
 > - 요구사항 ID: 기능 `FR-xx`, 비기능 `NFR-xx`, 콘텐츠 파이프라인 `CP-xx`, AI 가드레일 `AI-xx`, 화면 `SCR-xx`, 지표 `KPI-xx`, 위험 `RSK-xx`, 마일스톤 `MS-x`, 열린 질문 `PQ-xx`. **안정 ID**이며 `docs/5-plan.md` Task의 "근거" 칸에서 인용합니다.
-> - 도메인 ID(`ENT-`, `BR-`, `GL-`, `VO-` 등)는 도메인 문서의 정의를 따릅니다. 이 문서와 도메인 문서가 충돌하면 도메인 문서가 우선이고, 사용자 결정이 최우선입니다(`claude-setup/CLAUDE.md` `1장).
+> - 도메인 ID(`ENT-`, `BR-`, `GL-`, `VO-` 등)는 도메인 문서의 정의를 따릅니다. 이 문서와 도메인 문서가 충돌하면 도메인 문서가 우선이고, 사용자 결정이 최우선입니다(`CLAUDE.md` 1장).
 > - 표시: **[가정]** = 확인되지 않은 설계 가정, **[예시]** = 설명용, **[검증]** = 출처 확인됨. 사건 사실은 절대 만들어 넣지 않습니다(`BR-01`).
 
 ---
@@ -161,12 +161,24 @@ flowchart LR
 
 | ID | 기능 | 설명 / 수용 기준 | 우선 | 근거 |
 |---|---|---|---|---|
-| FR-30 | 기기 내 진행도 저장 | localStorage(작은 설정) + IndexedDB(기록). 스키마 버전, 손상 시 안전 초기화. 서버 전송 없음 | MVP | `BR-36`, `ENT-14`~`ENT-16` |
+| FR-30 | 기기 내 진행도 저장 | localStorage 단일 키(설정·소리 설정·기록, 스키마 버전) [기본값 적용, 변경 가능]. 기록이 커지면 IndexedDB로 옮긴다(`docs/3-architecture.md` 6절). 손상 시 안전 초기화. 서버 전송 없음 | MVP | `BR-36`, `ENT-14`~`ENT-16` |
 | FR-31 | 진행도 내보내기·가져오기·초기화 | JSON 파일로 내보내기/가져오기(기기 변경 대비), 초기화 확인 대화상자 | MVP | `BR-36` |
 | FR-32 | 콘텐츠 오류 신고 | 카드마다 "오류 신고" → 미리 채운 GitHub 이슈 링크 또는 메일 링크(서버 없음). 전송 내용: incidentId, contentVersion | MVP | `BR-01` |
 | FR-33 | 데이터 버전 표시 | 설정/정보 화면에 contentVersion, sourceSnapshotDate, 출처 목록 | MVP | `ENT-17`, `BR-31` |
 | FR-34 | 접근성 설정 | 글자 크기, 움직임 줄이기(`prefers-reduced-motion` 기본 반영), 고대비 | MVP | `NFR-05` |
 | FR-35 | 안내·면책 | 첫 실행 시: 교육 보조 자료이며 공식 문서가 아님, 데이터 출처, 기기 내 저장 안내 | MVP | `OOS-02` |
+
+### 5.4 소리(효과음·배경음악)
+
+소리는 ElevenLabs API로 **로컬에서 미리 생성**해 정적 파일로 탑재한다(도메인 `BR-45`). 큐 ID는 도메인 `VO-17`.
+
+| ID | 기능 | 설명 / 수용 기준 | 우선 | 근거 |
+|---|---|---|---|---|
+| FR-40 | 효과음 큐 세트 | 7개 큐: UI 탭(`sfx.ui.tap`), 카드 공개(`sfx.card.reveal`), 판단 선택(`sfx.decision.select`), 깨달음·적절한 판단 피드백(`sfx.feedback.insight`), 브레이크포인트 발견(`sfx.breakpoint.found`), 교훈 카드 획득(`sfx.lesson.earned`), 레이더 갱신(`sfx.radar.update`). 각 큐는 같은 의미의 화면 표시와 함께 재생(`BR-43`). "오답" 효과음은 두지 않는다(`BR-15`) | MVP | `ENT-20`, `BR-42` |
+| FR-41 | 배경음악 | 3곡: 타이틀·메뉴(`bgm.title`), 브리핑·조사(`bgm.briefing`, 브리핑~브레이크포인트), 공개·성찰(`bgm.reveal`, 실제 기록 공개~결과). 끊김 없는 반복(loop), 구간 전환 시 1초 이내 교차 페이드. 보컬·내레이션 없음 | MVP | `ENT-21`, `BR-42` |
+| FR-42 | 소리 설정 | 설정 화면(SCR-11)과 온보딩(SCR-01) 마지막 장에 전체 소리 켜기/끄기, 효과음 볼륨, 배경음악 볼륨(각각 0~100%). 기본값: 전체 켬, 효과음 60%, 배경음악 30% [기본값 적용, 변경 가능]. 기기 내 저장(FR-30) | MVP | `BR-36`, NFR-15 |
+| FR-43 | 음소거 바로가기 | 플레이 화면 상단에 음소거 버튼(44×44px, 상태를 아이콘+텍스트 레이블로 표시) | MVP | NFR-17 |
+
 
 ---
 
@@ -186,7 +198,7 @@ flowchart LR
 | SCR-08 | 결과·보상 | 획득 교훈 카드, 원칙 레이더 변화, 다음 추천 | FR-07, FR-18 |
 | SCR-09 | 도감 | 원칙 탭 × 속성 그리드, 속성 상세(원문 문장) | FR-17, FR-22 |
 | SCR-10 | 아카이브 | 필터 시트, 사건 리스트(가상 스크롤), 사건 상세 | FR-19 |
-| SCR-11 | 설정·정보 | 접근성, 내보내기/가져오기/초기화, 데이터 버전·출처 | FR-30~FR-35 |
+| SCR-11 | 설정·정보 | 접근성, 소리(전체·효과음·배경음악), 내보내기/가져오기/초기화, 데이터 버전·출처(소리 출처 포함) | FR-30~FR-35, FR-42 |
 
 하단 탭(모바일): 홈 · 도감 · 아카이브 · 설정. 플레이 중에는 탭을 숨기고 상단에 "나가기(저장됨)" 표시.
 
@@ -229,16 +241,17 @@ flowchart LR
 | CP-01 | 정규화 | CSV → `incidents.json` | `FM-01`~`FM-15` 매핑. 안정 ID(`BR-05`). HTML 엔터티 디코딩. 472행 모두 파싱(실패 0건), 열 값이 `VO` 허용값 밖이면 빌드 실패 |
 | CP-02 | 호기 레지스트리 | 도메인 문서 부록 A(OPIS 확인값) + 별칭표 → `plants.json` | 사건의 "시설" 값이 모두 호기에 매칭돼야 함("외 N개 호기"는 대표 호기 + isMultiUnit, `BR-07`). 별칭 근거 필드 필수(`BR-08`) |
 | CP-03 | 원칙·속성 | `docs/ref-khnp-safety-culture-model.md` → `principles.json` | 10원칙·40속성, 코드(`PA1` 형식), 원칙 문장·속성명·속성 문장이 원문과 글자 단위로 일치하는지 테스트(`BR-38`). 등급(`VO-14`)은 별도 설정 파일로 |
-| CP-04 | 제외 | 키워드 후보 + 원문 확인 + 확정 → `ExclusionRecord` | **사망사고만 제외**, 부상만 있는 사건은 남김(2007-05-07 유지, 결정됨). 제목의 "안전사고/인명사고"는 원문으로 사망 여부 확인. 제외 사건은 어떤 JSON에도 나오지 않음(테스트로 확인, `BR-12`) |
+| CP-04 | 제외 | 키워드 후보 + 원문 확인 + 확정 → `ExclusionRecord` | **사망사고만 제외**, 부상만 있는 사건은 남김(2007-05-07 유지, 결정됨). 원문 확인 결과 확정 제외 5건(2014-01-06, 2014-09-27, 2017-08-31, 2007-03-31, 2016-07-25 [기본값 적용, 변경 가능]), 2019-03-08은 부상만이라 유지(도메인 `OQ-14`). 제외 사건은 어떤 JSON에도 나오지 않음(테스트로 확인, `BR-12`) |
 | CP-05 | 텍스트 추출 | PDF → 쪽별 텍스트(중간 산출물) | 쪽 번호 보존. 추출 실패·스캔본은 목록화(OCR 여부는 `PQ-04`). HWP 3건은 MVP 제외(`BR-37`) |
 | CP-06 | 시나리오 작성 | 사건 + 쪽별 텍스트 → 시나리오 소스 파일(JSON/YAML) | 모든 contextFact·실제 경과 문장에 `evidence{page, quote}` 필수. 판단 지점·선택지는 사람이 작성하거나 Gemini 초안(`AI-01`~`AI-04`) |
 | CP-07 | 근거 검증기 | 시나리오 소스 + 쪽별 텍스트 → 검증 리포트 | quote가 해당 쪽 텍스트에 (공백 정규화 후) 실제 존재, 숫자·날짜·호기명이 원문 또는 CSV에 존재, 제외(사망사고) 사건 아님, 원칙·속성 코드 유효(속성 문구 일치). 하나라도 실패하면 릴리스 불가 |
 | CP-08 | 검수 게이트 | 검증 통과 시나리오 → `ReviewRecord` | **승인 흐름(결정됨)**: ① Claude Code 작성·자체점검(G1 출처·의미, G2 교육 메시지·표현 `BR-10`·`BR-11`·`BR-15`, 원칙·속성 코드·문구 일치) → ② 기획 어시스턴트 독립 교차검증 승인/반려 → ③ 이견 시 사용자 결정(`BR-40`). 각 단계마다 `reviewerRole` 기록 |
-| CP-09 | 릴리스 빌드 | 승인 항목 → `public/data/*.json` + `release.json` | contentVersion, sourceSnapshotDate, 건수, 체크섬. 승인 안 된 항목 포함 시 실패(`BR-33`) |
+| CP-09 | 릴리스 빌드 | 승인 항목 → `public/data/*.json`(`manifest.json` 포함) | contentVersion, sourceSnapshotDate, 건수, 체크섬. 승인 안 된 항목 포함 시 실패(`BR-33`) |
+| CP-10 | 소리 생성 | `content/audio/cues.yaml` → ElevenLabs API(로컬) → 후처리(ffmpeg: 자르기·페이드·라우드니스 정규화·MP3 인코딩) → `public/audio/{sfx,bgm}/*.mp3` + `public/audio/manifest.json` | 금지어 검사(AI-11), 용량·길이·라우드니스 자동 점검(NFR-16·NFR-18), 청취 검수(`BR-44`) 통과 자산만 매니페스트에 포함. 데이터 파이프라인(CP-01~09)과 독립 실행(`npm run audio:build`) |
 
-출력 파일 [가정, 아키텍처 문서에서 확정]: `release.json`, `incidents.json`, `plants.json`, `principles.json`, `glossary.json`, `courses.json`, `scenarios/<scenarioId>.json`(시나리오별 지연 로딩).
+출력 파일(확정, 스키마는 `docs/3-architecture.md` 4절): `manifest.json`(`ENT-17`, 이전 가칭 `release.json`), `incidents.json`, `plants.json`, `principles.json`, `lessons.json`, `glossary.json`, `courses.json`, `scenarios/index.json`, `scenarios/<scenarioId>.json`(시나리오별 지연 로딩). 소리 자산은 별도로 `public/audio/manifest.json`(CP-10).
 
-재사용 후보: 기존 opis-assets 파이프라인의 PDF 처리 결과(`opis_knowledge.db`의 sections 등)는 CP-05/CP-06의 **초안 재료**로만 쓰고, 근거 검증(CP-07)을 똑같이 통과해야 한다(`BR-03`). Python 파이프라인 재사용 여부는 `OQ-12`.
+재사용 후보: 기존 opis-assets 파이프라인의 PDF 처리 결과(`opis_knowledge.db`의 sections 등)는 CP-05/CP-06의 **초안 재료**로만 쓰고, 근거 검증(CP-07)을 똑같이 통과해야 한다(`BR-03`). 전처리는 Python으로 하고 기존 자산은 추출 로직만 참고한다(도메인 `OQ-12` 결정, `docs/3-architecture.md` 5절).
 
 ---
 
@@ -255,7 +268,7 @@ flowchart LR
 |---|---|
 | AI-01 | 초안 생성 입력은 **해당 사건의 원문 쪽별 텍스트 + CSV 행**만. 다른 사건·일반 지식으로 사실을 보태지 않도록 지시하고, 출력은 JSON 스키마로 강제한다. |
 | AI-02 | 모든 사실 문장은 `evidence.quote`(원문 그대로)와 `page`를 포함해야 하며, CP-07 검증기를 통과하지 못한 문장은 자동 폐기한다. |
-| AI-03 | Gemini 초안은 `reviewStatus=DRAFT`로만 저장되고, 사람이 G1·G2를 승인해야 릴리스된다(`BR-33`). |
+| AI-03 | Gemini 초안은 `reviewStatus=DRAFT`로만 저장되고, `BR-40` 승인 흐름(Claude Code 자체점검 `AUTHOR_SELF_CHECK` → 기획 어시스턴트 교차검증 `CROSS_CHECK_APPROVER`)을 통과해야 릴리스된다(`BR-33`). |
 | AI-09 | 원칙·속성 연결 초안은 `principles.json`의 코드·문구만 사용하고, 속성 문장을 바꿔 쓰지 않는다. 코드가 목록에 없으면 폐기. |
 | AI-04 | 생성 메타데이터(모델 이름, 생성 시각, 프롬프트 버전)를 시나리오 소스에 남긴다. 모델 이름·버전은 실행 시점에 확인해 기록한다. |
 | AI-05 | (Later, `FR-26`) 런타임 호출은 서버(`server.ts`/`server/`)에서만, `GEMINI_API_KEY`는 AI Studio Secrets로만(`BR-23`). |
@@ -263,26 +276,39 @@ flowchart LR
 | AI-07 | (Later) 출력에 "AI 생성 설명" 배지, 원문 링크 함께 표시. 사용자 자유 질문은 받지 않음(선택형 질문만). |
 | AI-08 | (Later) 호출 횟수 제한(기기당·분당), 실패 시 정적 콘텐츠로 대체. |
 
+ElevenLabs(소리 생성) 규칙:
+
+| ID | 규칙 |
+|---|---|
+| AI-10 | ElevenLabs Sound Effects(`POST /v1/sound-generation`)·Music(`POST /v1/music`) API는 **로컬 생성 스크립트(`scripts/audio/`)에서만** 호출한다. 앱 클라이언트·서버는 호출하지 않는다(`BR-45`). `ELEVENLABS_API_KEY`는 로컬 `.env.local`에만 둔다(AI Studio Secrets에 넣지 않음). |
+| AI-11 | 프롬프트는 `content/audio/cues.yaml`에 저장하고 `docs/4-style-guide.md` 11절의 금지어(siren, alarm, klaxon, explosion, scream 등)를 자동 검사한다. Music 프롬프트에 실존 아티스트·곡·앨범·레이블 이름을 넣지 않는다(Music Terms 2.1, https://elevenlabs.io/music-terms). 배경음악은 `force_instrumental=true`. |
+| AI-12 | 생성물은 `DRAFT`로 저장되고 `BR-44` 흐름(자동 점검 → 교차검증 → **사용자 청취 검수**)을 통과해야 `public/audio/`에 들어간다. 모델 ID는 실행 시점에 공식 문서로 다시 확인해 매니페스트에 기록한다(2026-12-16 확인: 효과음 `eleven_text_to_sound_v3` — v2는 2027-03-01 제거 예정, 음악 `music_v2_5` — v1은 2027-01-31 제거 예정; https://elevenlabs.io/docs/capabilities/sound-effects, https://elevenlabs.io/docs/capabilities/music). |
+
 ---
 
 ## 9. 비기능 요구사항
 
 | ID | 범주 | 요구사항 | 비고 |
 |---|---|---|---|
-| NFR-01 | 반응형 | 360px~1440px에서 깨짐 없음, 세로 우선. 터치 대상 44×44px 이상, safe area 대응 | `CLAUDE.md` `5 |
+| NFR-01 | 반응형 | 360px~1440px에서 깨짐 없음, 세로 우선. 터치 대상 44×44px 이상, safe area 대응 | `CLAUDE.md` 5장 |
 | NFR-02 | 브라우저 | 최신 Chrome(Android), Safari(iOS), Chrome/Edge/Safari/Firefox(데스크톱) 최신 2개 버전 | [가정] |
 | NFR-03 | 성능 | 중급 안드로이드·4G 기준 첫 화면 LCP 2.5초 이하, 시나리오 전환 300ms 이하 | [가정] 목표치 |
 | NFR-04 | 데이터 크기 | 초기 로딩 JSON 합계 300KB(gzip) 이하, 시나리오는 개별 지연 로딩 | [가정] AI Studio 파일 제한 미확인(`OQ-09`) |
-| NFR-05 | 접근성 | WCAG 2.1 AA: 명암비, 키보드 조작, 포커스 표시, 스크린리더 레이블, `prefers-reduced-motion` | |
+| NFR-05 | 접근성 | WCAG 2.2 AA(`docs/4-style-guide.md`): 명암비, 키보드 조작, 포커스 표시, 스크린리더 레이블, `prefers-reduced-motion` | |
 | NFR-06 | 개인정보 | 개인정보 수집 없음, 서버로 플레이 기록 전송 없음, 서드파티 추적 스크립트 없음 | `BR-36` |
 | NFR-07 | 보안 | 클라이언트 번들에 비밀 없음, `.env*` 커밋 금지, 공개 저장소 비밀 스캔 | `BR-23`, `BR-34` |
 | NFR-08 | 정확성 | 릴리스 데이터의 사실 문장 100%가 근거 검증(CP-07) 통과, 미승인 항목 0 | `BR-01`~`BR-03` |
 | NFR-09 | 오프라인 내성 | 첫 로딩 후 네트워크가 끊겨도 진행 중 시나리오는 끝까지 플레이 가능(MVP), 전체 오프라인은 `FR-24` | |
-| NFR-10 | 테스트 | 커버리지: 게임 로직·데이터 변환(`src/game`, `src/data`, `shared`, `scripts/preprocess`) 90% 이상, 서버 80% 이상, UI 70% 이상 + 핵심 흐름 E2E(모바일·데스크톱 뷰포트) | `CLAUDE.md` `8 |
-| NFR-11 | 데이터 스키마 | 모든 `public/data` JSON은 스키마 검증 테스트를 가짐 | `CLAUDE.md` `4 |
+| NFR-10 | 테스트 | 커버리지: 게임 로직·데이터·공용(`src/game`, `src/data`, `src/lib`, `shared`)과 로컬 Python 스크립트(`scripts/preprocess`, `scripts/audio`, `scripts/pilot`) 90% 이상, 서버 80% 이상, UI(`src/app`, `src/components`, `src/features`) 70% 이상 + 핵심 흐름 E2E(모바일·데스크톱 뷰포트) | `CLAUDE.md` 8장 |
+| NFR-11 | 데이터 스키마 | 모든 `public/data` JSON은 스키마 검증 테스트를 가짐 | `CLAUDE.md` 4장 |
 | NFR-12 | 언어 | UI·콘텐츠 한국어. 코드 식별자 영문 | |
-| NFR-13 | 배포 | AI Studio Build에서 Cloud Run으로 배포 가능, 서버는 포트 3000·0.0.0.0 | `CLAUDE.md` `2 |
+| NFR-13 | 배포 | AI Studio Build에서 Cloud Run으로 배포 가능, 서버는 포트 3000·0.0.0.0 | `CLAUDE.md` 2장 |
 | NFR-14 | 표현 | 공포·선정적 연출 금지(폭발 효과, 경고음 남용, 붉은 화면 깜박임 등), 실명 개인 언급 금지 | `BR-10`, `BR-11` |
+| NFR-15 | 소리 재생 정책 | 사용자 동작(탭·클릭·키 입력) 전에는 어떤 소리도 재생하지 않는다(브라우저 자동재생 정책). 페이지가 숨겨지면(`visibilitychange`) 배경음악을 멈추고 돌아오면 이어서 재생. iOS에서는 가능하면 무음 모드를 따르도록 오디오 세션을 `ambient`로 둔다([가정] Safari Audio Session API, 실기기 확인은 `docs/5-plan.md`) | `BR-45` |
+| NFR-16 | 소리 용량·로딩 | 효과음 1개 30KB 이하·합계 250KB 이하, 배경음악 1곡 1.2MB 이하·합계 3.6MB 이하 [기본값 적용, 변경 가능]. 효과음은 첫 사용자 동작 뒤 미리 불러오고, 배경음악은 해당 구간에 들어갈 때 지연 로딩. 초기 로딩 예산(NFR-04)에 포함하지 않는다. 소리 로딩 실패는 게임 진행을 막지 않는다 | `docs/3-architecture.md` 9절 |
+| NFR-17 | 소리 접근성 | 소리만으로 정보를 전달하지 않음(WCAG 1.3.3, `BR-43`), 3초를 넘는 소리는 멈출 수 있음(WCAG 1.4.2 — 배경음악 끄기·전체 음소거), 음량 설정은 기기에 유지 | `NFR-05` |
+| NFR-18 | 소리 품질 | 라우드니스 정규화(효과음 -18 LUFS·true peak -3 dBTP 이하, 배경음악 -24 LUFS·true peak -2 dBTP 이하), 클리핑·긴 무음 없음, 루프 이음새 클릭 없음 [기본값 적용, 변경 가능] | `docs/4-style-guide.md` 11절 |
+| NFR-19 | 소리 재현성 | 모든 소리 파일은 `public/audio/manifest.json`에 프롬프트·모델·파라미터·생성일·이용 조건 메모가 기록돼 다시 생성할 수 있다(완전 동일 재현은 제공자가 보장하지 않음) | `ENT-21`, `BR-46` |
 
 ---
 
@@ -290,7 +316,7 @@ flowchart LR
 
 ### 10.1 근거
 - AI Studio Build 웹 앱: React 클라이언트 + Node.js 서버 런타임, npm 패키지, Settings의 Secrets, Cloud Run 배포, Import from GitHub [검증: https://aistudio.google.com/docs/aistudio-build-mode, 2026-12-16].
-- 저장소 구조는 `/workspace/opis-safety-game/claude-setup/CLAUDE.md`(Claude Code 설정을 AI Studio Build에 맞춘 문서)의 **단일 패키지 구조**를 따른다. `claude-setup/CHANGES.md`(2026-12-16)에 따르면 실제 AI Studio 앱 저장소 3곳의 구조를 확인해 이 형태를 택했고, `develop-frontend`/`develop-backend`는 `develop-feature` 하나로 합쳤으며, 커버리지는 레이어별(로직·전처리 90%, 서버 80%, UI 70%)로 바꿨다. 이 설정은 아직 저장소에 반영되지 않았고 사용자 승인 대기 중이다. 그 문서가 바뀌면 이 절을 맞춰 고친다.
+- 저장소 구조는 저장소 루트 `CLAUDE.md`(Claude Code 설정을 AI Studio Build에 맞춘 문서)의 **단일 패키지 구조**를 따른다. `.claude/CHANGES.md`(2026-12-16)에 따르면 실제 AI Studio 앱 저장소 3곳의 구조를 확인해 이 형태를 택했고, `develop-frontend`/`develop-backend`는 `develop-feature` 하나로 합쳤으며, 커버리지는 레이어별(로직·전처리 90%, 서버 80%, UI 70%)로 바꿨다. 이 설정은 저장소 루트 `CLAUDE.md`와 `.claude/`에 반영돼 있다. 세부 아키텍처는 `docs/3-architecture.md`가 정본이다.
 
 ### 10.2 런타임 구조 (MVP)
 
@@ -299,7 +325,7 @@ flowchart LR
     subgraph Browser[브라우저 - 모바일/데스크톱]
       UI[React + TS + Vite + Tailwind<br/>src/features, src/components]
       GL[src/game 순수 로직<br/>시나리오 상태기계, 점수]
-      ST[(localStorage / IndexedDB<br/>진행도)]
+      ST[(localStorage<br/>진행도·설정)]
       UI --> GL --> ST
     end
     subgraph CloudRun[Cloud Run - server.ts Express]
@@ -314,30 +340,28 @@ flowchart LR
 - MVP에서 서버는 정적 파일 서빙과 헬스 체크만 한다. 게임 로직·저장은 모두 브라우저에서 동작한다.
 - `src/game/`은 UI와 분리된 순수 함수(시나리오 진행, 선택 판정, 레이더 계산)로, 90% 커버리지 대상(`NFR-10`).
 
-### 10.3 저장소 구조 (`CLAUDE.md` `2와 정렬)
+### 10.3 저장소 구조 (`CLAUDE.md` 2장과 정렬)
+
+저장소 구조의 정본은 `docs/3-architecture.md` 3절이다. 요약:
 
 ~~~text
 opis-edu-game/
-├── CLAUDE.md, README.md, package.json, metadata.json, index.html
-├── vite.config.ts, tsconfig.json, server.ts, .env.example, .gitignore
-├── src/
-│   ├── features/      # home, briefing, timeline, decision, breakpoint, reveal, collection, archive, settings
-│   ├── components/    # 카드, 시트, 레이더 등 공용 UI
-│   ├── game/          # 시나리오 상태기계, 점수·레이더, 오늘의 OE 선택
-│   ├── data/          # JSON 로더, 타입, 스키마 검증(zod 등)
-│   └── lib/           # storage(IndexedDB/localStorage), 유틸
-├── server/            # Later: Gemini 설명 API
-├── shared/            # 도메인 타입(ENT-xx 대응), 열거형(VO-xx)
-├── public/data/       # CP-09 결과 정적 JSON
-├── scripts/preprocess/# CP-01~CP-09 (로컬 전용)
-├── content/
-│   └── scenarios/     # Claude Code가 작성하고 교차검증을 거치는 시나리오 소스 파일 (커밋)
-├── data-src/          # 원본 CSV·PDF(공개 자료, 커밋 허용 — 결정됨) · 쪽별 텍스트 중간 산출물
+├── server.ts, package.json, vite.config.ts, metadata.json, index.html
+├── src/ (app, features, components, game, data, lib)   # lib/audio = 소리 재생
+├── server/            # 보안 헤더 등 서버 보조 코드, Later: Gemini 설명 API
+├── shared/ (types, schemas)
+├── public/data/       # CP-09 결과 정적 JSON (커밋)
+├── public/audio/      # CP-10 결과 소리 파일 sfx/, bgm/ + manifest.json (커밋)
+├── content/           # scenarios/, reviews/, audio/cues.yaml, 제외·별칭·용어·코스 소스 (커밋)
+├── data-src/opis/     # 원본 CSV·PDF·HWP (공개 자료, 커밋 — BR-41)
+├── scripts/preprocess/ # Python 전처리 CP-01~CP-09 (로컬 전용)
+├── scripts/audio/     # Python 소리 생성 CP-10 (로컬 전용, ElevenLabs)
+├── scripts/pilot/     # 파일럿 집계 (Python)
 ├── tests/, e2e/
-└── docs/              # 1-domain-definition, 2-prd, 3-*, 4-*, 5-plan
+└── docs/, .claude/
 ~~~
 
-[제안] 시나리오 **소스 파일**(Claude Code가 작성하고 교차검증을 거치는 JSON/YAML)의 위치가 `CLAUDE.md` 구조에 없어 `content/scenarios/`(신규)를 쓴다. 원문 PDF는 공개 자료이므로 `data-src/`에 커밋해도 된다(결정됨 2026-12-16, `BR-41`). `CLAUDE.md`의 "원본 PDF를 공개 저장소에 올릴지는 사용자 결정을 따른다"와 `CHANGES.md`의 `.gitignore` 주석 처리도 이 결정에 맞춰 갱신이 필요하다(`PQ-01`).
+시나리오 소스는 `content/scenarios/`(결정), 원문 PDF는 `data-src/opis/reports/`에 커밋(결정됨 2026-12-16, `BR-41`). 쪽별 텍스트 캐시는 커밋하지 않고 PDF에서 다시 만든다 [기본값 적용, 변경 가능].
 
 ### 10.4 개발 흐름
 1. 로컬에서 Claude Code로 `docs/5-plan.md` Task 단위 개발(`/develop-feature <TASK>`), 테스트 우선.
@@ -379,6 +403,7 @@ opis-edu-game/
 | RSK-09 | 원칙·속성 문구가 화면·데이터에서 변형됨 | 현장 혼란 | 원문 사본과 글자 단위 일치 테스트(CP-03, `BR-38`), `OQ-13` 결정됨 |
 | RSK-10 | 사망사고 제외 누락 또는 부상 사건 잘못 제외 | 결정 위반 | 키워드 후보 + 원문 확인(사망 여부) + 릴리스 테스트(CP-04) |
 | RSK-11 | 조직·배경(C) 속성을 근거 없이 사건에 연결 | 사실·해석 왜곡 | 근거 필수(`BR-14`), 해설 한정(`BR-39`), 교차검증에서 확인(`BR-40`) |
+| RSK-12 | 소리 이용 조건 위반(플랜·이용 자격·음원 라이브러리 배포 금지) 또는 경보음과 비슷한 소리 | 법적·신뢰 문제, 현장 혼란 | 플랜 확인(`PQ-10`), 매니페스트 licenseNote, `public/audio/NOTICE.md`, 금지어 검사·사용자 청취 검수(`BR-42`, `BR-44`) |
 
 ---
 
@@ -390,7 +415,7 @@ opis-edu-game/
 | MS-1 | 데이터 파이프라인 (1~2주) | CP-01~CP-04, CP-09, 스키마·테스트 | `incidents.json`(제외 반영)·`plants.json`·`principles.json` 생성, 커버리지 90% |
 | MS-2 | 콘텐츠 첫 묶음 (1~2주, 병행) | CP-05~CP-08, 시나리오 10개 | 10개 G1·G2 승인 |
 | MS-3 | 코어 루프 (2주) | FR-01~FR-07, FR-30, FR-35 | 시나리오 1개를 모바일·데스크톱 E2E로 완주 |
-| MS-4 | MVP 완성 (2주) | FR-17~FR-22, FR-31~FR-34, 시나리오 30개, 접근성 | NFR 점검 통과, Cloud Run 배포 |
+| MS-4 | MVP 완성 (2주) | FR-17~FR-22, FR-31~FR-34, FR-40~FR-43(소리), CP-10, 시나리오 30개, 접근성 | NFR 점검 통과, Cloud Run 배포 |
 | MS-5 | 파일럿 (2~4주) | 현장 직원·신입 대상 시범 운영, 설문 | KPI 측정 보고 |
 | MS-6 | Next/Later | FR-08, FR-23, FR-24, FR-25, FR-26 | 파일럿 결과로 우선순위 재조정 |
 
@@ -402,15 +427,16 @@ opis-edu-game/
 
 | ID | 질문 |
 |---|---|
-| PQ-01 | **[부분 결정됨 2026-12-16] OPIS 보고서 PDF는 공개 자료이므로 공개 저장소에 커밋 가능(`BR-41`).** 시나리오 소스 위치는 `content/scenarios/` 제안을 유지합니다. 확인 필요: 쪽별 텍스트 중간 산출물도 커밋할지, `CLAUDE.md`·`CHANGES.md`·`.gitignore`를 이 결정에 맞춰 고칠지. |
+| PQ-01 | **[결정됨 2026-12-16]** OPIS 보고서 PDF는 공개 저장소 `data-src/opis/reports/`에 커밋(`BR-41`), 시나리오 소스는 `content/scenarios/`. 쪽별 텍스트 중간 산출물은 커밋하지 않음 [기본값 적용, 변경 가능]. `CLAUDE.md`·`.claude/CHANGES.md`·`.gitignore` 갱신 완료. |
 | PQ-02 | **[결정됨 2026-12-16] Claude Code가 작성·자체점검 → 기획 어시스턴트가 독립 교차검증 승인. 이견 시 사용자 결정(`BR-40`).** |
 | PQ-03 | **[결정됨 2026-12-16] 성공 지표는 파일럿에서 설문 + 진행도 내보내기 파일로 측정한다.** |
-| PQ-04 | 스캔본 PDF는 OCR을 쓸까요, MVP에서 제외할까요? |
-| PQ-05 | 로컬 전처리에서 Gemini로 초안을 만드는 것에 동의하나요?(키·비용은 사용자 계정) |
-| PQ-06 | MVP 시나리오 30개, 코스 2개 목표가 적절한가요? |
-| PQ-07 | 플레이어 관점 역할을 운전원·정비원 두 가지로 할까요, 방사선관리·신입 공통 관점도 넣을까요? |
-| PQ-08 | 사건 제목의 옛 발전소 명칭(영광, 울진 등)을 화면에 원문 그대로 둘지, 현재 명칭을 함께 표시할지? |
-| PQ-09 | 속성 게임 적용 등급(4.5절, 도메인 `3.5`)과 조직·배경(C) 속성을 MVP 점수에서 빼는 안에 동의하나요? (`OQ-15`) |
+| PQ-04 | **[기본값 적용, 변경 가능]** 스캔본(텍스트 추출 불가) PDF는 MVP 시나리오 후보에서 뺀다. OCR은 Next. |
+| PQ-05 | **[기본값 적용, 변경 가능]** 로컬 전처리에서 Gemini 초안을 **선택적으로** 쓸 수 있다(키·비용은 사용자 계정, `GEMINI_API_KEY`는 로컬 `.env.local`). 쓰지 않아도 파이프라인은 동작한다. |
+| PQ-06 | **[기본값 적용, 변경 가능]** MVP 시나리오 30개, 코스 2개(신입 기본 코스, 현장 실천 코스). |
+| PQ-07 | **[기본값 적용, 변경 가능]** 플레이어 관점 역할은 운전원·정비원 두 가지. 방사선관리·공통 관점은 Next. |
+| PQ-08 | **[기본값 적용, 변경 가능]** 사건 제목은 원문 그대로 두고, 옆에 현재 호기명을 함께 표시한다(예: 원문 "영광3" + "현재 한빛3호기", `BR-08`). |
+| PQ-09 | **[기본값 적용, 변경 가능]** 속성 게임 적용 등급(4.5절, 도메인 `3.5`)을 쓰고 조직·배경(C) 속성은 MVP 점수에서 뺀다(`OQ-15`). |
+| PQ-10 | ElevenLabs 플랜·이용 자격 확인 필요(도메인 `OQ-16`). 개인 프로젝트인지 소속 기관 업무인지에 따라 필요한 플랜이 다르다. [기본값 적용, 변경 가능]: 개인 유료 플랜에서 생성한다고 가정. |
 | 도메인 | `OQ-14`(사망사고 확정 목록 — 제목만으로 불분명한 건 원문 확인), `OQ-15`(속성 등급), `OQ-04`(OPIS 사건별 직접 링크), `OQ-05`(KINS 이용 조건), `OQ-12`(Python 파이프라인 재사용) |
 
 ## 15. 변경 이력
@@ -419,3 +445,4 @@ opis-edu-game/
 |---|---|---|
 | v0.1 | 2026-12-16 | 초안: 컨셉 A/B 비교, 브레이크포인트 추천안 상세, FR/NFR/CP/AI/KPI/RSK/MS ID 부여 |
 | v0.2 | 2026-12-16 | 사용자 제공 한수원 모델(10원칙·40속성) 반영: 원칙·속성 용어, 코드 `PA1` 형식, 원문 문구, 4.5절 속성 등급과 게임 처리 추가, FR-22·CP-03 변경, FR-27·AI-09·RSK-11 추가, RSK-09 변경, `OQ-13` 결정 반영. 추가 결정: PDF 공개 저장소 커밋 허용(PQ-01 부분 결정, RSK-04·RSK-08, 저장소 구조), 부상만 있는 사건 포함·사망사고만 제외(CP-04, RSK-10), 승인 흐름 Claude Code 자체점검 → 기획 어시스턴트 교차검증(CP-08, PQ-02 결정), 지표는 파일럿 설문·내보내기(PQ-03 결정) |
+| v0.3 | 2026-12-16 | 기본값 적용(PQ-01, PQ-04~PQ-09) [기본값 적용, 변경 가능]; FR-30 저장 방식(localStorage 단일 키), NFR-05 WCAG 2.2 AA, AI-03 승인 흐름 문구를 `BR-40`에 맞춤, CP-04 확정 제외 목록, 출력 파일 확정(`manifest.json` 등), 10.1·10.3 갱신, 깨진 절 표기 수정; **소리 추가**: 5.4절 FR-40~FR-43, NFR-15~NFR-19, AI-10~AI-12, CP-10, RSK-12, PQ-10, SCR-11·MS-4 갱신 |

@@ -13,8 +13,10 @@ KINS OPIS의 국내 원전 사건·고장 자료와 국내 원전 기본정보�
 |---|---|---|
 | 1 | `docs/1-domain-definition.md` | 도메인 정의서(용어, 엔티티, 규칙 ID) |
 | 2 | `docs/2-prd.md` | 제품 요구사항 |
-| 3·4 | `docs/3-*.md`, `docs/4-*.md` | 아키텍처, 스타일 가이드 등 |
+| 3 | `docs/3-architecture.md` | 아키텍처(저장소 구조 정본, 정적 JSON 스키마, 전처리·소리 파이프라인, 저장·테스트·보안) |
+| 4 | `docs/4-style-guide.md` | 모바일 우선 UI·사운드 스타일 가이드(UI 작업 필수 적용) |
 | 5 | `docs/5-plan.md` | 실행 계획(작업 번호, 완료 조건 체크박스) |
+| 참고 | `docs/ref-khnp-safety-culture-model.md` | 사용자 제공 한수원 10원칙·40속성 원문(`principles.json`의 정본) |
 
 - 구현 작업은 `docs/5-plan.md`의 작업 번호를 기준으로 한다.
 - 요구사항이 충돌하면 번호가 앞선 문서를 우선하되, 사용자 결정이 있으면 그것이 최우선이다. 충돌은 임의로 해석하지 말고 보고한다.
@@ -27,37 +29,46 @@ AI Studio Build가 생성하는 웹앱은 **루트 `package.json` 하나를 쓰�
 
 ```
 opis-edu-game/
-├── CLAUDE.md
-├── README.md
-├── package.json          # 루트 단일 패키지. scripts: dev / build / start / lint / test ...
-├── metadata.json         # AI Studio 앱 메타데이터 (name, description, requestFramePermissions, majorCapabilities)
+├── CLAUDE.md, README.md
+├── package.json          # 루트 단일 패키지. scripts: dev / build / start / lint / test / test:coverage / test:e2e / test:py / data:build / data:verify / audio:build
+├── metadata.json         # AI Studio 앱 메타데이터
 ├── index.html
 ├── vite.config.ts        # React + Tailwind 플러그인, DISABLE_HMR 처리 유지
-├── tsconfig.json
+├── vitest.config.ts, playwright.config.ts, tsconfig.json
 ├── server.ts             # Express 서버 진입점. 포트 3000, 0.0.0.0 바인딩
-├── .env.example          # 필요한 환경 변수 이름과 설명만 (값은 플레이스홀더)
+├── .env.example          # 변수 이름과 설명만 (값은 플레이스홀더)
 ├── .gitignore
 ├── src/                  # React 클라이언트
-│   ├── main.tsx
-│   ├── App.tsx
-│   ├── index.css
-│   ├── components/
-│   ├── features/         # 게임 기능 단위 (화면, 상태)
+│   ├── main.tsx, App.tsx, index.css   # index.css = Tailwind @theme 토큰
+│   ├── app/              # 라우터, 앱 셸, 전역 Provider
+│   ├── features/         # 화면 단위 (home, play, collection, archive, settings …)
+│   ├── components/       # 공용 UI
 │   ├── game/             # 순수 게임 로직(규칙, 점수, 판정) — UI와 분리
-│   ├── data/             # 정적 JSON 로더와 타입
-│   └── lib/
-├── server/               # 서버 전용 모듈 (API 라우트, Gemini 호출 등). 필요할 때만
-├── shared/               # 클라이언트·서버가 함께 쓰는 타입/순수 함수. 필요할 때만
+│   ├── data/             # 정적 JSON 로더
+│   └── lib/              # storage(기기 내 저장), audio(소리 재생)
+├── server/               # 서버 보조 모듈(보안 헤더, 캐시). Later: Gemini 설명 API
+├── shared/               # types/(ENT 대응 타입), schemas/(JSON Schema — Python·TS 공용 계약)
 ├── public/
-│   └── data/             # 전처리로 만든 정적 JSON (incidents.json 등)
+│   ├── data/             # 전처리로 만든 정적 JSON (커밋)
+│   ├── audio/            # 승인된 소리 sfx/, bgm/ + manifest.json + NOTICE.md (커밋)
+│   └── fonts/            # Pretendard (자체 호스팅)
+├── content/              # 사람이 검수하는 콘텐츠 소스 (커밋)
+│   ├── scenarios/        # 시나리오 YAML
+│   ├── reviews/          # 검수 기록(ReviewRecord)
+│   ├── audio/            # cues.yaml(오디오 큐·프롬프트), reviews.yaml(소리 검수)
+│   └── exclusions.yaml, aliases.yaml, game-tiers.yaml, glossary.yaml, courses.yaml
+├── data-src/             # 원천 자료: opis/opis_30yrs_list.csv, opis/reports/<원인 폴더>/ (공개 문서, 커밋)
 ├── scripts/
-│   └── preprocess/       # OPIS PDF → 정적 JSON 변환 스크립트 (로컬 전용, 런타임에서 실행하지 않음)
-├── data-src/             # 원본 PDF 등 원천 자료 (커밋 여부는 사용자 결정 — 공개 저장소 주의)
-├── tests/                # 단위·컴포넌트·서버 테스트
-├── e2e/                  # Playwright 시나리오 (모바일/데스크톱 뷰포트)
-├── docs/                 # 1-domain-definition … 5-plan
-└── .claude/              # agents, skills
+│   ├── preprocess/       # Python 전처리 CP-01~CP-09 (로컬 전용) + tests/
+│   ├── audio/            # Python 소리 생성 CP-10, ElevenLabs (로컬 전용) + tests/
+│   └── pilot/            # 파일럿 집계 (Python)
+├── tests/                # Vitest: 단위·컴포넌트·서버·계약 테스트
+├── e2e/                  # Playwright (모바일/데스크톱 뷰포트)
+├── docs/                 # 1-domain-definition, 2-prd, 3-architecture, 4-style-guide, 5-plan, ref-khnp-safety-culture-model
+└── .claude/              # agents, skills, CHANGES.md
 ```
+
+세부 구조와 이유는 `docs/3-architecture.md` 3절이 정본이다. Python 의존성 파일은 루트가 아니라 `scripts/preprocess/requirements.txt`, `scripts/audio/requirements.txt`에 둔다.
 
 ### 스택
 
@@ -80,7 +91,10 @@ npm run lint           # tsc --noEmit
 npm test               # 단위/컴포넌트/서버 테스트
 npm run test:coverage  # 커버리지
 npm run test:e2e       # Playwright (모바일·데스크톱)
-npm run data:build     # scripts/preprocess 실행 → public/data/*.json
+npm run test:py        # Python 테스트(scripts/**, 커버리지 90%)
+npm run data:build     # python3 -m scripts.preprocess.cli build → public/data/*.json
+npm run data:verify    # 시나리오 근거 검증(CP-07)
+npm run audio:build    # python3 -m scripts.audio.cli build → public/audio/ (로컬 전용, ElevenLabs)
 ```
 
 실제 스크립트 이름은 `package.json`을 기준으로 하며, AI Studio가 가져온 뒤 스크립트를 바꿨다면 그 버전을 따른다.
@@ -88,7 +102,8 @@ npm run data:build     # scripts/preprocess 실행 → public/data/*.json
 ## 3. 환경 변수와 비밀 정보
 
 - AI Studio는 `GEMINI_API_KEY`를 서버 측 비밀로 자동 주입한다. 서버 코드에서 `process.env.GEMINI_API_KEY`로 읽는다.
-- 다른 키도 AI Studio Settings의 **Secrets**에 저장하고 서버 코드에서 `process.env.<NAME>`으로 읽는다.
+- 앱 서버가 쓰는 키는 AI Studio Settings의 **Secrets**에 저장하고 서버 코드에서 `process.env.<NAME>`으로 읽는다. MVP 앱은 키가 필요 없다.
+- **로컬 스크립트 전용 키**: `GEMINI_API_KEY`(전처리 초안, 선택)와 `ELEVENLABS_API_KEY`(소리 생성)는 로컬 `.env.local`에만 둔다. `ELEVENLABS_API_KEY`는 AI Studio Secrets에도 넣지 않는다. 앱(클라이언트·서버)은 런타임에 ElevenLabs를 호출하지 않는다(도메인 `BR-45`).
 - **클라이언트 번들에 비밀을 넣지 않는다.** `VITE_` 접두사 변수나 `define`으로 키를 노출하지 않고, 클라이언트에서 Gemini API를 직접 호출하지 않는다.
 - **키를 코드·문서·테스트·커밋에 넣지 않는다.** 저장소가 공개이므로 특히 주의한다.
 - `.env.example`에는 변수 이름과 설명만 둔다. `.env*`는 `.gitignore`에 넣고 `!.env.example`만 예외로 둔다.
@@ -101,14 +116,20 @@ npm run data:build     # scripts/preprocess 실행 → public/data/*.json
 - 런타임에 PDF를 파싱하거나 OPIS 사이트를 크롤링하지 않는다. 앱은 정적 JSON을 읽는다.
 - JSON 스키마는 도메인 정의서의 엔티티·용어와 맞추고, 생성 스크립트와 함께 스키마 검증 테스트를 둔다.
 - 교육 콘텐츠는 원자료에 근거해야 한다. 원자료에 없는 사실, 수치, 원인 판단을 만들어 넣지 않고, 각 항목에 출처(원문 파일/사건 식별자)를 남긴다.
-- 원본 PDF와 전처리 중간 산출물을 공개 저장소에 올릴지는 사용자 결정을 따른다.
+- **원천 자료 커밋(결정됨 2026-12-16)**: OPIS 보고서 PDF·HWP와 정본 CSV는 공개 문서이므로 `data-src/opis/`에 커밋한다(도메인 `BR-41`, `data-src/README.md`). 쪽별 텍스트 캐시(`scripts/preprocess/.cache/`)와 소리 원본(`scripts/audio/.raw/`)은 커밋하지 않는다. DB·키 파일은 넣지 않는다.
+- **전처리는 Python**(`scripts/preprocess/`, 도메인 `OQ-12`). 앱 런타임은 Node 그대로이며 AI Studio·Cloud Run에서는 Python을 실행하지 않는다.
+- **시나리오 소스는 `content/scenarios/`**, 검수 기록은 `content/reviews/`에 둔다.
+- **`principles.json`의 정본은 `docs/ref-khnp-safety-culture-model.md`**(사용자 제공 한수원 10원칙·40속성). 문구를 바꾸지 않고 글자 단위 일치 테스트를 둔다(`BR-38`).
+- **사망사고 사건은 게임 데이터에서 완전히 제외**한다(`BR-12`, 확정 목록은 도메인 `OQ-14`). 원본 파일은 `data-src/`에 그대로 둔다.
+- **콘텐츠 승인 흐름(결정됨, `BR-40`)**: Claude Code가 작성하고 근거 검증(CP-07)·자체점검 후 `AUTHOR_SELF_CHECK` 기록 → 기획 어시스턴트가 독립 교차검증해 `CROSS_CHECK_APPROVER` 기록 → 이견은 사용자(`OWNER_FINAL`)가 결정. 자체점검만 통과한 콘텐츠는 릴리스하지 않는다. 소리 자산은 여기에 **사용자 청취 검수**가 필수다(`BR-44`).
+- **소리**: ElevenLabs로 로컬에서 미리 생성해 `public/audio/`에 커밋한다. 차분한 톤, 경보음·사이렌 모방 금지, 소리만으로 정보 전달 금지(`BR-42`, `BR-43`, `docs/4-style-guide.md` 11절).
 
 ## 5. UI 원칙
 
 - **모바일 우선**: 좁은 화면(약 360px)부터 설계하고 데스크톱으로 확장한다. 터치 대상 크기, 세로 스크롤, 안전 영역(safe area)을 고려한다.
 - 데스크톱 웹에서도 레이아웃이 깨지지 않고 키보드로 조작할 수 있어야 한다.
-- UI 컴포넌트는 스타일 가이드 문서(작성되면 `docs/4-*` 등)를 따른다.
-- 접근성: 명암비, 포커스 표시, 대체 텍스트, `prefers-reduced-motion` 대응.
+- UI 컴포넌트와 소리는 `docs/4-style-guide.md`를 따른다(색 토큰, 타이포그래피, 컴포넌트, 접근성 WCAG 2.2 AA, 문구 규칙, 사운드 디자인).
+- 접근성: WCAG 2.2 AA — 명암비, 포커스 표시, 대체 텍스트, `prefers-reduced-motion` 대응, 첫 사용자 동작 전 무음.
 
 ## 6. GitHub ↔ AI Studio 동기화 절차
 
@@ -127,8 +148,8 @@ npm run data:build     # scripts/preprocess 실행 → public/data/*.json
 ## 7. 개발 작업 규칙
 
 - 작업 구현은 `/develop-feature <TASK_NUMBER>` 스킬로 진행한다. 작업 번호와 `docs/5-plan.md`, 테스트 우선, 재시도 3회 제한 계약을 지킨다.
-- 테스트 도구는 Vitest(+ React Testing Library), 서버는 supertest, E2E는 Playwright를 기본으로 한다.
-- 커버리지 목표(레이어별): 아래 §8.
+- 테스트 도구는 Vitest(+ React Testing Library), 서버는 supertest, E2E는 Playwright, Python 스크립트는 pytest + pytest-cov를 기본으로 한다.
+- 커버리지 목표(레이어별): 아래 8장.
 - 기존 테스트를 지우거나 약하게 바꿔서 통과시키지 않는다.
 - 완료 조건 체크는 테스트와 완료 조건을 모두 확인한 뒤에만 한다.
 
@@ -136,9 +157,10 @@ npm run data:build     # scripts/preprocess 실행 → public/data/*.json
 
 | 레이어 | 대상 | 목표 |
 |---|---|---|
-| 게임 로직·데이터 변환 | `src/game/**`, `src/data/**`, `shared/**`, `scripts/preprocess/**` | 라인 90% 이상 |
+| 게임 로직·데이터·공용 | `src/game/**`, `src/data/**`, `src/lib/**`, `shared/**` (Vitest) | 라인 90% 이상 |
+| 로컬 스크립트 | `scripts/preprocess/**`, `scripts/audio/**`, `scripts/pilot/**` (pytest) | 라인 90% 이상 |
 | 서버 | `server.ts`, `server/**` | 라인 80% 이상 |
-| UI 컴포넌트·화면 | `src/components/**`, `src/features/**` | 라인 70% 이상 + 핵심 사용자 흐름 E2E |
+| UI 컴포넌트·화면 | `src/components/**`, `src/features/**`, `src/app/**` | 라인 70% 이상 + 핵심 사용자 흐름 E2E |
 
 전체 일괄 90%를 쓰지 않는 이유: UI는 애니메이션·레이아웃·반응형처럼 커버리지 수치로 품질을 보장하기 어려운 코드가 많고, 억지로 수치를 맞추면 의미 없는 테스트가 늘어난다. 대신 UI는 핵심 흐름을 모바일/데스크톱 E2E로 검증한다.
 

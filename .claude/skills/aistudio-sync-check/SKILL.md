@@ -21,11 +21,13 @@ disable-model-invocation: true
    - `npm run lint`, `npm run build`가 성공하는지(의존성이 설치되어 있을 때)
 3. **비밀 정보 확인**
    - 추적 중인 파일에 `.env`(단 `.env.example` 제외), 키 파일, API 키로 보이는 문자열(`AIza...` 등)이 있는지 `git ls-files`와 검색으로 확인한다. 값이 발견되면 값은 출력하지 말고 파일 경로와 줄 번호만 보고한다.
-   - 클라이언트 코드(`src/`)에서 `GEMINI_API_KEY`, `process.env`, `import.meta.env`로 비밀을 읽는지 확인한다.
+   - 클라이언트 코드(`src/`)에서 `GEMINI_API_KEY`, `ELEVENLABS_API_KEY`, `process.env`, `import.meta.env`로 비밀을 읽는지 확인한다. 앱 코드(`src/`, `server.ts`, `server/`)가 ElevenLabs API(`api.elevenlabs.io`)를 호출하지 않는지 확인한다(로컬 `scripts/audio/`만 허용).
    - `.gitignore`에 `.env*`, `!.env.example`이 있는지 확인한다.
 4. **데이터 원칙 확인**
-   - 앱 런타임 코드가 PDF 파싱이나 OPIS 사이트 요청을 하지 않고 `public/data/` 정적 JSON을 쓰는지
-   - 공개 저장소에 올리면 안 될 원본 자료가 추적되고 있지 않은지(사용자 결정 전이면 확인 필요로 보고)
+   - 앱 런타임 코드가 PDF 파싱이나 OPIS 사이트 요청을 하지 않고 `public/data/` 정적 JSON과 `public/audio/` 파일을 쓰는지
+   - `data-src/opis/`(CSV·PDF·HWP, 공개 문서 — 커밋 허용, 도메인 `BR-41`)가 `.gitignore`에 막히지 않았는지, 반대로 DB·캐시(`scripts/preprocess/.cache/`, `scripts/audio/.raw/`)·키 파일이 추적되지 않는지
+   - 100MB를 넘는 파일이 없는지(`git ls-files -z | xargs -0 du -m` 등으로 확인)
+   - `public/audio/manifest.json`의 모든 항목이 승인 기록(`content/audio/reviews.yaml`)과 맞는지
 
 ### 보고 형식
 

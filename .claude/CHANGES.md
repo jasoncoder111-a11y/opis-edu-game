@@ -2,7 +2,7 @@
 
 작성: 2026-12-16 (KST)
 대상 저장소: https://github.com/jasoncoder111-a11y/opis-edu-game (공개, 현재 README.md만 있음)
-원본: 사용자가 전달한 참고 설정(`ref/.claude/agents/*`, `ref/.claude/skills/*`, `ref/.mcp.json`)
+원본: 사용자가 전달한 참고 설정 묶음(당시 경로 `ref/.claude/agents/*`, `ref/.claude/skills/*`, `ref/.mcp.json` — 이 저장소에는 없음)
 
 이 설정은 아직 저장소에 올리지 않았다. 사용자가 검토하고 승인해야 반영한다.
 
@@ -51,7 +51,7 @@
   - 분석 대상이 "frontend 디렉토리"/"backend 디렉토리"에서 루트 단일 패키지 전체(`src/`, `server.ts`/`server/`, `shared/`, `public/data/`, `scripts/`)로 바뀌었다.
   - 시작 전에 `git pull`로 원격 변경을 확인하는 단계를 넣었다.
   - 작업 번호를 레이어별로 분류하는 단계를 넣었다.
-  - 커버리지 90% 일괄 기준을 레이어별 기준으로 바꿨다(아래 §3).
+  - 커버리지 90% 일괄 기준을 레이어별 기준으로 바꿨다(아래 3장).
   - `argument-hint`를 추가했다.
   - 검증 명령(`lint`/`test`/`coverage`/`e2e`/`build`, 3000 포트 기동)을 명시했다.
   - 커밋·push는 사용자가 요청할 때만 한다고 적었다.
@@ -191,3 +191,29 @@
 7. Figma를 UI 디자인에 쓸 계획이 있는지(`.mcp.json`의 figma 유지 여부)
 8. `.env.example`과 `.gitignore`를 함께 반영할지
 9. 첫 Import 후 Force push 결과를 pull해서, `.claude/`와 `docs/`가 유지되는지, 구조가 바뀌었는지 확인한 뒤 CLAUDE.md를 현행화할지
+
+## 7. 기획 단계 확정 반영 (2026-12-16)
+
+6장 질문의 현재 상태:
+
+| # | 상태 |
+|---|---|
+| 1 | `develop-feature` 하나로 운영(문서 전체가 이 이름 기준) |
+| 2 | 레이어별 커버리지 채택. Python 스크립트(`scripts/**`)는 pytest로 90% 추가, `src/lib/**`는 90% 대상에 추가 |
+| 3 | MVP는 런타임 AI 없음. Gemini는 로컬 전처리 초안에서만 선택 사용(PRD `PQ-05`), 런타임 설명(`FR-26`)은 Later |
+| 4 | 로그인 없이 localStorage 단일 키(도메인 `BR-36`, `docs/3-architecture.md` 6절). Firestore 미사용 |
+| 5 | **원본 OPIS PDF·HWP·CSV는 `data-src/opis/`에 커밋**(사용자 결정, 도메인 `BR-41`). 쪽별 텍스트 캐시는 커밋 안 함 |
+| 6 | **Python**(도메인 `OQ-12`), `scripts/preprocess/`·`scripts/audio/`·`scripts/pilot/` |
+| 7 | 미정(변경 없음) |
+| 8 | 반영함(`.env.example`, `.gitignore`) |
+| 9 | `docs/5-plan.md` 작업 1(AI Studio 골격 Import 검증)로 진행 |
+
+이번에 바꾼 파일:
+
+- `CLAUDE.md`: 문서 표에 `docs/3-architecture.md`·`docs/4-style-guide.md`·ref 파일 명시, 저장소 트리를 확정 구조로 교체(`content/`, `public/audio/`, `scripts/audio/`, `scripts/pilot/`, `shared/schemas`, `src/app`·`src/lib`), npm 스크립트(`test:py`, `data:verify`, `audio:build`), 로컬 전용 키(`GEMINI_API_KEY` 초안, `ELEVENLABS_API_KEY` 소리 — AI Studio Secrets에도 넣지 않음), 데이터 원칙(원천 자료 커밋, Python 전처리, 시나리오는 `content/scenarios/`, `principles.json` 정본 = `docs/ref-khnp-safety-culture-model.md`, 사망사고 제외, 승인 흐름 `BR-40`·소리 청취 검수 `BR-44`, 소리 원칙), UI 원칙(스타일 가이드 경로, WCAG 2.2 AA), 커버리지 표(Python·`src/lib`·`src/app`), 깨진 절 기호 수정
+- `.claude/skills/develop-feature/SKILL.md`: 레이어 분류에 소리 생성·콘텐츠·`src/lib`·`src/app` 추가, 3·4번 문서 경로 명시, [사용자]/[교차검증] 완료 조건은 직접 체크하지 않음, Python 커버리지(pytest)와 `npm run test:py`, 외부 API는 테스트에서 가짜로, 로컬 전용 키 규칙
+- `.claude/skills/aistudio-sync-check/SKILL.md`: ElevenLabs 키·호출 점검, `data-src/` 커밋 허용 확인과 캐시·DB 미추적 확인, 100MB 파일 점검, 오디오 매니페스트-승인 기록 대조
+- `.gitignore`: `data-src/` 보류 주석 제거(커밋 허용), Python 캐시, `scripts/audio/.raw/`·`.work/`, `data-src` 안 DB 파일 제외
+- `.env.example`: `GEMINI_API_KEY` 설명을 로컬 초안 용도로 수정, `ELEVENLABS_API_KEY`(로컬 전용) 추가
+- `data-src/`: 정본 CSV와 보고서 396개(PDF 393, HWP 3, 약 358MiB) 추가, `data-src/README.md`
+- `docs/`: `1-domain-definition.md` v0.4, `2-prd.md` v0.3, 신규 `3-architecture.md`·`4-style-guide.md`·`5-plan.md`
