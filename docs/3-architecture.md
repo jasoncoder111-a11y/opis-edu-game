@@ -3,7 +3,7 @@
 | 항목 | 값 |
 |---|---|
 | 문서 ID | DOC-3 (`docs/3-architecture.md`) |
-| 버전 / 상태 | v0.5 · 작업 5~9(전처리 기반·스키마, 인벤토리, CP-01~CP-03) 반영(2026-12-16) |
+| 버전 / 상태 | v0.6 · 홈 화면 설치 결정(7.2절) 추가 · v0.5: 작업 5~9(전처리 기반·스키마, 인벤토리, CP-01~CP-03) 반영(2026-12-16) |
 | 선행 문서 | `docs/1-domain-definition.md` v0.7(이하 "도메인"), `docs/2-prd.md` v0.6(이하 "PRD"), `CLAUDE.md` |
 | 후속 문서 | `docs/4-style-guide.md`, `docs/5-plan.md` |
 | 독자 | Claude Code(`/develop-feature`), 기획 검토자(사용자), 교차검증 담당(기획 어시스턴트) |
@@ -251,9 +251,13 @@ opis-edu-game/
 - 라우트별 코드 분할(`React.lazy`): 아카이브·도감·레이더 차트는 지연 로딩(`NFR-03`).
 
 ### 7.2 PWA/오프라인 결정 [기본값 적용, 변경 가능]
-- **MVP에서는 서비스 워커를 쓰지 않는다.** 이유: AI Studio 미리보기(iframe)와 캐시 충돌 위험, 콘텐츠 갱신 시 오래된 캐시 문제, MVP 요구(`NFR-09`)는 "진행 중 시나리오를 끝까지"뿐이다.
+- **MVP에서 웹 앱 매니페스트는 쓰고(`FR-44` 홈 화면 설치, 사용자 결정 2026-12-16), 서비스 워커는 쓰지 않는다.** 이유: AI Studio 미리보기(iframe)와 캐시 충돌 위험, 콘텐츠 갱신 시 오래된 캐시 문제, MVP 요구(`NFR-09`)는 "진행 중 시나리오를 끝까지"뿐이다.
+- **매니페스트**: `public/manifest.webmanifest`(`display: standalone`, `start_url`·`scope` `/`, `theme_color` `#2A3D9C`), 아이콘 `public/icons/`(192·512·maskable 512·apple-touch 180). 아이콘은 임시 디자인이며 `python3 -m scripts.pwa.make_icons`(Pillow, 로컬 전용)로 다시 만든다. 서버는 `application/manifest+json`, `Cache-Control: no-cache`로 서빙한다(8절). `index.html`에 `manifest`·`theme-color`·`apple-touch-icon`·`apple-mobile-web-app-capable` 메타를 둔다.
+- **서비스 워커 결정**: 설치 가능 조건에 fetch 핸들러가 있는 서비스 워커는 필요 없다고 판단하고 넣지 않는다. 근거: Chrome 설치 기준 변경(데스크톱 Chrome 108, Android Chrome 이후 버전부터 매니페스트 조건만으로 설치 가능; web.dev "What does it take to be installable?"·Chrome for Developers 블로그 "Changes to Chrome's install criteria" 내용) **[미검증: 이 작업 환경에서 해당 사이트 접속이 막혀 직접 확인하지 못했고 기억에 근거함. 배포 URL에서 Android Chrome 메뉴에 "앱 설치"가 뜨는지 사용자가 확인한다]**. iOS Safari는 서비스 워커와 무관하게 "홈 화면에 추가"가 된다. 설치 항목이 "홈 화면에 바로가기 추가"로만 나오면(WebAPK 아님) 대비책으로 **캐시 없이 네트워크로 그대로 통과시키는 최소 서비스 워커**(`/sw.js`, 프로덕션에서만, iframe 안이 아닐 때만 등록, 사전 캐시 없음)를 추가한다. 이 경우 CSP는 `worker-src`가 `script-src 'self'`로 대체되므로 11절 CSP 변경이 필요 없다.
+- **CSP**: `manifest-src`는 `default-src 'self'`, `worker-src`는 `script-src 'self'`로 대체되어 11절 CSP를 바꾸지 않는다(E2E에서 콘솔 오류 0건 확인).
+- **설치 환경**: 배포된 Cloud Run URL(HTTPS)에서만 설치를 보장한다. AI Studio 미리보기(iframe)는 보장하지 않는다.
 - `NFR-09` 충족 방식: 플레이 시작 시 시나리오 JSON 전체를 받아 메모리에 두고, 진행은 네트워크 없이 처리, 저장은 localStorage. 소리 로딩 실패는 무시(`NFR-16`).
-- 설치형 PWA·전체 오프라인(`FR-24`)은 Next. 그때 `public/data`와 `public/audio`를 contentVersion 단위로 사전 캐시한다.
+- 전체 오프라인 플레이(`FR-24`)는 Next. 그때 `public/data`와 `public/audio`를 contentVersion 단위로 사전 캐시한다.
 
 ---
 
@@ -261,7 +265,7 @@ opis-edu-game/
 - 개발: `tsx server.ts` — Vite 미들웨어 모드. 프로덕션: `vite build` 후 `dist/` 정적 서빙 + SPA fallback. 포트 3000, 0.0.0.0(`NFR-13`). `process.env.PORT`가 있으면 그 값을 쓴다(Cloud Run 컨테이너 계약) — AI Studio가 고정값 형태로 바꾸면 그 형태를 유지하고 작업 1에서 기록한다.
 - 정적 서빙 루트는 `dist/`만이다. 저장소 루트·`data-src/`·`content/`·`scripts/`를 서빙하지 않는다. `build`·`start`·`postinstall`·`prepare`는 Python을 호출하지 않고 `data-src/`를 읽지 않는다(AI Studio·Cloud Run 빌드 환경에 Python 보장 없음 [가정]).
 - `metadata.json`: `name`, `description`, `requestFramePermissions`(빈 배열 — 카메라·마이크 등 Navigator 권한 불필요, 오디오 재생은 권한 대상 아님). 공식 문서가 밝힌 필드는 `requestFramePermissions`뿐이며 나머지는 AI Studio가 만든 형태를 따른다.
-- 캐시: `/assets/*`(해시 파일명) `max-age=31536000, immutable`; `/data/*`, `/audio/manifest.json` `no-cache`(ETag 재검증); `/audio/**/*.mp3` `max-age=604800`.
+- 캐시: `/assets/*`(해시 파일명) `max-age=31536000, immutable`; `/data/*`, `/audio/manifest.json`, `/manifest.webmanifest`, `/index.html` `no-cache`(ETag 재검증); `/audio/**/*.mp3` `max-age=604800`.
 - `GET /api/health` → `{ok: true, contentVersion}`. 그 밖의 `/api/*`는 404 JSON.
 - 캐시 보충: SPA fallback으로 내보내는 `index.html`은 위 목록에 없지만 새 배포의 해시 파일을 바로 받도록 `no-cache`로 둔다. 규칙에 없는 파일은 express 기본값(`public, max-age=0`)을 유지한다.
 - 모듈 구성(작업 3): `server.ts`는 `PORT`(`Number(process.env.PORT) || 3000`)·`HOST`(0.0.0.0)·`NODE_ENV`·`DISABLE_HMR` 값만 정해 `server/start.ts`의 `startServer()`에 넘긴다. `startServer()`가 `server/app.ts`의 `createApp({ production })`(API·보안 헤더)과 `serveDist()`(정적 서빙·캐시·SPA fallback) 또는 Vite 미들웨어를 붙이고 listen한다. 개발·프로덕션 두 경로를 테스트에서 실행하려고 나눴다. AI Studio가 `server.ts`를 다른 형태로 바꾸면 그 형태를 따르고 이 항목을 고친다.
@@ -317,7 +321,7 @@ opis-edu-game/
 - 화면 연결: `src/lib/audio/cueMap.ts`가 게임 이벤트(상태기계 전이) → cueId를 매핑. UI는 `useSound()` 훅으로만 접근. 모든 큐는 같은 의미의 화면 표시와 함께 실행(`BR-43`).
 - 로딩: 효과음 7개는 `unlock()` 직후 미리 받아 디코딩(합계 ≤250KB), 배경음악은 구간 진입 시 지연 로딩(≤1.2MB/곡). 실패하면 조용히 무시하고 게임은 계속(`NFR-16`).
 - 테스트: AudioContext 가짜 객체로 unlock 전 무음, 볼륨·음소거 반영, 교차 페이드 일정, 실패 무시를 단위 테스트(90%). E2E는 소리 설정 UI·저장만 확인(실제 소리는 청취 검수).
-- 캐시·PWA: 소리 파일은 `max-age=604800`(8절), 매니페스트는 `no-cache`. 파일 이름에 audioVersion이 바뀌면 쿼리(`?v=`)를 붙여 갱신. 서비스 워커 사전 캐시는 `FR-24`(Next)에서.
+- 캐시·PWA: 소리 파일은 `max-age=604800`(8절), 오디오·웹 앱 매니페스트는 `no-cache`. 파일 이름에 audioVersion이 바뀌면 쿼리(`?v=`)를 붙여 갱신. 서비스 워커 사전 캐시는 `FR-24`(Next)에서.
 
 ---
 
@@ -411,7 +415,7 @@ opis-edu-game/
 | 출처 링크 | 목록 URL + 일자·호기·제목 검색 안내 | [기본값 적용, 변경 가능] `OQ-04` |
 | 보고서 도면·사진 | MVP 화면에 미사용 | [기본값 적용, 변경 가능] `OQ-05` |
 | 기기 내 저장 | localStorage 단일 키, 외부 상태 라이브러리 없음 | [기본값 적용, 변경 가능] |
-| PWA | MVP 서비스 워커 없음, `FR-24` Next | [기본값 적용, 변경 가능] |
+| PWA | MVP 매니페스트만(`FR-44` 홈 화면 설치), 서비스 워커 없음, 오프라인 `FR-24` Next | [기본값 적용, 변경 가능] |
 | 소리 생성 | Python `scripts/audio/`, ElevenLabs 로컬 전용 | [기본값 적용, 변경 가능] |
 | 소리 재생 | Web Audio 자체 래퍼 | [기본값 적용, 변경 가능] |
 | 소리 기본값 | 전체 켬, 효과음 60%, 배경음악 30%, 첫 동작 전 무음 | [기본값 적용, 변경 가능] |
@@ -448,6 +452,7 @@ opis-edu-game/
 |---|---|---|
 | v0.1 | 2026-12-16 | 최초 작성: 단일 패키지 구조, 정적 JSON 스키마, Python 전처리·근거 검증, 기기 내 저장, 라우팅·PWA 결정, 서버·보안, 소리 생성(ElevenLabs, 로컬 전용)·재생, 테스트 전략, AI Studio 골격 Import 검증 |
 | v0.2 | 2026-12-16 | 제외 목록 4건(2016-07-25 유지), 9.1·9.2절 ElevenLabs Pay as you go 이용 조건·후보 수·매니페스트 예시 갱신 |
+| v0.6 | 2026-12-16 | 7.2절 홈 화면 설치(`FR-44`): 매니페스트 도입, 서비스 워커 보류 결정(근거 미검증 표시), 8절 매니페스트 캐시 | 사용자 요청 — 폰 홈 화면 설치 |
 | v0.4 | 2026-12-16 | 작업 1 Import 결과(12.3절, Force push 전), `frame-ancestors` 지정 안 함 결정(11절). 작업 2 테스트 도구 구성(10절), 작업 3 서버 모듈 구성·`index.html` no-cache·`dist/` 키 검사 방식(8·10절), 3절 `server/`·`scripts/check-dist-secrets.ts`·`tests/fixtures/` 반영 |
 | v0.3 | 2026-12-16 | AI Studio 플랫폼 조사 반영: 2절 출처 URL 수정·Force push [가정] 표시, 3절 파일 수 예산, 8절 `PORT`·빌드 스크립트 Python 금지·`metadata.json`, 12.2절 Import 전 관문·바이너리 비교, 12.4절 신설, 13절 `data-src/` 위치 재검토. 교차검토 반영: 선행 문서 버전(도메인 v0.7, PRD v0.6), 14장에 `FR-09`, 글꼴 3종, 소리 이용 조건 근거에 PRD `AI-13` 추가: `data-src/` 위치 결정(PRD `PQ-11`) — 3절·12.2절·12.4절·13절. |
 | v0.5 | 2026-12-16 | 작업 5~9 구현 반영. **스키마**: `shared/schemas/*.schema.json`은 JSON Schema draft-07(ajv 기본·Python `jsonschema` 공통), 공유 정의는 파일마다 `definitions`에 복제(교차 파일 `$ref` 없음). ajv는 `strict` 모드에서 `strictRequired`만 끔(plants 근거 kind별 if/then 필수 필드 때문). 표본은 `tests/fixtures/schema-samples.json` 하나를 pytest·Vitest가 함께 씀. TS 타입 일치는 `shared/types/fieldSpecs.ts`의 `FieldSpec<T>`(tsc가 타입 키를 강제) + `tests/contract/types.test.ts`(스키마 properties·required와 비교). `tests/contract/publicData.test.ts`는 아직 만들 작업이 남은 파일을 작업 번호와 함께 "없음"으로 보고한다. **4.2절 차이**(필드 추가·이름 확정): principles의 원칙은 `nameKo` 대신 `labelEn`(도메인 `ENT-07` 표기, 원문에 한국어 원칙명 없음)과 `attributeCodes[]`; incidents에 `sourceDocumentFormat`, status 값 `CONFIRMED`/`UNDER_INVESTIGATION`, 출력 수치 null 허용; plants에 `source`, 호기 `aliases[]`(옛 호기명), 선택 필드를 null로 표기; scenario의 `difficulty`는 정수 1~3, `briefing`은 호기·일시·당시 상태·원자로 출력·계통만(원인·정지 유형·등급 없음, `FR-02`) [기본값 적용, 변경 가능]. **사건 목록 위치**: 사망사고 제외(작업 11)·릴리스(작업 13) 전에는 `public/data/incidents.json`을 만들지 않고 `.cache/incidents.draft.json`에만 쓴다(`BR-12`). **인벤토리**: 파일 396개 모두 매칭, 이름 줄인 2개는 `data-src/README.md` 표로, 1개는 CSV 제목의 `'C'` 기호가 파일 이름에서 빠져 `QUOTE_STRIPPED` 규칙으로 맞춤(검토 권장), 같은 파일을 두 사건이 쓰는 경우 3건. `SHA256SUMS`에는 CSV도 포함. **별칭 근거**: 정본 CSV 행(시설=현재 호기, 제목=옛 명칭)을 `OPIS_LIST_ROW` 근거로 쓰고 빌드가 CSV로 다시 확인(`BR-08`, 명칭 변경 공식 공고 URL은 미첨부 — `OQ-07`). **크기**: `plants.json` 22.5KB(gzip 2.7KB)로 4.2절 예산 10KB를 넘음(비압축 기준이면 초과) — 작업 47에서 예산 기준(gzip 여부) 확인 필요. 3절 트리에 `paths.py`·`schemas.py`·`opiscsv.py`·`inventory.py`, `SHA256SUMS`·`INVENTORY.md` 추가 |
