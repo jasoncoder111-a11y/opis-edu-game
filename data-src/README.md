@@ -23,6 +23,15 @@ ln -s ../../../opis-edu-data/opis/reports data-src/opis/reports
 ls data-src/opis/reports   # 원인 폴더 6개가 보이면 성공
 ```
 
+연결한 뒤 인벤토리와 체크섬을 만든다(작업 6, 로컬 전용).
+
+```bash
+python3 -m scripts.preprocess.cli inventory          # → opis/INVENTORY.md, opis/SHA256SUMS, scripts/preprocess/.cache/reports/inventory.json
+cd data-src/opis && sha256sum -c SHA256SUMS            # 또는 python3 -m scripts.preprocess.cli checksums --verify
+```
+
+`SHA256SUMS`는 CSV와 보고서 396개의 체크섬이다(보고서는 커밋하지 않지만 체크섬은 커밋해 원복·복사 때 손상 여부를 확인한다).
+
 Windows는 `mklink /D data-src\opis\reports ..\..\..\opis-edu-data\opis\reports`(관리자 권한)나 같은 위치로 복사해도 된다.
 
 **원복(개발 완료 후)**: 링크를 지우고 `opis-edu-data/opis/reports`를 이 경로로 복사해 커밋한 뒤 `.gitignore`의 `data-src/opis/reports` 줄을 지운다. 그 전에 추적 파일 합계가 1,000개 미만인지 확인한다.
@@ -34,6 +43,9 @@ data-src/
 ├── README.md
 └── opis/
     ├── opis_30yrs_list.csv        # 정본 사건 목록(도메인 DS-03, BR-35): 472행, 1996-01-23 ~ 2025-09-19
+    ├── plants_opis_2026-12-16.csv # 국내 32개 호기 기본정보(도메인 부록 A 표를 글자 그대로 옮김, 작업 8). 값을 고치지 않는다
+    ├── SHA256SUMS                 # CSV + 보고서 396개 체크섬(작업 6, 생성물)
+    ├── INVENTORY.md               # CSV ↔ 보고서 파일 대조 요약(작업 6, 생성물)
     └── reports/                   # 사건 보고서 원문(도메인 DS-04). 별도 저장소 링크(커밋 안 함). OPIS 원인 분류별 6개 폴더
         ├── 계측 결함/   (PDF 87)
         ├── 기계 결함/   (PDF 90)

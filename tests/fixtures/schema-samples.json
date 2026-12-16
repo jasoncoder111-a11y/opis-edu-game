@@ -1,0 +1,1138 @@
+{
+  "_note": "JSON Schema 계약 표본. 모든 값은 가상이다(BR-01). pytest(scripts/preprocess/tests/test_schemas.py)와 Vitest(tests/contract/schemas.test.ts)가 함께 쓴다. invalid 는 valid 에 patch(set/remove, 경로는 / 구분)를 적용한 문서다.",
+  "samples": {
+    "audio-manifest": {
+      "invalid": [
+        {
+          "patch": [
+            {
+              "op": "remove",
+              "path": "cues/0/review/ownerListening"
+            }
+          ],
+          "why": "청취 검수 기록 없음(BR-44)"
+        },
+        {
+          "patch": [
+            {
+              "op": "remove",
+              "path": "cues/0/licenseNote"
+            }
+          ],
+          "why": "이용 조건 메모 없음(BR-46)"
+        },
+        {
+          "patch": [
+            {
+              "op": "set",
+              "path": "cues/0/kind",
+              "value": "VOICE"
+            }
+          ],
+          "why": "kind 허용값 밖"
+        }
+      ],
+      "valid": {
+        "audioVersion": "2026.12.16-1",
+        "cues": [
+          {
+            "bytes": 21500,
+            "cueId": "sfx.lesson.earned",
+            "defaultGainDb": 0,
+            "durationMs": 1400,
+            "endpoint": "POST /v1/fixture",
+            "file": "/audio/sfx/sfx.lesson.earned.mp3",
+            "format": "audio/mpeg",
+            "generatedAt": "2026-12-20T10:00+09:00",
+            "kind": "SFX",
+            "licenseNote": "가상 이용 조건 메모",
+            "loop": false,
+            "loudnessLufs": -18.2,
+            "modelId": "fixture-model",
+            "params": {
+              "duration_seconds": 1.5
+            },
+            "plan": "가상 등급",
+            "prompt": "가상 프롬프트(테스트용)",
+            "provider": "가상 제공자",
+            "review": {
+              "crossCheck": "2026-12-20",
+              "ownerListening": "2026-12-21",
+              "selfCheck": "2026-12-20"
+            },
+            "truePeakDbtp": -3.4
+          }
+        ],
+        "generatedBy": "scripts/audio",
+        "schemaVersion": 1
+      }
+    },
+    "courses": {
+      "invalid": [
+        {
+          "patch": [
+            {
+              "op": "set",
+              "path": "courses/0/unlockRule",
+              "value": "FREE"
+            }
+          ],
+          "why": "unlockRule 허용값 밖"
+        },
+        {
+          "patch": [
+            {
+              "op": "set",
+              "path": "courses/0/scenarioIds",
+              "value": []
+            }
+          ],
+          "why": "시나리오 없음"
+        }
+      ],
+      "valid": {
+        "contentVersion": "2026.12.16-1",
+        "courses": [
+          {
+            "descriptionKo": "가상 설명",
+            "id": "CRS-01",
+            "scenarioIds": [
+              "SCN-FIXTURE"
+            ],
+            "titleKo": "가상 코스",
+            "unlockRule": "SEQUENTIAL"
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    "glossary": {
+      "invalid": [
+        {
+          "patch": [
+            {
+              "op": "remove",
+              "path": "terms/1/source/page"
+            }
+          ],
+          "why": "REPORT_QUOTE 인데 쪽 없음"
+        },
+        {
+          "patch": [
+            {
+              "op": "set",
+              "path": "terms/0/sourceKind",
+              "value": "AI"
+            }
+          ],
+          "why": "sourceKind 허용값 밖"
+        }
+      ],
+      "valid": {
+        "contentVersion": "2026.12.16-1",
+        "schemaVersion": 1,
+        "terms": [
+          {
+            "definitionKo": "가상 정의(테스트용)",
+            "id": "TERM-001",
+            "source": {
+              "url": "https://example.org/"
+            },
+            "sourceKind": "GENERAL",
+            "termKo": "가상 용어"
+          },
+          {
+            "definitionKo": "가상 정의2(테스트용)",
+            "id": "TERM-002",
+            "source": {
+              "page": 2,
+              "scenarioId": "SCN-FIXTURE"
+            },
+            "sourceKind": "REPORT_QUOTE",
+            "termKo": "가상 용어2"
+          }
+        ]
+      }
+    },
+    "incidents": {
+      "invalid": [
+        {
+          "patch": [
+            {
+              "op": "set",
+              "path": "incidents/0/causeCategory",
+              "value": "기계 결함"
+            }
+          ],
+          "why": "causeCategory 허용값 밖"
+        },
+        {
+          "patch": [
+            {
+              "op": "set",
+              "path": "incidents/0/incidentId",
+              "value": "INC-2000-001"
+            }
+          ],
+          "why": "incidentId 규칙 위반"
+        },
+        {
+          "patch": [
+            {
+              "op": "remove",
+              "path": "incidents/0/sourceRef"
+            }
+          ],
+          "why": "sourceRef 누락"
+        },
+        {
+          "patch": [
+            {
+              "op": "set",
+              "path": "incidents/0/grade",
+              "value": "7"
+            }
+          ],
+          "why": "grade 허용값 밖"
+        },
+        {
+          "patch": [
+            {
+              "op": "set",
+              "path": "incidents/0/unitIds",
+              "value": []
+            }
+          ],
+          "why": "unitIds 비어 있음"
+        }
+      ],
+      "valid": {
+        "contentVersion": "2026.12.16-1",
+        "incidents": [
+          {
+            "causeCategory": "MECHANICAL",
+            "eventDateTime": "2000-01-01T09:30+09:00",
+            "facilityLabel": "가상1호기",
+            "generatorOutputMWe": null,
+            "grade": "0",
+            "hasSourceDocument": true,
+            "incidentId": "INC-20000101-0930-fixture-1",
+            "isMultiUnit": false,
+            "plantStateAtEvent": "가동",
+            "reactorPowerPct": 100,
+            "sourceDocumentFormat": "pdf",
+            "sourceRef": {
+              "eventDate": "2000-01-01",
+              "facilityLabel": "가상1호기",
+              "listUrl": "https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do",
+              "title": "[테스트용 가상 사건] 가상 펌프 정지"
+            },
+            "status": "CONFIRMED",
+            "systemSide": "2차",
+            "title": "[테스트용 가상 사건] 가상 펌프 정지",
+            "tripType": "AUTO",
+            "unitIds": [
+              "fixture-1"
+            ]
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    "lessons": {
+      "invalid": [
+        {
+          "patch": [
+            {
+              "op": "set",
+              "path": "lessons/0/evidenceRefs",
+              "value": []
+            }
+          ],
+          "why": "근거 없음"
+        },
+        {
+          "patch": [
+            {
+              "op": "set",
+              "path": "lessons/0/lessonId",
+              "value": "L1"
+            }
+          ],
+          "why": "lessonId 형식 위반"
+        }
+      ],
+      "valid": {
+        "contentVersion": "2026.12.16-1",
+        "lessons": [
+          {
+            "attributeCodes": [
+              "QA2"
+            ],
+            "evidenceRefs": [
+              {
+                "page": 3,
+                "quote": "가상 보고서의 인용 문장입니다(테스트용)."
+              }
+            ],
+            "incidentId": "INC-FIXTURE",
+            "lessonId": "LSN-FIXTURE-1",
+            "principleCodes": [
+              "QA"
+            ],
+            "scenarioId": "SCN-FIXTURE",
+            "textKo": "가상 교훈 문장",
+            "titleKo": "[테스트용 가상 사건] 가상 교훈"
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    "manifest": {
+      "invalid": [
+        {
+          "patch": [
+            {
+              "op": "set",
+              "path": "contentVersion",
+              "value": "v1"
+            }
+          ],
+          "why": "contentVersion 형식 위반"
+        },
+        {
+          "patch": [
+            {
+              "op": "remove",
+              "path": "counts/incidents"
+            }
+          ],
+          "why": "counts.incidents 누락"
+        },
+        {
+          "patch": [
+            {
+              "op": "set",
+              "path": "files/0/sha256",
+              "value": "abc"
+            }
+          ],
+          "why": "sha256 길이 위반"
+        },
+        {
+          "patch": [
+            {
+              "op": "set",
+              "path": "extra",
+              "value": 1
+            }
+          ],
+          "why": "알 수 없는 필드"
+        }
+      ],
+      "valid": {
+        "builtAt": "2026-12-16T10:00+09:00",
+        "contentVersion": "2026.12.16-1",
+        "counts": {
+          "glossary": 1,
+          "incidents": 1,
+          "lessons": 1,
+          "scenarios": 1
+        },
+        "excludedIncidentIds": [
+          "INC-20000101-0000-fixture-9"
+        ],
+        "files": [
+          {
+            "bytes": 10,
+            "path": "incidents.json",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "masterSetId": "opis_30yrs_list.csv",
+        "schemaVersion": 1,
+        "sourceSnapshotDate": "2026-10-24",
+        "sources": [
+          {
+            "label": "KINS OPIS",
+            "url": "https://opis.kins.re.kr/"
+          }
+        ]
+      }
+    },
+    "plants": {
+      "invalid": [
+        {
+          "patch": [
+            {
+              "op": "remove",
+              "path": "sites/0/aliases/0/evidence"
+            }
+          ],
+          "why": "별칭 근거 누락(BR-08)"
+        },
+        {
+          "patch": [
+            {
+              "op": "remove",
+              "path": "units/0/aliases/0/evidence/title"
+            }
+          ],
+          "why": "OPIS_LIST_ROW 근거에 title 없음"
+        },
+        {
+          "patch": [
+            {
+              "op": "set",
+              "path": "sites/0/aliases/0/evidence",
+              "value": {
+                "file": "a.pdf",
+                "kind": "REPORT_PAGE",
+                "quote": "인용"
+              }
+            }
+          ],
+          "why": "REPORT_PAGE 근거에 쪽 없음"
+        },
+        {
+          "patch": [
+            {
+              "op": "set",
+              "path": "units/0/reactorType",
+              "value": "BWR"
+            }
+          ],
+          "why": "reactorType 허용값 밖"
+        },
+        {
+          "patch": [
+            {
+              "op": "set",
+              "path": "units/0/operatingStatus",
+              "value": "폐로"
+            }
+          ],
+          "why": "operatingStatus 를 사건 당시 상태 어휘로 씀(BR-09)"
+        }
+      ],
+      "valid": {
+        "contentVersion": "2026.12.16-1",
+        "schemaVersion": 1,
+        "sites": [
+          {
+            "aliases": [
+              {
+                "aliasKo": "옛가상",
+                "evidence": {
+                  "kind": "PUBLIC_URL",
+                  "url": "https://example.org/rename"
+                }
+              }
+            ],
+            "nameEn": "Fixture",
+            "nameKo": "가상",
+            "siteId": "fixture"
+          }
+        ],
+        "source": {
+          "label": "가상 출처",
+          "url": "https://example.org/",
+          "verifiedAt": "2026-12-16"
+        },
+        "units": [
+          {
+            "aliases": [
+              {
+                "aliasKo": "옛가상 1호기",
+                "evidence": {
+                  "eventDate": "2000-01-01",
+                  "facilityLabel": "가상1호기",
+                  "kind": "OPIS_LIST_ROW",
+                  "title": "[테스트용 가상 사건] 옛가상 1호기 펌프 정지",
+                  "url": "https://opis.kins.re.kr/"
+                }
+              }
+            ],
+            "commercialOperation": null,
+            "constructionStart": "1990-01-01",
+            "grossMWe": 1000,
+            "nameEn": "Fixture-1",
+            "nameKo": "가상1호기",
+            "netMWe": null,
+            "operatingStatus": "운영",
+            "reactorType": "PWR",
+            "shutdownDate": null,
+            "siteId": "fixture",
+            "supplier": null,
+            "unitId": "fixture-1",
+            "unitNo": 1,
+            "verifiedAt": "2026-12-16"
+          }
+        ]
+      }
+    },
+    "principles": {
+      "invalid": [
+        {
+          "patch": [
+            {
+              "op": "set",
+              "path": "attributes/0/attributeCode",
+              "value": "PA.1"
+            }
+          ],
+          "why": "속성 코드에 점 사용(PA.1)"
+        },
+        {
+          "patch": [
+            {
+              "op": "remove",
+              "path": "attributes/0/gameTier"
+            }
+          ],
+          "why": "등급 누락"
+        },
+        {
+          "patch": [
+            {
+              "op": "set",
+              "path": "source",
+              "value": "INPO"
+            }
+          ],
+          "why": "출처 문구 다름"
+        },
+        {
+          "patch": [
+            {
+              "op": "remove",
+              "path": "principles/9"
+            }
+          ],
+          "why": "원칙 9개"
+        }
+      ],
+      "valid": {
+        "attributes": [
+          {
+            "attributeCode": "PA1",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "PA",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "PA2",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "PA",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "PA3",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "PA",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "PA4",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "PA",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "QA1",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "QA",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "QA2",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "QA",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "QA3",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "QA",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "QA4",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "QA",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "CO1",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "CO",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "CO2",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "CO",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "CO3",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "CO",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "CO4",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "CO",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "LA1",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "LA",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "LA2",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "LA",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "LA3",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "LA",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "LA4",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "LA",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "DM1",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "DM",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "DM2",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "DM",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "DM3",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "DM",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "DM4",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "DM",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "WE1",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "WE",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "WE2",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "WE",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "WE3",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "WE",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "WE4",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "WE",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "CL1",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "CL",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "CL2",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "CL",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "CL3",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "CL",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "CL4",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "CL",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "PI1",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "PI",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "PI2",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "PI",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "PI3",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "PI",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "PI4",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "PI",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "RC1",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "RC",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "RC2",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "RC",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "RC3",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "RC",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "RC4",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "RC",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "WP1",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "WP",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "WP2",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "WP",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "WP3",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "WP",
+            "statementKo": "가상 속성 문장(테스트용)."
+          },
+          {
+            "attributeCode": "WP4",
+            "gameTier": "CORE",
+            "labelKo": "가상 속성",
+            "principleCode": "WP",
+            "statementKo": "가상 속성 문장(테스트용)."
+          }
+        ],
+        "contentVersion": "2026.12.16-1",
+        "principles": [
+          {
+            "attributeCodes": [
+              "PA1"
+            ],
+            "labelEn": "Fixture",
+            "principleCode": "PA",
+            "principleNo": 1,
+            "statementKo": "가상 원칙 문장(테스트용)."
+          },
+          {
+            "attributeCodes": [
+              "QA1"
+            ],
+            "labelEn": "Fixture",
+            "principleCode": "QA",
+            "principleNo": 2,
+            "statementKo": "가상 원칙 문장(테스트용)."
+          },
+          {
+            "attributeCodes": [
+              "CO1"
+            ],
+            "labelEn": "Fixture",
+            "principleCode": "CO",
+            "principleNo": 3,
+            "statementKo": "가상 원칙 문장(테스트용)."
+          },
+          {
+            "attributeCodes": [
+              "LA1"
+            ],
+            "labelEn": "Fixture",
+            "principleCode": "LA",
+            "principleNo": 4,
+            "statementKo": "가상 원칙 문장(테스트용)."
+          },
+          {
+            "attributeCodes": [
+              "DM1"
+            ],
+            "labelEn": "Fixture",
+            "principleCode": "DM",
+            "principleNo": 5,
+            "statementKo": "가상 원칙 문장(테스트용)."
+          },
+          {
+            "attributeCodes": [
+              "WE1"
+            ],
+            "labelEn": "Fixture",
+            "principleCode": "WE",
+            "principleNo": 6,
+            "statementKo": "가상 원칙 문장(테스트용)."
+          },
+          {
+            "attributeCodes": [
+              "CL1"
+            ],
+            "labelEn": "Fixture",
+            "principleCode": "CL",
+            "principleNo": 7,
+            "statementKo": "가상 원칙 문장(테스트용)."
+          },
+          {
+            "attributeCodes": [
+              "PI1"
+            ],
+            "labelEn": "Fixture",
+            "principleCode": "PI",
+            "principleNo": 8,
+            "statementKo": "가상 원칙 문장(테스트용)."
+          },
+          {
+            "attributeCodes": [
+              "RC1"
+            ],
+            "labelEn": "Fixture",
+            "principleCode": "RC",
+            "principleNo": 9,
+            "statementKo": "가상 원칙 문장(테스트용)."
+          },
+          {
+            "attributeCodes": [
+              "WP1"
+            ],
+            "labelEn": "Fixture",
+            "principleCode": "WP",
+            "principleNo": 10,
+            "statementKo": "가상 원칙 문장(테스트용)."
+          }
+        ],
+        "schemaVersion": 1,
+        "source": "사용자 제공 한수원 모델 (2026-12-16), INPO 12-012 기반"
+      }
+    },
+    "scenario": {
+      "invalid": [
+        {
+          "patch": [
+            {
+              "op": "remove",
+              "path": "timeline/0/evidence"
+            }
+          ],
+          "why": "타임라인 카드 근거 누락(AI-02)"
+        },
+        {
+          "patch": [
+            {
+              "op": "set",
+              "path": "briefing/causeCategory",
+              "value": "MECHANICAL"
+            }
+          ],
+          "why": "브리핑에 원인 노출(FR-02)"
+        },
+        {
+          "patch": [
+            {
+              "op": "set",
+              "path": "timeline/0/evidence/quote",
+              "value": "짧음"
+            }
+          ],
+          "why": "인용 8자 미만"
+        },
+        {
+          "patch": [
+            {
+              "op": "remove",
+              "path": "decisionPoints/0/choices/1"
+            }
+          ],
+          "why": "선택지 1개"
+        },
+        {
+          "patch": [
+            {
+              "op": "remove",
+              "path": "decisionPoints/0/choices/0/isFictional"
+            }
+          ],
+          "why": "isFictional 누락(BR-13)"
+        }
+      ],
+      "valid": {
+        "breakpoint": {
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "가상 보고서의 인용 문장입니다(테스트용)."
+            }
+          ],
+          "explanationKo": "가상 해설",
+          "validAttributeCodes": [
+            "QA2"
+          ],
+          "validCardIds": [
+            "SCN-FIXTURE-T1"
+          ],
+          "validPrincipleCodes": [
+            "QA"
+          ]
+        },
+        "briefing": {
+          "eventDateTime": "2000-01-01T09:30+09:00",
+          "facilityLabel": "가상1호기",
+          "plantStateAtEvent": "가동",
+          "reactorPowerPct": 100,
+          "systemSide": "2차",
+          "unitIds": [
+            "fixture-1"
+          ]
+        },
+        "contentVersion": "2026.12.16-1",
+        "decisionPoints": [
+          {
+            "choices": [
+              {
+                "attributeEffects": [
+                  {
+                    "attributeCode": "QA2",
+                    "delta": 1
+                  }
+                ],
+                "choiceId": "SCN-FIXTURE-DP1-C1",
+                "feedbackKo": "가상 피드백",
+                "isFictional": true,
+                "practiceTags": [
+                  "STOP_WHEN_UNSURE"
+                ],
+                "textKo": "가상 선택지"
+              },
+              {
+                "attributeEffects": [
+                  {
+                    "attributeCode": "QA2",
+                    "delta": 1
+                  }
+                ],
+                "choiceId": "SCN-FIXTURE-DP1-C2",
+                "feedbackKo": "가상 피드백",
+                "isFictional": true,
+                "practiceTags": [
+                  "STOP_WHEN_UNSURE"
+                ],
+                "textKo": "가상 선택지"
+              }
+            ],
+            "contextFacts": [
+              {
+                "evidence": {
+                  "page": 3,
+                  "quote": "가상 보고서의 인용 문장입니다(테스트용)."
+                },
+                "textKo": "가상 상황"
+              }
+            ],
+            "decisionPointId": "SCN-FIXTURE-DP1",
+            "promptKo": "가상 판단 지점"
+          }
+        ],
+        "difficulty": 1,
+        "incidentId": "INC-FIXTURE",
+        "lessonIds": [
+          "LSN-FIXTURE-1"
+        ],
+        "links": [
+          {
+            "attributeCode": "QA2",
+            "evidence": {
+              "page": 3,
+              "quote": "가상 보고서의 인용 문장입니다(테스트용)."
+            },
+            "principleCode": "QA",
+            "rationaleKo": "가상 근거 설명"
+          }
+        ],
+        "reveal": {
+          "causeCategory": "MECHANICAL",
+          "grade": "0",
+          "sourceRef": {
+            "eventDate": "2000-01-01",
+            "facilityLabel": "가상1호기",
+            "listUrl": "https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do",
+            "title": "[테스트용 가상 사건] 가상 펌프 정지"
+          },
+          "summaryKo": [
+            {
+              "evidence": {
+                "page": 3,
+                "quote": "가상 보고서의 인용 문장입니다(테스트용)."
+              },
+              "textKo": "가상 요약"
+            }
+          ],
+          "tripType": "AUTO"
+        },
+        "reviewSummary": {
+          "crossCheckedAt": "2026-12-16",
+          "selfCheckedAt": "2026-12-16"
+        },
+        "role": "operator",
+        "scenarioId": "SCN-FIXTURE",
+        "schemaVersion": 1,
+        "timeline": [
+          {
+            "cardId": "SCN-FIXTURE-T1",
+            "evidence": {
+              "page": 3,
+              "quote": "가상 보고서의 인용 문장입니다(테스트용)."
+            },
+            "glossaryIds": [
+              "TERM-001"
+            ],
+            "textKo": "가상 사실 문장"
+          }
+        ],
+        "titleKo": "[테스트용 가상 사건] 자리 표시 시나리오"
+      }
+    },
+    "scenarios-index": {
+      "invalid": [
+        {
+          "patch": [
+            {
+              "op": "set",
+              "path": "scenarios/0/role",
+              "value": "manager"
+            }
+          ],
+          "why": "role 허용값 밖"
+        },
+        {
+          "patch": [
+            {
+              "op": "set",
+              "path": "scenarios/0/difficulty",
+              "value": 9
+            }
+          ],
+          "why": "difficulty 범위 밖"
+        },
+        {
+          "patch": [
+            {
+              "op": "set",
+              "path": "scenarios/0/courseIds",
+              "value": [
+                "course1"
+              ]
+            }
+          ],
+          "why": "courseIds 형식 위반"
+        }
+      ],
+      "valid": {
+        "contentVersion": "2026.12.16-1",
+        "scenarios": [
+          {
+            "courseIds": [
+              "CRS-01"
+            ],
+            "difficulty": 1,
+            "estMinutes": 5,
+            "incidentId": "INC-FIXTURE",
+            "principleCodes": [
+              "QA"
+            ],
+            "role": "operator",
+            "scenarioId": "SCN-FIXTURE",
+            "titleKo": "[테스트용 가상 사건] 자리 표시 시나리오"
+          }
+        ],
+        "schemaVersion": 1
+      }
+    }
+  }
+}

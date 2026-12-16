@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "public/audio/manifest.json — 오디오 매니페스트 (ENT-20, ENT-21)",
+  "description": "docs/3-architecture.md 9.2절. 청취 검수(ownerListening)까지 마친 자산만 싣는다(BR-44). 이용 조건 메모 필수(BR-46).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "audioVersion", "generatedBy", "cues"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "audioVersion": { "type": "string", "pattern": "^\\d{4}\\.\\d{2}\\.\\d{2}-\\d+$" },
+    "generatedBy": { "type": "string", "const": "scripts/audio" },
+    "cues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "cueId", "kind", "file", "format", "bytes", "durationMs", "loop", "loudnessLufs", "truePeakDbtp",
+          "defaultGainDb", "provider", "endpoint", "modelId", "params", "prompt", "generatedAt", "plan",
+          "licenseNote", "review"
+        ],
+        "properties": {
+          "cueId": { "type": "string", "pattern": "^(sfx|bgm)\\.[a-z]+(\\.[a-z]+)*$" },
+          "kind": { "type": "string", "enum": ["SFX", "BGM"] },
+          "file": { "type": "string", "pattern": "^/audio/(sfx|bgm)/[a-z.]+\\.mp3$" },
+          "format": { "type": "string", "const": "audio/mpeg" },
+          "bytes": { "type": "integer", "minimum": 1 },
+          "durationMs": { "type": "integer", "minimum": 1 },
+          "loop": { "type": "boolean" },
+          "loudnessLufs": { "type": "number" },
+          "truePeakDbtp": { "type": "number" },
+          "defaultGainDb": { "type": "number" },
+          "provider": { "type": "string", "minLength": 1 },
+          "endpoint": { "type": "string", "minLength": 1 },
+          "modelId": { "type": "string", "minLength": 1 },
+          "params": { "type": "object" },
+          "prompt": { "type": "string", "minLength": 1 },
+          "generatedAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}\\+09:00$" },
+          "plan": { "type": "string", "minLength": 1 },
+          "licenseNote": { "type": "string", "minLength": 1 },
+          "review": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["selfCheck", "crossCheck", "ownerListening"],
+            "properties": {
+              "selfCheck": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+              "crossCheck": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+              "ownerListening": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -104,12 +104,12 @@
 - **설명**: `scripts/__init__.py`, `scripts/preprocess/` 패키지(`cli.py` 하위 명령 `build`·`verify`), `requirements.txt`, 그리고 4.2절 9개 파일 + 오디오 매니페스트의 JSON Schema(`shared/schemas/*.schema.json`)를 만든다. TS 쪽 타입(`shared/types`)과 ajv 계약 테스트 틀도 만든다.
 
 **완료 조건**
-- [ ] `shared/schemas/`에 manifest, incidents, plants, principles, scenarios-index, scenario, lessons, glossary, courses, audio-manifest 스키마가 있고 각각 유효·무효 표본으로 pytest와 Vitest 양쪽에서 검증된다
-- [ ] `shared/types/`의 TS 타입이 스키마와 일치하는지 확인하는 테스트가 있다(필드 누락 시 실패)
-- [ ] `npm run data:build`가 `python3 -m scripts.preprocess.cli build`를 실행하고, 입력이 없으면 원인을 알리는 메시지로 끝난다
-- [ ] `tests/contract/`가 `public/data/`의 모든 JSON을 스키마로 검증한다(파일이 없으면 건너뛰지 않고 "없음"을 보고)
-- [ ] 루트에 Python 설정 파일(`requirements.txt`, `pyproject.toml`)이 없다
-- [ ] Python 커버리지 90% 이상
+- [x] `shared/schemas/`에 manifest, incidents, plants, principles, scenarios-index, scenario, lessons, glossary, courses, audio-manifest 스키마가 있고 각각 유효·무효 표본으로 pytest와 Vitest 양쪽에서 검증된다
+- [x] `shared/types/`의 TS 타입이 스키마와 일치하는지 확인하는 테스트가 있다(필드 누락 시 실패)
+- [x] `npm run data:build`가 `python3 -m scripts.preprocess.cli build`를 실행하고, 입력이 없으면 원인을 알리는 메시지로 끝난다
+- [x] `tests/contract/`가 `public/data/`의 모든 JSON을 스키마로 검증한다(파일이 없으면 건너뛰지 않고 "없음"을 보고)
+- [x] 루트에 Python 설정 파일(`requirements.txt`, `pyproject.toml`)이 없다
+- [x] Python 커버리지 90% 이상
 
 ### 작업 6. 원천 자료 인벤토리
 - **레이어**: 데이터 전처리
@@ -118,11 +118,11 @@
 - **설명**: `data-src/opis/`의 CSV 472행과 보고서 파일 396개(별도 저장소 `opis-edu-data`를 `data-src/opis/reports/`에 링크, `data-src/README.md`)를 대조해 인벤토리를 만든다(사건별 파일 목록, 원문 없는 사건, 사건에 안 맞는 파일). 체크섬 파일도 만든다.
 
 **완료 조건**
-- [ ] `data-src/opis/SHA256SUMS`가 생성되고, 검증 명령이 모두 OK다
-- [ ] 인벤토리 리포트(`scripts/preprocess/.cache/reports/inventory.json`과 요약 `data-src/opis/INVENTORY.md`)에 CSV 상태별 건수(완료 384, 완료(HWP) 3, 미등록 85)와 파일 매칭 결과가 있다
-- [ ] 파일 이름의 HTML 엔터티(`&#039;`, `&#034;`)를 디코딩해 CSV 제목과 맞추고, `data-src/README.md`의 이름 줄인 2개 파일도 매칭된다
-- [ ] 원문 있음으로 표시된 사건 중 파일을 못 찾은 사건이 0건이거나, 있으면 목록으로 보고했다
-- [ ] 매칭 로직 pytest 90% 이상
+- [x] `data-src/opis/SHA256SUMS`가 생성되고, 검증 명령이 모두 OK다
+- [x] 인벤토리 리포트(`scripts/preprocess/.cache/reports/inventory.json`과 요약 `data-src/opis/INVENTORY.md`)에 CSV 상태별 건수(완료 384, 완료(HWP) 3, 미등록 85)와 파일 매칭 결과가 있다
+- [x] 파일 이름의 HTML 엔터티(`&#039;`, `&#034;`)를 디코딩해 CSV 제목과 맞추고, `data-src/README.md`의 이름 줄인 2개 파일도 매칭된다
+- [x] 원문 있음으로 표시된 사건 중 파일을 못 찾은 사건이 0건이거나, 있으면 목록으로 보고했다
+- [x] 매칭 로직 pytest 90% 이상
 
 ### 작업 7. 사건 정규화 (CP-01) → `incidents.json` 초안
 - **레이어**: 데이터 전처리
@@ -131,12 +131,12 @@
 - **설명**: CSV를 사건 레코드로 바꾸고 안정 ID를 만든다. 호기 매칭은 작업 8에서 채운다.
 
 **완료 조건**
-- [ ] 472행 모두 파싱(실패 0건), 허용값 밖 값이 있으면 빌드가 실패한다(표본 테스트)
-- [ ] `incidentId`가 `INC-YYYYMMDD-HHMM-<unitId>` 규칙으로 결정적으로 생성되고, 두 번 실행해도 같다. 충돌 시 접미사 규칙(4.1절) 테스트
-- [ ] 제목의 HTML 엔터티가 디코딩되고 원문 의미는 바뀌지 않는다
-- [ ] 조사중·평가예정 사건에 `status`가 표시된다(`BR-06`)
-- [ ] `sourceRef`에 목록 URL·일자·시설·제목이 들어간다(`FM-12`, `OQ-04` 기본값)
-- [ ] pytest 90% 이상
+- [x] 472행 모두 파싱(실패 0건), 허용값 밖 값이 있으면 빌드가 실패한다(표본 테스트)
+- [x] `incidentId`가 `INC-YYYYMMDD-HHMM-<unitId>` 규칙으로 결정적으로 생성되고, 두 번 실행해도 같다. 충돌 시 접미사 규칙(4.1절) 테스트
+- [x] 제목의 HTML 엔터티가 디코딩되고 원문 의미는 바뀌지 않는다
+- [x] 조사중·평가예정 사건에 `status`가 표시된다(`BR-06`)
+- [x] `sourceRef`에 목록 URL·일자·시설·제목이 들어간다(`FM-12`, `OQ-04` 기본값)
+- [x] pytest 90% 이상
 
 ### 작업 8. 호기 레지스트리 (CP-02) → `plants.json`
 - **레이어**: 데이터 전처리 + 콘텐츠
@@ -145,11 +145,11 @@
 - **설명**: 도메인 부록 A 표를 `data-src/opis/plants_opis_2026-12-16.csv`로 그대로 옮기고, `content/aliases.yaml`(옛 명칭 → 현재 호기, 근거 필수)을 만든 뒤 사건의 "시설" 값을 호기에 매칭한다.
 
 **완료 조건**
-- [ ] 부록 A 32개 호기 값이 CSV와 한 글자도 다르지 않다(문서 표와 비교하는 테스트)
-- [ ] 모든 사건의 "시설" 값이 호기에 매칭된다. "외 N개 호기"는 대표 호기 + `isMultiUnit: true`(`BR-07`)
-- [ ] `content/aliases.yaml`의 모든 별칭에 근거(보고서 쪽 또는 공개 URL)가 있고, 근거가 없으면 빌드가 실패한다(`BR-08`)
-- [ ] 사건 당시 상태와 현재 운영 상태가 다른 필드로 분리된다(`BR-09`)
-- [ ] pytest 90% 이상
+- [x] 부록 A 32개 호기 값이 CSV와 한 글자도 다르지 않다(문서 표와 비교하는 테스트)
+- [x] 모든 사건의 "시설" 값이 호기에 매칭된다. "외 N개 호기"는 대표 호기 + `isMultiUnit: true`(`BR-07`)
+- [x] `content/aliases.yaml`의 모든 별칭에 근거(보고서 쪽 또는 공개 URL)가 있고, 근거가 없으면 빌드가 실패한다(`BR-08`)
+- [x] 사건 당시 상태와 현재 운영 상태가 다른 필드로 분리된다(`BR-09`)
+- [x] pytest 90% 이상
 
 ### 작업 9. 원칙·속성 (CP-03) → `principles.json`
 - **레이어**: 데이터 전처리 + 콘텐츠
@@ -158,11 +158,11 @@
 - **설명**: `docs/ref-khnp-safety-culture-model.md`를 파싱해 10원칙·40속성을 만들고 `content/game-tiers.yaml`(도메인 3.5절 등급)을 합친다.
 
 **완료 조건**
-- [ ] 원칙 10개·속성 40개, 코드가 `PA1` 형식이다
-- [ ] 원칙명·원칙 문장·속성명·속성 문장이 ref 파일과 글자 단위로 같다(전수 비교 테스트)
-- [ ] 40개 속성 모두 등급(`CORE`/`SUPPORTING`/`ORGANIZATIONAL`)이 있고 도메인 3.5절과 같다
-- [ ] 출처 문구 "사용자 제공 한수원 모델 (2026-12-16), INPO 12-012 기반"이 들어간다
-- [ ] pytest 90% 이상
+- [x] 원칙 10개·속성 40개, 코드가 `PA1` 형식이다
+- [x] 원칙명·원칙 문장·속성명·속성 문장이 ref 파일과 글자 단위로 같다(전수 비교 테스트)
+- [x] 40개 속성 모두 등급(`CORE`/`SUPPORTING`/`ORGANIZATIONAL`)이 있고 도메인 3.5절과 같다
+- [x] 출처 문구 "사용자 제공 한수원 모델 (2026-12-16), INPO 12-012 기반"이 들어간다
+- [x] pytest 90% 이상
 
 ### 작업 10. 텍스트 추출 (CP-05)
 - **레이어**: 데이터 전처리

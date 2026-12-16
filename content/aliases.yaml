@@ -1,0 +1,144 @@
+# 발전소·호기 별칭표 — 옛 명칭 → 현재 발전소·호기 (도메인 BR-08, OQ-07, PRD CP-02)
+#
+# 규칙
+# - 모든 항목에 근거(evidence)가 있어야 한다. 근거가 없거나 맞지 않으면 data:build 가 실패한다.
+# - 근거 종류
+#   OPIS_LIST_ROW : 정본 CSV(OPIS 사건 목록) 행. 시설 열은 현재 호기명, 사건제목은 옛 명칭으로 적힌 행이다.
+#                   전처리가 eventDate·facilityLabel·title 로 CSV 행을 다시 찾아 시설이 대상 호기인지,
+#                   제목에 별칭이 있는지(공백 무시) 확인한다. url 은 OPIS 사건 목록(공개 URL)이다.
+#   REPORT_PAGE   : 보고서 원문 쪽(file, page, quote)
+#   PUBLIC_URL    : 공개 자료 URL(url, note)
+# - 사건 제목 원문은 바꾸지 않는다(BR-08). 화면에는 원문 제목 + 현재 호기명을 함께 보여 준다(PQ-08).
+# - 근거 행은 제외(사망사고) 후보가 아닌 사건에서 고른다(BR-12, 작업 11).
+# - [가정] 근거는 OPIS 가 같은 사건을 현재 호기명 시설 아래 옛 명칭 제목으로 등재했다는 사실이다.
+#   명칭 변경 공식 공고 URL 은 아직 붙이지 않았다(OQ-07). 찾으면 PUBLIC_URL 근거로 바꾸거나 note 에 더한다.
+
+aliases:
+  - aliasKo: 영광
+    target: { type: site, id: hanbit }
+    evidence:
+      kind: OPIS_LIST_ROW
+      url: https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do
+      eventDate: "1996-01-23"
+      facilityLabel: 한빛1호기
+      title: "영광 1호기 원자로보호계통에 대한 가동중시험 중 터빈정지 오신호에 의한 원자로 정지"
+  - aliasKo: 울진
+    target: { type: site, id: hanul }
+    evidence:
+      kind: OPIS_LIST_ROW
+      url: https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do
+      eventDate: "1996-02-02"
+      facilityLabel: 한울1호기
+      title: "울진 1호기 주급수제어계통 카드이상으로 주급수 유량 증가에 의한 원자로 정지"
+  - aliasKo: 영광1호기
+    target: { type: unit, id: hanbit-1 }
+    evidence:
+      kind: OPIS_LIST_ROW
+      url: https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do
+      eventDate: "1996-01-23"
+      facilityLabel: 한빛1호기
+      title: "영광 1호기 원자로보호계통에 대한 가동중시험 중 터빈정지 오신호에 의한 원자로 정지"
+  - aliasKo: 영광2호기
+    target: { type: unit, id: hanbit-2 }
+    evidence:
+      kind: OPIS_LIST_ROW
+      url: https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do
+      eventDate: "1996-08-07"
+      facilityLabel: 한빛2호기
+      title: "영광 2호기 증기발생기 세관누설 보수를 위한 원자로 수동정지"
+  - aliasKo: 영광3호기
+    target: { type: unit, id: hanbit-3 }
+    evidence:
+      kind: OPIS_LIST_ROW
+      url: https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do
+      eventDate: "1996-02-13"
+      facilityLabel: 한빛3호기
+      title: "영광 3호기 정기점검 중 공학적안전설비 동작신호에 의한 원자로건물내로의 붕산수 누출"
+  - aliasKo: 영광4호기
+    target: { type: unit, id: hanbit-4 }
+    evidence:
+      kind: OPIS_LIST_ROW
+      url: https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do
+      eventDate: "1996-05-15"
+      facilityLabel: 한빛4호기
+      title: "영광 4호기 소내 전원공급계통 정비작업중 주급수가 상실되어 증기발생기 저-저신호에 의한 원자로 정지"
+  - aliasKo: 영광5호기
+    target: { type: unit, id: hanbit-5 }
+    evidence:
+      kind: OPIS_LIST_ROW
+      url: https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do
+      eventDate: "2001-12-31"
+      facilityLabel: 한빛5호기
+      title: "영광 5호기 송전계통 낙뢰에 의한 원자로 정지 (시운전)"
+  - aliasKo: 영광6호기
+    target: { type: unit, id: hanbit-6 }
+    evidence:
+      kind: OPIS_LIST_ROW
+      url: https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do
+      eventDate: "2002-10-01"
+      facilityLabel: 한빛6호기
+      title: "영광 6호기 터빈 고 진동에 의한 원자로 정지 (시운전)"
+  - aliasKo: 울진1호기
+    target: { type: unit, id: hanul-1 }
+    evidence:
+      kind: OPIS_LIST_ROW
+      url: https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do
+      eventDate: "1996-02-02"
+      facilityLabel: 한울1호기
+      title: "울진 1호기 주급수제어계통 카드이상으로 주급수 유량 증가에 의한 원자로 정지"
+  - aliasKo: 울진2호기
+    target: { type: unit, id: hanul-2 }
+    evidence:
+      kind: OPIS_LIST_ROW
+      url: https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do
+      eventDate: "1996-09-14"
+      facilityLabel: 한울2호기
+      title: "울진 2호기 취수구 해파리떼 유입에 의한 원자로 정지"
+  - aliasKo: 울진3호기
+    target: { type: unit, id: hanul-3 }
+    evidence:
+      kind: OPIS_LIST_ROW
+      url: https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do
+      eventDate: "1998-01-04"
+      facilityLabel: 한울3호기
+      title: "울진 3호기 주급수펌프 정지로 인한 원자로 정지 (시운전)"
+  - aliasKo: 울진4호기
+    target: { type: unit, id: hanul-4 }
+    evidence:
+      kind: OPIS_LIST_ROW
+      url: https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do
+      eventDate: "1999-12-03"
+      facilityLabel: 한울4호기
+      title: "울진 4호기 증기발생기 주급수제어밸브 고장으로 인한 원자로 정지 (시운전)"
+  - aliasKo: 울진5호기
+    target: { type: unit, id: hanul-5 }
+    evidence:
+      kind: OPIS_LIST_ROW
+      url: https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do
+      eventDate: "2004-01-04"
+      facilityLabel: 한울5호기
+      title: "울진 5호기 주급수 출구밸브 비정상 닫힘에 의한 원자로 정지 (시운전)"
+  - aliasKo: 울진6호기
+    target: { type: unit, id: hanul-6 }
+    evidence:
+      kind: OPIS_LIST_ROW
+      url: https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do
+      eventDate: "2005-06-29"
+      facilityLabel: 한울6호기
+      title: "울진 6호기 발전소보호계통 시험 중 인적 실수로 인한 고-대수 출력 준위 원자로보호 신호에 의한 원자로정지"
+  - aliasKo: 신고리3호기
+    target: { type: unit, id: saeul-1 }
+    evidence:
+      kind: OPIS_LIST_ROW
+      url: https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do
+      eventDate: "2016-01-24"
+      facilityLabel: 새울1호기
+      title: "신고리 3호기 가압기 안전방출밸브 정비를 위한 원자로 수동정지"
+  - aliasKo: 신고리4호기
+    target: { type: unit, id: saeul-2 }
+    evidence:
+      kind: OPIS_LIST_ROW
+      url: https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do
+      eventDate: "2021-05-29"
+      facilityLabel: 새울2호기
+      title: "신고리 4호기 발전기 여자기 관련 설비 화재 및 정비를 위한 원자로 수동정지"
