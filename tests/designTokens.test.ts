@@ -93,7 +93,7 @@ describe("임의 값·금지 클래스 검사 (13절, 14절)", () => {
 describe("자체 호스팅 글꼴 (3절)", () => {
   const fonts = [
     "PretendardVariable-subset.woff2",
-    "NotoSerifKR-SemiBold-subset.woff2",
+    "MaruBuri-SemiBold-subset.woff2",
     "IBMPlexMono-Regular-latin.woff2",
     "IBMPlexMono-Medium-latin.woff2",
   ];
@@ -112,7 +112,7 @@ describe("자체 호스팅 글꼴 (3절)", () => {
     expect(size(fonts[3])).toBeLessThanOrEqual(25 * 1024);
   });
 
-  it.each(["OFL-Pretendard.txt", "OFL-NotoSerifKR.txt", "OFL-IBMPlexMono.txt"])("%s 에 SIL OFL 1.1 이 있다", (name) => {
+  it.each(["OFL-Pretendard.txt", "OFL-MaruBuri.txt", "OFL-IBMPlexMono.txt"])("%s 에 SIL OFL 1.1 이 있다", (name) => {
     expect(readFileSync(join(ROOT, "public/fonts", name), "utf-8")).toContain("SIL OPEN FONT LICENSE Version 1.1");
   });
 

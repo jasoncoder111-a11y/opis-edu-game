@@ -12,6 +12,8 @@ import { ArchiveScreen } from "../features/archive/ArchiveScreen";
 import { ArchiveDetailScreen } from "../features/archive/ArchiveDetailScreen";
 import { CourseScreen } from "../features/courses/CourseScreen";
 import { SettingsScreen } from "../features/settings/SettingsScreen";
+import { MapScreen } from "../features/map/MapScreen";
+import { StageScreen } from "../features/stage/StageScreen";
 import { AboutScreen } from "../features/about/AboutScreen";
 
 /** docs/3-architecture.md 7.1절의 라우트 표. 라우터 종류(Browser/Memory)는 바깥에서 정한다 */
@@ -22,6 +24,8 @@ export function AppRoutes() {
         <Route path="/" element={<HomeScreen />} />
         <Route path="/welcome" element={<WelcomeScreen />} />
         <Route path="/play/:scenarioId" element={<PlayScreen />} />
+        <Route path="/map" element={<MapScreen />} />
+        <Route path="/stage/:stageId" element={<StageScreen />} />
         <Route path="/collection" element={<CollectionScreen />} />
         <Route path="/collection/:principleCode" element={<CollectionDetailScreen />} />
         <Route path="/principles" element={<PrinciplesScreen />} />
