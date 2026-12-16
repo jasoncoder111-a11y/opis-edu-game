@@ -6,7 +6,7 @@
 | 프로젝트 / 저장소 | opis-edu-game · https://github.com/jasoncoder111-a11y/opis-edu-game |
 | 버전 / 상태 | v0.6 · ElevenLabs 이용 조건 결정 반영(2026-12-16) |
 | 작성일 | 2026-12-16 (KST) |
-| 후속 문서 | 2-prd.md (v0.4), 3-architecture.md, 4-style-guide.md, 5-plan.md (v0.1) |
+| 후속 문서 | 2-prd.md (v0.5), 3-architecture.md (v0.2), 4-style-guide.md, 5-plan.md (v0.3) |
 | 독자 | 기획 검토자(사용자), Claude Code 에이전트(business-analyst, api-designer, backend-expert, frontend-expert, ui-designer, security-auditor, technical-writer, document-engineer) |
 
 > **이 문서를 읽는 Claude Code 에이전트에게**
