@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { usePageTitle } from "../../app/usePageTitle";
 import { formatKstDate } from "./kstDate";
 
@@ -38,6 +39,14 @@ export function HomeScreen({ now }: HomeScreenProps) {
           자리표시 화면이에요. 사건 자료와 코스는 이후 작업에서 연결해요.
         </p>
       </div>
+
+      <Link
+        to="/map"
+        className="flex min-h-14 items-center justify-between border-2 border-primary bg-primary px-4 py-2 font-serif text-title font-semibold text-on-primary hover:bg-primary-hover"
+      >
+        <span>고리 끊기 시작</span>
+        <span aria-hidden="true">→</span>
+      </Link>
 
       <section aria-labelledby="today-record" className="rule-head border-x border-b border-border bg-surface">
         <div className="px-4 pb-3 pt-3">

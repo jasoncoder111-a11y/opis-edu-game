@@ -13,7 +13,7 @@ export const TABS: readonly TabItem[] = [
   { to: "/settings", label: "설정" },
 ];
 
-/** 탭을 숨기는 화면: 플레이 중(docs/3-architecture.md 7.1절)과 첫 실행 안내 */
+/** 탭을 숨기는 화면: 플레이 중(퍼즐 스테이지 포함, docs/3-architecture.md 7.1절)과 첫 실행 안내 */
 export function isTabsHidden(pathname: string): boolean {
-  return pathname === "/welcome" || pathname === "/play" || pathname.startsWith("/play/");
+  return pathname === "/welcome" || pathname === "/play" || pathname.startsWith("/play/") || pathname.startsWith("/stage/");
 }
