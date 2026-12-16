@@ -4,7 +4,7 @@
 |---|---|
 | 문서 ID | DOC-5 (`docs/5-plan.md`) |
 | 버전 / 상태 | v0.4 · 작업 1에 AI Studio 가져오기 제약 관문 추가(2026-12-16) |
-| 선행 문서 | 도메인 v0.7, PRD v0.6, `docs/3-architecture.md` v0.3, `docs/4-style-guide.md` v0.3, `CLAUDE.md` |
+| 선행 문서 | 도메인 v0.7, PRD v0.6, `docs/3-architecture.md` v0.4, `docs/4-style-guide.md` v0.3, `CLAUDE.md` |
 | 실행 방법 | Claude Code에서 `/develop-feature <작업 번호>` (예: `/develop-feature 7`) |
 
 ## 이 문서 읽는 법 (`/develop-feature` 계약)
@@ -42,14 +42,14 @@
 - [x] Import 전 추적 파일 수(`git ls-files | wc -l`, 1,000 미만)와 바이너리 blob 해시 목록(`*.pdf`·`*.hwp`·`*.mp3`·`*.woff2`·`*.png`)을 12.3절에 기록했다(2026-12-16: 40개, 바이너리 0개)
 - [x] 골격에서 `npm install`, `npm run dev`(http://localhost:3000, 0.0.0.0), `npm run build`, `npm run start`, `npm test`, `npm run lint`가 모두 성공한다
 - [x] 화면에 "opis-edu-game 골격" 문구가 보이고, 이를 확인하는 Vitest 테스트가 통과한다
-- [ ] Import 전 기준 커밋 해시를 `docs/3-architecture.md` 12.3절 표에 기록했다
-- [ ] [사용자] GitHub push → AI Studio 첫 화면 + → Import from GitHub → 미리보기에서 골격 화면 확인 → AI Studio 파일 수가 GitHub와 같고 `src/`·`server.ts`·`data-src/`가 있는지 확인(다르면 Force push 하지 않고 멈춤) → Sync to GitHub → Force push를 마쳤다
-- [ ] Force push 후 바이너리 blob 해시가 Import 전과 같은지 확인했다(달라지면 손상으로 보고하고 되돌림)
-- [ ] `package.json`의 `build`·`start`·`postinstall`·`prepare`가 Python·`data-src/`에 의존하지 않고, 서버가 `PORT` 환경 변수(없으면 3000)를 따르는지(또는 AI Studio가 바꾼 형태)를 기록했다
-- [ ] `git pull` 후 `git diff --stat <기준>..HEAD` 결과와 파일별 변경(삭제·수정된 경로, `package.json` 스크립트·의존성, `metadata.json`, `vite.config.ts`, `server.ts`, `.gitignore`, `.env.example`)을 12.3절에 기록했다
-- [ ] `.claude/`, `docs/`(1~5, ref 파일), `data-src/`(CSV·README), `content/`·`scripts/`(있다면)가 그대로 있는지 확인해 기록했다. 사라졌다면 복구 방안을 보고하고 멈췄다
-- [ ] AI Studio 미리보기(iframe)에서 화면이 뜨는지, 보안 헤더 결정(`frame-ancestors`)에 필요한 사실을 기록했다
-- [ ] 실제 구조가 문서와 다르면 `CLAUDE.md` 2장·6장과 `docs/3-architecture.md` 2·3·12절을 실제 구조에 맞게 고쳤다
+- [x] Import 전 기준 커밋 해시를 `docs/3-architecture.md` 12.3절 표에 기록했다(`4de9096`)
+- [ ] [사용자] GitHub push → AI Studio 첫 화면 + → Import from GitHub → 미리보기에서 골격 화면 확인 → AI Studio 파일 수가 GitHub와 같고 `src/`·`server.ts`·`data-src/`가 있는지 확인(다르면 Force push 하지 않고 멈춤) → Sync to GitHub → Force push를 마쳤다 — 2026-12-16 Import·미리보기 골격 화면 확인까지 완료. 나머지는 Force push 안 함(2026-12-16), AI Studio가 처음 Sync할 때 확인
+- [ ] Force push 후 바이너리 blob 해시가 Import 전과 같은지 확인했다(달라지면 손상으로 보고하고 되돌림) (Force push 안 함(2026-12-16), AI Studio가 처음 Sync할 때 확인)
+- [x] `package.json`의 `build`·`start`·`postinstall`·`prepare`가 Python·`data-src/`에 의존하지 않고, 서버가 `PORT` 환경 변수(없으면 3000)를 따르는지(또는 AI Studio가 바꾼 형태)를 기록했다(12.3절, 2026-12-16. AI Studio가 바꾼 형태는 첫 Sync 후 다시 확인)
+- [ ] `git pull` 후 `git diff --stat <기준>..HEAD` 결과와 파일별 변경(삭제·수정된 경로, `package.json` 스크립트·의존성, `metadata.json`, `vite.config.ts`, `server.ts`, `.gitignore`, `.env.example`)을 12.3절에 기록했다 (Force push 안 함(2026-12-16), AI Studio가 처음 Sync할 때 확인)
+- [ ] `.claude/`, `docs/`(1~5, ref 파일), `data-src/`(CSV·README), `content/`·`scripts/`(있다면)가 그대로 있는지 확인해 기록했다. 사라졌다면 복구 방안을 보고하고 멈췄다 (Force push 안 함(2026-12-16), AI Studio가 처음 Sync할 때 확인)
+- [x] AI Studio 미리보기(iframe)에서 화면이 뜨는지, 보안 헤더 결정(`frame-ancestors`)에 필요한 사실을 기록했다(2026-12-16: CSP 없는 골격이 iframe 미리보기에 표시됨 → `frame-ancestors` 지정 안 함, 12.3절·11절)
+- [ ] 실제 구조가 문서와 다르면 `CLAUDE.md` 2장·6장과 `docs/3-architecture.md` 2·3·12절을 실제 구조에 맞게 고쳤다 (Force push 안 함(2026-12-16), AI Studio가 처음 Sync할 때 확인)
 
 ### 작업 2. 테스트·품질 도구 구성
 - **레이어**: 인프라(테스트)
@@ -58,12 +58,12 @@
 - **설명**: Vitest + React Testing Library + jsdom, 디렉터리별 커버리지 임계값, Playwright 3개 프로젝트(mobile-chrome, mobile-safari, desktop-chrome) + axe, pytest 기본 구성과 npm 스크립트(`test:coverage`, `test:e2e`, `test:py`)를 갖춘다.
 
 **완료 조건**
-- [ ] `vitest.config.ts`에 디렉터리별 임계값이 있다: `src/game`·`src/data`·`src/lib`·`shared` 90%, `server.ts`·`server` 80%, `src/components`·`src/features`·`src/app` 70%. 일부러 미달시킨 표본으로 실패하는 것을 확인했다
-- [ ] `playwright.config.ts`에 mobile-chrome(Pixel 7), mobile-safari(iPhone 13), desktop-chrome(1280×800) 프로젝트가 있고, `npm run test:e2e`가 골격 화면 스모크 테스트를 세 프로젝트에서 통과한다
-- [ ] `@axe-core/playwright` 접근성 검사 헬퍼가 있고 골격 화면에서 serious·critical 위반 0건이다
-- [ ] `npm run test:py`가 `python3 -m pytest scripts --cov=scripts --cov-fail-under=90`을 실행하고, 표본 테스트 1개로 통과한다
-- [ ] `package.json` 스크립트에 lint, test, test:coverage, test:e2e, test:py, data:build, data:verify, audio:build가 정의돼 있다(아직 구현 전인 명령은 "작업 N에서 구현"을 출력하는 자리 표시)
-- [ ] `tests/fixtures/`에 "[테스트용 가상 사건]" 시나리오 픽스처 자리와 README가 있다(`BR-01`)
+- [x] `vitest.config.ts`에 디렉터리별 임계값이 있다: `src/game`·`src/data`·`src/lib`·`shared` 90%, `server.ts`·`server` 80%, `src/components`·`src/features`·`src/app` 70%. 일부러 미달시킨 표본으로 실패하는 것을 확인했다(2026-12-16: `src/game`·`src/components` 표본으로 종료 코드 1 확인 후 표본 삭제)
+- [ ] `playwright.config.ts`에 mobile-chrome(Pixel 7), mobile-safari(iPhone 13), desktop-chrome(1280×800) 프로젝트가 있고, `npm run test:e2e`가 골격 화면 스모크 테스트를 세 프로젝트에서 통과한다 — 2026-12-16: 세 프로젝트 구성 완료, mobile-chrome·desktop-chrome 통과. **mobile-safari(WebKit)는 미실행**: 개발 컨테이너에서 Playwright 브라우저 내려받기가 막혀 WebKit이 없다. WebKit을 설치할 수 있는 환경(로컬 PC·CI)에서 `npx playwright install webkit` 후 `npm run test:e2e`로 확인하면 체크한다
+- [x] `@axe-core/playwright` 접근성 검사 헬퍼가 있고 골격 화면에서 serious·critical 위반 0건이다(`e2e/helpers/a11y.ts`. mobile-chrome·desktop-chrome에서 확인, WebKit은 위 항목과 같이 미실행)
+- [x] `npm run test:py`가 `python3 -m pytest scripts --cov=scripts --cov-fail-under=90`을 실행하고, 표본 테스트 1개로 통과한다(`scripts/preprocess/jsonio.py` 결정적 JSON 출력 도우미 + 테스트, 커버리지 100%)
+- [x] `package.json` 스크립트에 lint, test, test:coverage, test:e2e, test:py, data:build, data:verify, audio:build가 정의돼 있다(아직 구현 전인 명령은 "작업 N에서 구현"을 출력하는 자리 표시)
+- [x] `tests/fixtures/`에 "[테스트용 가상 사건]" 시나리오 픽스처 자리와 README가 있다(`BR-01`)(`tests/fixtures/scenarios/SCN-FIXTURE.json`, 표시 검사 `tests/fixtures.test.ts`)
 
 ### 작업 3. 서버 보안 헤더·캐시·헬스 체크
 - **레이어**: 서버
@@ -72,11 +72,11 @@
 - **설명**: `server/securityHeaders.ts`, `server/staticCache.ts`를 만들고 `server.ts`에 연결한다. 프로덕션에서만 CSP 적용.
 
 **완료 조건**
-- [ ] 프로덕션 모드 응답에 11절 CSP와 `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`가 있고, 개발 모드에는 CSP가 없다(supertest)
-- [ ] `/assets/*` immutable, `/data/*`·`/audio/manifest.json` no-cache, `/audio/**/*.mp3` 7일 캐시 헤더를 테스트로 확인했다
-- [ ] `GET /api/health`가 `{ok: true, contentVersion}`를 돌려주고, 알 수 없는 `/api/*`는 404 JSON, 그 밖의 경로는 SPA `index.html`을 돌려준다
-- [ ] 빌드 산출물 `dist/`에 키 패턴(`AIza`, `sk_`, `xi-api-key`, `GEMINI_API_KEY=`, `ELEVENLABS_API_KEY=`)이 없는지 검사하는 테스트가 있다
-- [ ] 서버 커버리지 80% 이상
+- [x] 프로덕션 모드 응답에 11절 CSP와 `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`가 있고, 개발 모드에는 CSP가 없다(supertest)
+- [x] `/assets/*` immutable, `/data/*`·`/audio/manifest.json` no-cache, `/audio/**/*.mp3` 7일 캐시 헤더를 테스트로 확인했다
+- [x] `GET /api/health`가 `{ok: true, contentVersion}`를 돌려주고, 알 수 없는 `/api/*`는 404 JSON, 그 밖의 경로는 SPA `index.html`을 돌려준다
+- [x] 빌드 산출물 `dist/`에 키 패턴(`AIza`, `sk_`, `xi-api-key`, `GEMINI_API_KEY=`, `ELEVENLABS_API_KEY=`)이 없는지 검사하는 테스트가 있다(`tests/distSecrets.test.ts`가 임시 폴더에 새로 빌드해 검사, 실제 `dist/`는 `npm run check:dist`. 방식은 `docs/3-architecture.md` 10절)
+- [x] 서버 커버리지 80% 이상(2026-12-16: `{server.ts,server/**}` 라인 86.9%, 53/61)
 
 ### 작업 4. 디자인 토큰·글꼴·앱 셸
 - **레이어**: UI

@@ -3,7 +3,7 @@
 | 항목 | 값 |
 |---|---|
 | 문서 ID | DOC-3 (`docs/3-architecture.md`) |
-| 버전 / 상태 | v0.3 · AI Studio 가져오기 제약(파일 1,000개·바이너리 손상) 반영(2026-12-16) |
+| 버전 / 상태 | v0.4 · 작업 1 Import 결과, 작업 2 테스트 도구, 작업 3 서버 보안 헤더·캐시 반영(2026-12-16) |
 | 선행 문서 | `docs/1-domain-definition.md` v0.7(이하 "도메인"), `docs/2-prd.md` v0.6(이하 "PRD"), `CLAUDE.md` |
 | 후속 문서 | `docs/4-style-guide.md`, `docs/5-plan.md` |
 | 독자 | Claude Code(`/develop-feature`), 기획 검토자(사용자), 교차검증 담당(기획 어시스턴트) |
@@ -81,7 +81,7 @@ opis-edu-game/
 │   └── lib/
 │       ├── storage/              # 기기 내 저장(스키마 버전, 마이그레이션, 내보내기·가져오기)
 │       └── audio/                # 소리 재생(9절)
-├── server/                       # securityHeaders.ts, staticCache.ts (server.ts가 사용)
+├── server/                       # app.ts(API·정적 서빙), start.ts(listen·Vite 연결), securityHeaders.ts, staticCache.ts (server.ts가 사용)
 ├── shared/
 │   ├── types/                    # ENT 대응 TS 타입(스키마에서 생성 또는 수기 + 일치 테스트)
 │   └── schemas/                  # JSON Schema 정본 (Python·TS 공용)
@@ -102,6 +102,7 @@ opis-edu-game/
 │   └── opis/opis_30yrs_list.csv · opis/plants_opis_2026-12-16.csv(작업 8) · opis/reports/<원인 폴더 6개>/*.pdf|*.hwp
 ├── scripts/
 │   ├── __init__.py
+│   ├── check-dist-secrets.ts     # dist/ 키 패턴 검사(Node, `npm run check:dist`, 작업 3)
 │   ├── preprocess/               # Python 패키지: CP-01~CP-09 (로컬 전용)
 │   │   ├── requirements.txt · cli.py · normalize.py · plants.py · principles.py · exclusions.py
 │   │   ├── extract.py · verify.py · review.py · release.py · draft_gemini.py(선택)
@@ -110,8 +111,8 @@ opis-edu-game/
 │   │   ├── requirements.txt · cli.py · elevenlabs_client.py · postprocess.py · checks.py · manifest.py
 │   │   └── tests/
 │   └── pilot/                    # 파일럿 집계(Python): aggregate.py, tests/
-├── tests/                        # Vitest: unit/, integration/, contract/(public/data 스키마 검증)
-├── e2e/                          # Playwright: 모바일·데스크톱 프로젝트
+├── tests/                        # Vitest: unit/, integration/, contract/(public/data 스키마 검증), fixtures/(가상 시나리오, BR-01)
+├── e2e/                          # Playwright: 모바일·데스크톱 프로젝트, helpers/a11y.ts(axe)
 ├── docs/                         # 1-domain-definition, 2-prd, 3-architecture, 4-style-guide, 5-plan, ref-khnp-safety-culture-model
 └── .claude/                      # agents, skills, CHANGES.md
 ~~~
@@ -119,7 +120,7 @@ opis-edu-game/
 - Python 의존성 파일은 **루트가 아니라** `scripts/preprocess/requirements.txt`, `scripts/audio/requirements.txt`에 둔다. 루트에 `requirements.txt`·`pyproject.toml`이 있으면 빌드 도구가 앱을 Python 앱으로 오인할 수 있기 때문이다 [가정, 예방 조치].
 - `data-src/opis/plants_opis_2026-12-16.csv`는 도메인 부록 A 표(OPIS 원전운전현황 확인값)를 그대로 옮긴 것이며 값을 바꾸지 않는다(`FM-20`~`FM-27`).
 - 쪽별 텍스트 캐시(`scripts/preprocess/.cache/`)와 소리 원본(`scripts/audio/.raw/`)은 커밋하지 않는다 [기본값 적용, 변경 가능].
-- **파일 수 예산**: AI Studio 가져오기는 파일 1,000개까지만 받는다는 보고가 있다(12.4절). 원천 PDF·HWP 396개를 별도 저장소 `opis-edu-data`로 옮겨(PRD `PQ-11`, 2026-12-16) 추적 파일은 24개다. 알파벳 순서상 `data-src/`가 `src/`·`server.ts`·`vite.config.ts`보다 앞이므로, 개발 완료 후 원복할 때 합계가 1,000개를 넘지 않는지 다시 확인한다.
+- **파일 수 예산**: AI Studio 가져오기는 파일 1,000개까지만 받는다는 보고가 있다(12.4절). 원천 PDF·HWP 396개를 별도 저장소 `opis-edu-data`로 옮겨(PRD `PQ-11`, 2026-12-16) 추적 파일은 58개다(작업 3 기준, 2026-12-16). 알파벳 순서상 `data-src/`가 `src/`·`server.ts`·`vite.config.ts`보다 앞이므로, 개발 완료 후 원복할 때 합계가 1,000개를 넘지 않는지 다시 확인한다.
 
 ---
 
@@ -260,7 +261,9 @@ opis-edu-game/
 - `metadata.json`: `name`, `description`, `requestFramePermissions`(빈 배열 — 카메라·마이크 등 Navigator 권한 불필요, 오디오 재생은 권한 대상 아님). 공식 문서가 밝힌 필드는 `requestFramePermissions`뿐이며 나머지는 AI Studio가 만든 형태를 따른다.
 - 캐시: `/assets/*`(해시 파일명) `max-age=31536000, immutable`; `/data/*`, `/audio/manifest.json` `no-cache`(ETag 재검증); `/audio/**/*.mp3` `max-age=604800`.
 - `GET /api/health` → `{ok: true, contentVersion}`. 그 밖의 `/api/*`는 404 JSON.
-- 테스트: supertest로 헬스, SPA fallback, 캐시 헤더, 보안 헤더(11절), 404를 검증(80%).
+- 캐시 보충: SPA fallback으로 내보내는 `index.html`은 위 목록에 없지만 새 배포의 해시 파일을 바로 받도록 `no-cache`로 둔다. 규칙에 없는 파일은 express 기본값(`public, max-age=0`)을 유지한다.
+- 모듈 구성(작업 3): `server.ts`는 `PORT`(`Number(process.env.PORT) || 3000`)·`HOST`(0.0.0.0)·`NODE_ENV`·`DISABLE_HMR` 값만 정해 `server/start.ts`의 `startServer()`에 넘긴다. `startServer()`가 `server/app.ts`의 `createApp({ production })`(API·보안 헤더)과 `serveDist()`(정적 서빙·캐시·SPA fallback) 또는 Vite 미들웨어를 붙이고 listen한다. 개발·프로덕션 두 경로를 테스트에서 실행하려고 나눴다. AI Studio가 `server.ts`를 다른 형태로 바꾸면 그 형태를 따르고 이 항목을 고친다.
+- 테스트: supertest로 헬스, SPA fallback, 캐시 헤더, 보안 헤더(11절), 404를 검증(80%). `server.ts` 자체는 import 즉시 listen하므로 단위 테스트에서 실행하지 않고, 같은 레이어(`{server.ts,server/**}`) 합산으로 80%를 맞춘다.
 
 ---
 
@@ -329,7 +332,13 @@ opis-edu-game/
 
 - 커버리지 임계값은 `vitest.config.ts`의 디렉터리별 `thresholds`와 `pytest --cov-fail-under`로 강제한다. 기준을 낮춰 통과시키지 않는다(`CLAUDE.md` 7장).
 - 테스트 데이터: `tests/fixtures/`에 **가상 시나리오 1개**(`SCN-FIXTURE`, 제목에 "[테스트용 가상 사건]" 명시)를 두고 UI·E2E에 쓴다. 실제 사건 사실을 꾸며 넣지 않는다(`BR-01`).
-- npm 스크립트: `lint`, `test`, `test:coverage`, `test:e2e`, `test:py`, `data:build`, `data:verify`, `audio:build`, `build`, `dev`, `start`.
+- npm 스크립트: `lint`, `test`, `test:coverage`, `test:e2e`, `test:py`, `data:build`, `data:verify`, `audio:build`, `build`, `dev`, `start`, `check:dist`. `data:build`(작업 5)·`data:verify`(작업 12)·`audio:build`(작업 38)는 구현 전까지 안내 문구만 출력한다.
+- 구성(작업 2):
+  - `vitest.config.ts` `coverage.thresholds`는 글롭 키로 레이어 기준을 건다: `src/game/**`·`src/data/**`·`src/lib/**`·`shared/**` 각 90%, `{server.ts,server/**}` 합산 80%, `src/components/**`·`src/features/**`·`src/app/**` 각 70%. 맞는 파일이 아직 없는 글롭은 검사하지 않는다. `src/main.tsx`는 진입점이라 제외한다. 일부러 덜 덮인 표본(`src/game`, `src/components`)을 넣어 `test:coverage`가 실패(종료 코드 1)하는 것을 확인했다(2026-12-16).
+  - `playwright.config.ts`의 `webServer`는 `npm run build && PORT=4173 npm start`(프로덕션)로 띄운다. CSP가 붙은 상태에서 콘솔 오류(CSP 위반 포함)가 없는지 같이 본다. 포트는 `E2E_PORT`로 바꿀 수 있다. 브라우저 내려받기가 막힌 환경에서는 `PLAYWRIGHT_CHROMIUM_EXECUTABLE`에 설치된 Chromium 경로를 넣어 Chromium 프로젝트만 돌릴 수 있다(로컬 우회, WebKit 대체 수단 없음).
+  - 접근성 검사 헬퍼 `e2e/helpers/a11y.ts`(`expectNoSeriousA11yViolations`)는 WCAG 2.0~2.2 A·AA 태그로 axe를 돌려 serious·critical 위반 0건을 확인한다.
+  - `npm run test:py`는 `python3 -m pytest scripts --cov=scripts --cov-fail-under=90`. 의존성은 `scripts/preprocess/requirements.txt`(pytest, pytest-cov).
+- `dist/` 키 패턴 검사(작업 3): `tests/distSecrets.test.ts`가 `beforeAll`에서 **임시 폴더에** `build` 스크립트와 같은 두 단계(Vite 빌드 + esbuild 서버 번들)를 실행한 뒤 `scripts/check-dist-secrets.ts`의 `findSecrets()`로 검사한다. 저장소의 `dist/`가 오래됐거나 없어도 결과가 같도록(결정적) 매번 새로 빌드한다(골격 기준 1초 안팎). 배포 직전에는 `npm run build && npm run check:dist`로 실제 `dist/`를 검사할 수 있다. 패턴: `AIza`+35자, 단어 경계의 `sk_`+20자 이상, `xi-api-key`, `GEMINI_API_KEY=`, `ELEVENLABS_API_KEY=`. 일치한 값은 출력하지 않는다.
 
 ---
 
@@ -338,7 +347,7 @@ opis-edu-game/
 - **비밀 없음**: 저장소·클라이언트 번들에 키 없음(`BR-23`, `BR-34`, `NFR-07`). MVP 앱은 어떤 키도 필요 없다. `GEMINI_API_KEY`·`ELEVENLABS_API_KEY`는 로컬 스크립트 전용(`.env.local`). `VITE_` 접두사 변수 금지. 빌드 산출물 `dist/`에 키 패턴이 없는지 테스트(작업 3).
 - **보안 헤더**(프로덕션, `server/securityHeaders.ts`):
   - `Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests`
-  - `frame-ancestors`는 AI Studio 미리보기(iframe)를 막을 수 있어 MVP에서는 지정하지 않는다 [가정 — 작업 1에서 미리보기 동작 확인 후 결정].
+  - `frame-ancestors`는 지정하지 않는다 [결정 2026-12-16]. 근거: 작업 1 Import에서 CSP·`frame-ancestors`가 없는 골격이 AI Studio 미리보기(iframe)에 정상 표시됐다(12.3절). 지정하면 미리보기를 막을 수 있고, 미리보기가 어느 모드(개발·프로덕션)로 도는지는 아직 확인하지 못했다.
   - `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`.
   - 개발 서버(Vite HMR)에는 CSP를 적용하지 않는다. 스타일 인라인 차단으로 문제가 생기면 `style-src`에만 `'unsafe-inline'`을 허용하고 이 문서에 기록한다.
 - 외부 링크(OPIS 원문, 오류 신고): `target="_blank" rel="noopener noreferrer"`. 서드파티 스크립트·폰트 CDN·분석 도구 없음(`NFR-06`).
@@ -366,6 +375,7 @@ opis-edu-game/
 | 날짜 | 기준 커밋 | 결과 | 문서 반영 |
 |---|---|---|---|
 | 2026-12-16 | 골격 병합 커밋(main, 이 표를 넣은 커밋) | Import 전: 추적 파일 40개, 바이너리 0개. 로컬 dev·build·start·test·lint 통과. Node 22, Express 5, Vite 8, React 19, Tailwind 4 | Import 후 결과는 다음 행에 기록 |
+| 2026-12-16 | `4de9096`(main, 골격 병합 커밋) | 사용자가 AI Studio Build 첫 화면 `+` → Import from GitHub로 가져왔다(추적 파일 40개, 바이너리 0개). 미리보기(iframe)에 골격 화면("브레이크포인트")이 떴다. 골격 서버는 어떤 모드에서도 CSP·`frame-ancestors`를 보내지 않았다(미리보기가 개발·프로덕션 중 어느 모드로 도는지는 미확인). 사용자는 **Sync to GitHub·Force push를 하지 않았다** — GitHub에 AI Studio 커밋이 없으므로 AI Studio는 아직 저장소를 바꾸지 않았다. 서버는 `Number(process.env.PORT) \|\| 3000`, 0.0.0.0 바인딩, `build`·`start`에 Python·`data-src/` 의존 없음, `postinstall`·`prepare` 스크립트 없음 | Force push 후 비교(바이너리 해시, `git diff --stat 4de9096..HEAD`, 경로 보존)는 AI Studio가 처음 Sync할 때 확인한다. `frame-ancestors`는 계속 지정하지 않는다(11절) |
 
 ### 12.4 AI Studio 플랫폼 제약 (2026-12-16 조사)
 | 항목 | 내용 | 상태·출처 |
@@ -436,4 +446,5 @@ opis-edu-game/
 |---|---|---|
 | v0.1 | 2026-12-16 | 최초 작성: 단일 패키지 구조, 정적 JSON 스키마, Python 전처리·근거 검증, 기기 내 저장, 라우팅·PWA 결정, 서버·보안, 소리 생성(ElevenLabs, 로컬 전용)·재생, 테스트 전략, AI Studio 골격 Import 검증 |
 | v0.2 | 2026-12-16 | 제외 목록 4건(2016-07-25 유지), 9.1·9.2절 ElevenLabs Pay as you go 이용 조건·후보 수·매니페스트 예시 갱신 |
+| v0.4 | 2026-12-16 | 작업 1 Import 결과(12.3절, Force push 전), `frame-ancestors` 지정 안 함 결정(11절). 작업 2 테스트 도구 구성(10절), 작업 3 서버 모듈 구성·`index.html` no-cache·`dist/` 키 검사 방식(8·10절), 3절 `server/`·`scripts/check-dist-secrets.ts`·`tests/fixtures/` 반영 |
 | v0.3 | 2026-12-16 | AI Studio 플랫폼 조사 반영: 2절 출처 URL 수정·Force push [가정] 표시, 3절 파일 수 예산, 8절 `PORT`·빌드 스크립트 Python 금지·`metadata.json`, 12.2절 Import 전 관문·바이너리 비교, 12.4절 신설, 13절 `data-src/` 위치 재검토. 교차검토 반영: 선행 문서 버전(도메인 v0.7, PRD v0.6), 14장에 `FR-09`, 글꼴 3종, 소리 이용 조건 근거에 PRD `AI-13` 추가: `data-src/` 위치 결정(PRD `PQ-11`) — 3절·12.2절·12.4절·13절. |

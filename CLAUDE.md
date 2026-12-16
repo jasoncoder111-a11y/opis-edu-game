@@ -96,6 +96,7 @@ npm run test:py        # Python 테스트(scripts/**, 커버리지 90%)
 npm run data:build     # python3 -m scripts.preprocess.cli build → public/data/*.json
 npm run data:verify    # 시나리오 근거 검증(CP-07)
 npm run audio:build    # python3 -m scripts.audio.cli build → public/audio/ (로컬 전용, ElevenLabs)
+npm run check:dist     # 빌드된 dist/에 키 패턴이 없는지 검사(push 전)
 ```
 
 실제 스크립트 이름은 `package.json`을 기준으로 하며, AI Studio가 가져온 뒤 스크립트를 바꿨다면 그 버전을 따른다.
@@ -158,6 +159,7 @@ npm run audio:build    # python3 -m scripts.audio.cli build → public/audio/ (�
 
 - 작업 구현은 `/develop-feature <TASK_NUMBER>` 스킬로 진행한다. 작업 번호와 `docs/5-plan.md`, 테스트 우선, 재시도 3회 제한 계약을 지킨다.
 - 테스트 도구는 Vitest(+ React Testing Library), 서버는 supertest, E2E는 Playwright, Python 스크립트는 pytest + pytest-cov를 기본으로 한다.
+- Playwright 브라우저를 내려받을 수 없는 환경에서는 `PLAYWRIGHT_CHROMIUM_EXECUTABLE`로 설치된 Chromium 경로를 지정할 수 있다. WebKit(mobile-safari)이 없으면 그 사실을 보고하고 통과로 표시하지 않는다.
 - 커버리지 목표(레이어별): 아래 8장.
 - 기존 테스트를 지우거나 약하게 바꿔서 통과시키지 않는다.
 - 완료 조건 체크는 테스트와 완료 조건을 모두 확인한 뒤에만 한다.

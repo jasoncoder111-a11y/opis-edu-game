@@ -4,7 +4,7 @@
 |---|---|
 | 문서 ID | DOC-4 (`docs/4-style-guide.md`) |
 | 문서 버전 | **v0.3** (2026-12-16) · 시각 콘셉트 "기록철" 도입 |
-| 선행 문서 | 도메인 v0.7, PRD v0.6, `docs/3-architecture.md` v0.3 |
+| 선행 문서 | 도메인 v0.7, PRD v0.6, `docs/3-architecture.md` v0.4 |
 | 적용 | `/develop-feature` 스킬은 UI 작업마다 이 문서를 **반드시** 적용한다(`CLAUDE.md` 5장). |
 
 ### 버전 변경 이력

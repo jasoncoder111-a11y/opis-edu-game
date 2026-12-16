@@ -12,5 +12,5 @@
     "allowImportingTsExtensions": false,
     "types": ["node"]
   },
-  "include": ["src", "server", "server.ts", "tests", "vite.config.ts", "vitest.config.ts"]
+  "include": ["src", "server", "server.ts", "shared", "tests", "e2e", "scripts/*.ts", "vite.config.ts", "vitest.config.ts", "playwright.config.ts"]
 }
