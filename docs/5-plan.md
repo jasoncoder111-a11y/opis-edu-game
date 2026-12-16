@@ -118,11 +118,11 @@
 - **설명**: `data-src/opis/`의 CSV 472행과 보고서 파일 396개(별도 저장소 `opis-edu-data`를 `data-src/opis/reports/`에 링크, `data-src/README.md`)를 대조해 인벤토리를 만든다(사건별 파일 목록, 원문 없는 사건, 사건에 안 맞는 파일). 체크섬 파일도 만든다.
 
 **완료 조건**
-- [ ] `data-src/opis/SHA256SUMS`가 생성되고, 검증 명령이 모두 OK다
-- [ ] 인벤토리 리포트(`scripts/preprocess/.cache/reports/inventory.json`과 요약 `data-src/opis/INVENTORY.md`)에 CSV 상태별 건수(완료 384, 완료(HWP) 3, 미등록 85)와 파일 매칭 결과가 있다
-- [ ] 파일 이름의 HTML 엔터티(`&#039;`, `&#034;`)를 디코딩해 CSV 제목과 맞추고, `data-src/README.md`의 이름 줄인 2개 파일도 매칭된다
-- [ ] 원문 있음으로 표시된 사건 중 파일을 못 찾은 사건이 0건이거나, 있으면 목록으로 보고했다
-- [ ] 매칭 로직 pytest 90% 이상
+- [x] `data-src/opis/SHA256SUMS`가 생성되고, 검증 명령이 모두 OK다
+- [x] 인벤토리 리포트(`scripts/preprocess/.cache/reports/inventory.json`과 요약 `data-src/opis/INVENTORY.md`)에 CSV 상태별 건수(완료 384, 완료(HWP) 3, 미등록 85)와 파일 매칭 결과가 있다
+- [x] 파일 이름의 HTML 엔터티(`&#039;`, `&#034;`)를 디코딩해 CSV 제목과 맞추고, `data-src/README.md`의 이름 줄인 2개 파일도 매칭된다
+- [x] 원문 있음으로 표시된 사건 중 파일을 못 찾은 사건이 0건이거나, 있으면 목록으로 보고했다
+- [x] 매칭 로직 pytest 90% 이상
 
 ### 작업 7. 사건 정규화 (CP-01) → `incidents.json` 초안
 - **레이어**: 데이터 전처리

@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -100,4 +101,7 @@ class Paths:
 
     def rel(self, path: Path) -> str:
         """저장소 기준 상대 경로(POSIX 표기)."""
-        return path.resolve().relative_to(self.root.resolve()).as_posix() if path.is_absolute() else path.as_posix()
+        if not path.is_absolute():
+            return path.as_posix()
+        # 심볼릭 링크(data-src/opis/reports → 별도 저장소)를 따라가지 않고 글자 그대로 상대 경로를 만든다
+        return Path(os.path.abspath(path)).relative_to(Path(os.path.abspath(self.root))).as_posix()

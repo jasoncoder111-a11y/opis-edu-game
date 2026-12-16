@@ -47,6 +47,49 @@ def cmd_build(paths: Paths, args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def cmd_inventory(paths: Paths, args: argparse.Namespace) -> int:
+    from scripts.preprocess import inventory as inv
+    from scripts.preprocess.jsonio import write_json
+    from scripts.preprocess.opiscsv import read_master_rows
+
+    require_inputs(
+        paths,
+        [
+            (paths.incidents_csv, "정본 사건 목록 CSV 를 data-src/opis/ 에 둡니다."),
+            (paths.reports_dir, "보고서 저장소 opis-edu-data 를 data-src/opis/reports 에 링크합니다(data-src/README.md)."),
+        ],
+    )
+    rows = read_master_rows(paths.incidents_csv)
+    files = inv.list_report_files(paths.reports_dir)
+    result = inv.build_inventory(rows, files, inv.load_shortened_names(paths.data_src_readme))
+    report = inv.inventory_report(result, paths.rel(paths.incidents_csv), paths.rel(paths.reports_dir))
+    write_json(paths.cache_reports / "inventory.json", report)
+    paths.inventory_md.write_text(inv.inventory_markdown(report), encoding="utf-8", newline="\n")
+    rel_paths = [paths.rel(paths.incidents_csv)[len("data-src/opis/"):]] + [f"reports/{f.path}" for f in files]
+    paths.checksums_file.write_text(inv.checksum_lines(paths.opis_dir, rel_paths), encoding="utf-8", newline="\n")
+    c = report["counts"]
+    print(
+        f"인벤토리: CSV {c['csvRows']}행 {c['csvByDownloadStatus']}, 보고서 {c['reportFiles']}개, "
+        f"맞춘 파일 {c['matchedFiles']}, 안 맞는 파일 {c['unmatchedFiles']}, 파일 못 찾은 사건 {c['rowsMissingFiles']}"
+    )
+    print(f"  → {paths.rel(paths.inventory_md)}, {paths.rel(paths.checksums_file)}, {paths.rel(paths.cache_reports / 'inventory.json')}")
+    if c["unmatchedFiles"] or c["rowsMissingFiles"] or c["rowsUnexpectedFiles"] or c["formatMismatches"]:
+        print("  주의: 맞지 않는 항목이 있습니다. INVENTORY.md 목록을 검토하세요.", file=sys.stderr)
+    return EXIT_OK
+
+
+def cmd_checksums(paths: Paths, args: argparse.Namespace) -> int:
+    from scripts.preprocess import inventory as inv
+
+    require_inputs(paths, [(paths.checksums_file, "먼저 inventory 명령으로 SHA256SUMS 를 만듭니다.")])
+    results = inv.verify_checksums(paths.opis_dir, paths.checksums_file)
+    bad = [(p, s) for p, s in results if s != "OK"]
+    for p, s in bad:
+        print(f"{p}: {s}", file=sys.stderr)
+    print(f"체크섬 검증: {len(results) - len(bad)}/{len(results)} OK")
+    return EXIT_FAILED if bad else EXIT_OK
+
+
 def cmd_verify(paths: Paths, args: argparse.Namespace) -> int:
     print("verify(CP-07 근거 검증)는 아직 구현 전입니다(docs/5-plan.md 작업 12).", file=sys.stderr)
     return EXIT_NOT_IMPLEMENTED
@@ -58,12 +101,17 @@ def make_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("build", help="정적 JSON 만들기(CP-01~CP-03)")
     sub.add_parser("verify", help="시나리오 근거 검증(CP-07, 작업 12)")
+    sub.add_parser("inventory", help="CSV ↔ 보고서 파일 인벤토리와 SHA256SUMS 만들기(작업 6)")
+    ck = sub.add_parser("checksums", help="data-src/opis/SHA256SUMS 검증")
+    ck.add_argument("--verify", action="store_true", default=True, help="검증(기본 동작)")
     return parser
 
 
 COMMANDS = {
     "build": cmd_build,
     "verify": cmd_verify,
+    "inventory": cmd_inventory,
+    "checksums": cmd_checksums,
 }
 
 
