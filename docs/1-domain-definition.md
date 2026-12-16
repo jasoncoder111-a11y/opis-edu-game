@@ -6,7 +6,7 @@
 | 프로젝트 / 저장소 | opis-edu-game · https://github.com/jasoncoder111-a11y/opis-edu-game |
 | 상태 | v0.7 · 역할 정리(무엇·왜만 남김)·용어 통일·PRD 동기화(2026-12-16) |
 | 작성일 | 2026-12-16 (KST) |
-| 후속 문서 | `docs/2-prd.md` v0.6, `docs/3-architecture.md` v0.3, `docs/4-style-guide.md` v0.3, `docs/5-plan.md` v0.4 |
+| 후속 문서 | `docs/2-prd.md` v0.6, `docs/3-architecture.md` v0.4, `docs/4-style-guide.md` v0.3, `docs/5-plan.md` v0.4 |
 | 독자 | 기획 검토자(사용자), Claude Code 에이전트(business-analyst, api-designer, backend-expert, frontend-expert, ui-designer, security-auditor, technical-writer, document-engineer) |
 
 **문서 버전: v0.7 (2026-12-16)**

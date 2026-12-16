@@ -6,7 +6,7 @@
 | 상태 | v0.6 · 도메인 v0.7 동기화·추적 매트릭스·용어 통일·검증 가능한 요구로 정리(2026-12-16) |
 | 작성일 | 2026-12-16 (KST) |
 | 선행 문서 | `docs/1-domain-definition.md` v0.7 (이하 "도메인 문서"), `docs/ref-khnp-safety-culture-model.md`(사용자 제공 한수원 모델 원문) |
-| 후속 문서 | `docs/3-architecture.md` v0.3, `docs/4-style-guide.md` v0.3, `docs/5-plan.md` v0.4 |
+| 후속 문서 | `docs/3-architecture.md` v0.4, `docs/4-style-guide.md` v0.3, `docs/5-plan.md` v0.4 |
 | 저장소 | https://github.com/jasoncoder111-a11y/opis-edu-game (공개) |
 
 **문서 버전: v0.6 (2026-12-16)**
