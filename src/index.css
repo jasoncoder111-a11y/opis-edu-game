@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @font-face { font-family: "Pretendard Variable"; src: url("/fonts/PretendardVariable-subset.woff2") format("woff2-variations"); font-weight: 400 700; font-display: swap; }
-/* 마루 부리 SemiBold 대체(가이드 3절 대안): Noto Serif KR SemiBold. --font-serif 목록에 "MaruBuri"가 먼저라 파일을 받으면 그대로 교체할 수 있다 */
-@font-face { font-family: "Noto Serif KR"; src: url("/fonts/NotoSerifKR-SemiBold-subset.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+/* 마루 부리 SemiBold(제목용, OFL 1.1). 가이드 3절 */
+@font-face { font-family: "MaruBuri"; src: url("/fonts/MaruBuri-SemiBold-subset.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 @font-face { font-family: "IBM Plex Mono"; src: url("/fonts/IBMPlexMono-Regular-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "IBM Plex Mono"; src: url("/fonts/IBMPlexMono-Medium-latin.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 
@@ -97,4 +97,22 @@ a, button, summary, [role="button"], [role="tab"] { touch-action: manipulation; 
 @media (display-mode: standalone) {
   html { background: var(--color-bg); }
   body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+}
+
+/* ===== 게임 토큰 (고리 끊기) =====
+   @theme 바깥의 별도 블록이다. 13절 @theme 토큰 목록과 섞지 않는다(tests/designTokens.test.ts).
+   원칙 색은 @theme 의 --color-principle-* 를 그대로 쓰고, 여기에는 판·종이·잉크·시간만 둔다. */
+:root {
+  --game-paper: #EFE8D6;
+  --game-paper-rule: #DCD3BB;
+  --game-wood: #A98355;
+  --game-wood-dark: #5A4128;
+  --game-clip: #8A9097;
+  --game-ring: #FBFAF6;
+  --game-tile-edge: rgb(26 29 33 / 0.32);
+  --game-ink: #2A3D9C;
+  --game-tape: #EADFB4;
+  --game-amber: #8A5A00;
+  --game-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --game-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
 }

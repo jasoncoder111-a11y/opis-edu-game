@@ -1,0 +1,25 @@
+{
+  "contentVersion": "2026.12.16-1",
+  "schemaVersion": 1,
+  "terms": [
+    {
+      "definitionKo": "가상 용어 풀이 문장.",
+      "id": "TERM-FIXTURE-1",
+      "source": {
+        "page": 2,
+        "scenarioId": "SCN-20990101-0900-fixture-1"
+      },
+      "sourceKind": "REPORT_QUOTE",
+      "termKo": "급수 유량"
+    },
+    {
+      "definitionKo": "가상 일반 용어 풀이.",
+      "id": "TERM-FIXTURE-2",
+      "source": {
+        "url": "https://example.org/fixture-term"
+      },
+      "sourceKind": "GENERAL",
+      "termKo": "가상 일반 용어"
+    }
+  ]
+}

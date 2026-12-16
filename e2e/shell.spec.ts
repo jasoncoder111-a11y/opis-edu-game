@@ -129,11 +129,11 @@ test.describe("셸 공통", () => {
     await page.evaluate(() => document.fonts.ready);
     const loaded = await page.evaluate(() => ({
       sans: document.fonts.check('16px "Pretendard Variable"'),
-      serif: document.fonts.check('600 20px "Noto Serif KR"'),
+      serif: document.fonts.check('600 20px "MaruBuri"'),
       mono: document.fonts.check('500 13px "IBM Plex Mono"'),
     }));
     expect(loaded).toEqual({ sans: true, serif: true, mono: true });
-    expect(fontResponses).toEqual(expect.arrayContaining(["PretendardVariable-subset.woff2", "NotoSerifKR-SemiBold-subset.woff2"]));
+    expect(fontResponses).toEqual(expect.arrayContaining(["PretendardVariable-subset.woff2", "MaruBuri-SemiBold-subset.woff2"]));
     expect(external).toEqual([]);
   });
 

@@ -13,7 +13,7 @@ from scripts.preprocess import schemas
 from scripts.preprocess.opiscsv import read_master_rows
 from scripts.preprocess.paths import OPIS_LIST_URL, Paths
 
-from .conftest import M, copy_principle_inputs, row, write_csv
+from .conftest import M, copy_principle_inputs, row, write_csv, write_empty_exclusions
 
 REAL = Paths.default()
 HEADER = pl.PLANTS_HEADER
@@ -265,6 +265,7 @@ def _fixture_repo(tmp_path, csv_rows, aliases):
     p.aliases_yaml.parent.mkdir(parents=True, exist_ok=True)
     p.aliases_yaml.write_text(yaml.safe_dump({"aliases": aliases}, allow_unicode=True), encoding="utf-8")
     copy_principle_inputs(tmp_path)
+    write_empty_exclusions(tmp_path)
     return p
 
 

@@ -20,6 +20,9 @@ const ROUTES: Array<[string, string]> = [
   ["/", "홈"],
   ["/welcome", "첫 실행 안내"],
   ["/play/SCN-FIXTURE", "플레이"],
+  ["/map", "지도"],
+  ["/stage/STG-FIXTURE", "[테스트용 가상 사건] 연습 스테이지"],
+  ["/stage/없음", "스테이지를 찾을 수 없어요"],
   ["/collection", "도감"],
   ["/collection/PA", "도감 — 원칙"],
   ["/principles", "원칙·속성 소개"],
@@ -91,6 +94,8 @@ describe("앱 셸", () => {
     ["/play", true],
     ["/play/x", true],
     ["/playground", false],
+    ["/stage/STG-FIXTURE", true],
+    ["/map", false],
     ["/", false],
   ])("isTabsHidden(%s) = %s", (p, v) => expect(isTabsHidden(p)).toBe(v));
 
@@ -103,7 +108,7 @@ describe("앱 셸", () => {
 
 describe("홈 자리표시 화면", () => {
   it("날짜 줄(KST)·제목·오늘의 기록 양식·코스 목차를 순서대로 보여 준다", () => {
-    render(<HomeScreen now={new Date("2026-12-16T16:00:00Z")} />);
+    render(<MemoryRouter><HomeScreen now={new Date("2026-12-16T16:00:00Z")} /></MemoryRouter>);
     // UTC 16:00 = KST 다음 날 01:00
     expect(screen.getByText("2026-12-17 · KST")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 1, name: "홈" })).toBeInTheDocument();
@@ -115,7 +120,7 @@ describe("홈 자리표시 화면", () => {
   });
 
   it("기본값으로 현재 날짜를 쓴다", () => {
-    render(<HomeScreen />);
+    render(<MemoryRouter><HomeScreen /></MemoryRouter>);
     expect(screen.getByText(/^\d{4}-\d{2}-\d{2} · KST$/)).toBeInTheDocument();
   });
 

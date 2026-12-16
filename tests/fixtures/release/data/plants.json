@@ -1,0 +1,53 @@
+{
+  "contentVersion": "2026.12.16-1",
+  "schemaVersion": 1,
+  "sites": [
+    {
+      "aliases": [],
+      "nameEn": "Fixture",
+      "nameKo": "가상",
+      "siteId": "fixture"
+    }
+  ],
+  "source": {
+    "label": "KINS OPIS 원전운전현황(도메인 부록 A)",
+    "url": "https://opis.kins.re.kr/operation/SearchNationNuclearOperationPresent.do",
+    "verifiedAt": "2026-12-16"
+  },
+  "units": [
+    {
+      "aliases": [],
+      "commercialOperation": "1985-01-01",
+      "constructionStart": "1980-01-01",
+      "grossMWe": 1000,
+      "nameEn": "Fixture-1",
+      "nameKo": "가상1호기",
+      "netMWe": 960,
+      "operatingStatus": "운영",
+      "reactorType": "PWR",
+      "shutdownDate": null,
+      "siteId": "fixture",
+      "supplier": "WH",
+      "unitId": "fixture-1",
+      "unitNo": 1,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [],
+      "commercialOperation": "1986-01-01",
+      "constructionStart": "1981-01-01",
+      "grossMWe": 1000,
+      "nameEn": "Fixture-2",
+      "nameKo": "가상2호기",
+      "netMWe": 960,
+      "operatingStatus": "운영",
+      "reactorType": "PWR",
+      "shutdownDate": null,
+      "siteId": "fixture",
+      "supplier": "WH",
+      "unitId": "fixture-2",
+      "unitNo": 2,
+      "verifiedAt": "2026-12-16"
+    }
+  ]
+}

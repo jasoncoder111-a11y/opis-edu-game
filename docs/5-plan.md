@@ -171,11 +171,11 @@
 - **설명**: PDF를 쪽별 텍스트로 추출해 캐시(커밋 안 함)에 저장하고 추출 품질 리포트를 만든다. pdftotext 우선, pypdf 대체.
 
 **완료 조건**
-- [ ] 393개 PDF의 쪽별 텍스트가 `scripts/preprocess/.cache/pages/`에 쪽 번호와 함께 저장된다(캐시는 git에 안 올라감)
-- [ ] 품질 리포트에 파일별 쪽 수·쪽당 글자 수·추출 도구·스캔본 의심 여부가 있고, 스캔본은 시나리오 후보에서 빠진다(`PQ-04` 기본값)
-- [ ] HWP 3건은 "추출 안 함"으로 목록화된다
-- [ ] pdftotext가 없는 환경에서도 pypdf로 동작한다(테스트에서 도구 없음 상황 흉내)
-- [ ] pytest 90% 이상(추출 함수는 작은 표본 PDF 픽스처로 테스트)
+- [x] 393개 PDF의 쪽별 텍스트가 `scripts/preprocess/.cache/pages/`에 쪽 번호와 함께 저장된다(캐시는 git에 안 올라감)
+- [x] 품질 리포트에 파일별 쪽 수·쪽당 글자 수·추출 도구·스캔본 의심 여부가 있고, 스캔본은 시나리오 후보에서 빠진다(`PQ-04` 기본값)
+- [x] HWP 3건은 "추출 안 함"으로 목록화된다
+- [x] pdftotext가 없는 환경에서도 pypdf로 동작한다(테스트에서 도구 없음 상황 흉내)
+- [x] pytest 90% 이상(추출 함수는 작은 표본 PDF 픽스처로 테스트)
 
 ### 작업 11. 사망사고 제외 (CP-04)
 - **레이어**: 데이터 전처리 + 콘텐츠
@@ -184,12 +184,12 @@
 - **설명**: 도메인 `OQ-14`의 확정 제외 4건을 `content/exclusions.yaml`에 근거(파일·쪽·인용)와 함께 옮기고, 원문 전체에서 "사망", "별표 1.7" 등을 검색해 제목에 드러나지 않은 사망사고가 없는지 다시 확인한다.
 
 **완료 조건**
-- [ ] `content/exclusions.yaml`에 4건(2014-01-06, 2014-09-27, 2017-08-31, 2007-03-31)이 사유 `FATALITY`와 근거로 기록돼 있다
-- [ ] 2007-05-07, 2019-03-08, 2016-07-25(부상만 — 사용자 확인(2026-12-16), 보고서 PDF 없음)는 제외되지 않는다(테스트). 2016-07-25는 원문이 없어 시나리오 대상이 아님을 함께 확인한다(`BR-37`)
-- [ ] 원문 전체 키워드 검색 리포트가 있고, 새 후보가 나오면 **결정 전까지 빌드가 실패**하며 사용자 확인 목록으로 보고한다
-- [ ] 제외 사건이 `manifest.json`의 `excludedIncidentIds` 외 어떤 출력에도 없다(전체 출력 검색 테스트)
+- [x] `content/exclusions.yaml`에 4건(2014-01-06, 2014-09-27, 2017-08-31, 2007-03-31)이 사유 `FATALITY`와 근거로 기록돼 있다
+- [x] 2007-05-07, 2019-03-08, 2016-07-25(부상만 — 사용자 확인(2026-12-16), 보고서 PDF 없음)는 제외되지 않는다(테스트). 2016-07-25는 원문이 없어 시나리오 대상이 아님을 함께 확인한다(`BR-37`)
+- [x] 원문 전체 키워드 검색 리포트가 있고, 새 후보가 나오면 **결정 전까지 빌드가 실패**하며 사용자 확인 목록으로 보고한다
+- [x] 제외 사건이 `manifest.json`의 `excludedIncidentIds` 외 어떤 출력에도 없다(전체 출력 검색 테스트)
 - [ ] [교차검증] 키워드 검색 결과와 제외 목록을 기획 어시스턴트가 확인했다
-- [ ] pytest 90% 이상
+- [x] pytest 90% 이상
 
 ### 작업 12. 시나리오 소스 형식과 근거 검증기 (CP-07)
 - **레이어**: 데이터 전처리
@@ -198,11 +198,11 @@
 - **설명**: `content/scenarios/<scenarioId>.yaml` 스키마와 `verify.py`(5.3절 규칙 1~7)를 만든다. 테스트는 가상 픽스처(가짜 쪽 텍스트 + 가상 시나리오)로 한다.
 
 **완료 조건**
-- [ ] 시나리오 YAML 스키마가 있고, 사실 문장에 `evidence{page, quote}`가 없으면 실패한다
-- [ ] 5.3절 규칙 1~7 각각에 통과·실패 표본 테스트가 있다(인용 불일치, 숫자 불일치, 다른 호기명, 잘못된 코드, `ORGANIZATIONAL` 속성 점수 사용, 제외·원문 없음·조사중 사건, 금지 표현, `isFictional` 누락)
-- [ ] 검증 리포트(`.cache/reports/<scenarioId>.verify.json`)에 규칙별 결과와 실패 문장 위치가 있다
-- [ ] `npm run data:verify -- <scenarioId>`로 한 개만 검증할 수 있다
-- [ ] pytest 90% 이상
+- [x] 시나리오 YAML 스키마가 있고, 사실 문장에 `evidence{page, quote}`가 없으면 실패한다
+- [x] 5.3절 규칙 1~7 각각에 통과·실패 표본 테스트가 있다(인용 불일치, 숫자 불일치, 다른 호기명, 잘못된 코드, `ORGANIZATIONAL` 속성 점수 사용, 제외·원문 없음·조사중 사건, 금지 표현, `isFictional` 누락)
+- [x] 검증 리포트(`.cache/reports/<scenarioId>.verify.json`)에 규칙별 결과와 실패 문장 위치가 있다
+- [x] `npm run data:verify -- <scenarioId>`로 한 개만 검증할 수 있다
+- [x] pytest 90% 이상
 
 ### 작업 13. 검수 게이트 (CP-08)와 릴리스 빌드 (CP-09)
 - **레이어**: 데이터 전처리
@@ -211,13 +211,13 @@
 - **설명**: `content/reviews/*.review.yaml`을 읽어 승인 여부를 판정하고, 승인 항목만으로 `public/data/` 9개 파일을 만든다. `content/glossary.yaml`·`content/courses.yaml` 형식도 정한다.
 
 **완료 조건**
-- [ ] `AUTHOR_SELF_CHECK` 통과 + `CROSS_CHECK_APPROVER` `APPROVED` + contentHash 일치일 때만 릴리스에 포함된다. 승인 뒤 YAML이 바뀌면 제외된다(테스트)
-- [ ] 이견 기록(`CHANGES_REQUESTED`/`REJECTED`)이 있으면 `OWNER_FINAL` 결정 전까지 제외된다
-- [ ] 릴리스에 `G3_RELEASE` 기록이 필요하며, 기본값으로 기획 어시스턴트(`CROSS_CHECK_APPROVER`)가 릴리스 리포트를 확인해 남긴다 [기본값 적용, 변경 가능]
-- [ ] `manifest.json`에 contentVersion, builtAt, sourceSnapshotDate, masterSetId, 건수, 파일별 sha256·크기, 제외 ID, 출처가 들어간다
-- [ ] 4.2절 크기 예산을 넘으면 빌드가 실패한다
-- [ ] 가상 픽스처 1개로 전체 빌드가 끝까지 돌고 계약 테스트(`tests/contract`)가 통과한다. 픽스처는 `public/data`에 들어가지 않는다
-- [ ] pytest 90% 이상
+- [x] `AUTHOR_SELF_CHECK` 통과 + `CROSS_CHECK_APPROVER` `APPROVED` + contentHash 일치일 때만 릴리스에 포함된다. 승인 뒤 YAML이 바뀌면 제외된다(테스트)
+- [x] 이견 기록(`CHANGES_REQUESTED`/`REJECTED`)이 있으면 `OWNER_FINAL` 결정 전까지 제외된다
+- [x] 릴리스에 `G3_RELEASE` 기록이 필요하며, 기본값으로 기획 어시스턴트(`CROSS_CHECK_APPROVER`)가 릴리스 리포트를 확인해 남긴다 [기본값 적용, 변경 가능]
+- [x] `manifest.json`에 contentVersion, builtAt, sourceSnapshotDate, masterSetId, 건수, 파일별 sha256·크기, 제외 ID, 출처가 들어간다
+- [x] 4.2절 크기 예산을 넘으면 빌드가 실패한다
+- [x] 가상 픽스처 1개로 전체 빌드가 끝까지 돌고 계약 테스트(`tests/contract`)가 통과한다. 픽스처는 `public/data`에 들어가지 않는다
+- [x] pytest 90% 이상
 
 ### 작업 14. Gemini 초안 도구 (선택)
 - **레이어**: 데이터 전처리

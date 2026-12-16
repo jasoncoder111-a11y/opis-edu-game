@@ -111,7 +111,8 @@ def assign_incident_ids(items: list[tuple[str, str, int]]) -> dict[int, str]:
     return out
 
 
-def normalize_rows(rows: list[MasterRow], resolve_unit: UnitResolver) -> list[dict]:
+def normalize_rows(rows: list[MasterRow], resolve_unit: UnitResolver, row_ids: dict[int, str] | None = None) -> list[dict]:
+    """row_ids 를 주면 {CSV 행 번호: incidentId} 를 채운다(보고서 파일 ↔ 사건 연결용)."""
     problems: list[str] = []
     partial: list[tuple[MasterRow, dict, str]] = []
     for r in rows:
@@ -183,6 +184,8 @@ def normalize_rows(rows: list[MasterRow], resolve_unit: UnitResolver) -> list[di
             }
         )
         incidents.append(rec)
+        if row_ids is not None:
+            row_ids[r.row_no] = rec["incidentId"]
     incidents.sort(key=lambda x: (x["eventDateTime"], x["incidentId"]))
     return incidents
 

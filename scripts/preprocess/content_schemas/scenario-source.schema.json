@@ -1,0 +1,498 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "content/scenarios/<scenarioId>.yaml — 시나리오 소스 (ENT-10, ENT-11, ENT-12, ENT-22, ENT-23, ENT-08, ENT-09)",
+  "description": "docs/3-architecture.md 4.3절. 모든 사실 문장(사실 목록 facts, 타임라인 카드, contextFacts, 실제 기록 공개, 브레이크포인트 해설, 연결 근거, 교훈)은 evidence{page, quote} 필수(AI-02). facts 는 근거가 있는 사실 문장의 범용 목록이고, 전조 블록(precursorBlocks, 타일 매칭 퍼즐)은 factId 로 사실을 참조한다. 브리핑 값과 원인·정지 유형·등급·sourceRef 는 릴리스 때 사건 레코드(정본 CSV)에서 채우므로 여기에 쓰지 않는다(BR-01). 선택지의 isFictional 누락은 근거 검증기 규칙 6이 위치와 함께 보고한다. status 는 작성자 표시일 뿐이고 릴리스 여부는 검수 기록(content/reviews)으로 정한다.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scenarioId",
+    "incidentId",
+    "sourceDocument",
+    "status",
+    "authoring",
+    "titleKo",
+    "difficulty",
+    "role",
+    "estMinutes",
+    "timeline",
+    "decisionPoints",
+    "breakpoint",
+    "reveal",
+    "links",
+    "lessons"
+  ],
+  "definitions": {
+    "principleCode": {
+      "type": "string",
+      "enum": [
+        "PA",
+        "QA",
+        "CO",
+        "LA",
+        "DM",
+        "WE",
+        "CL",
+        "PI",
+        "RC",
+        "WP"
+      ]
+    },
+    "attributeCode": {
+      "type": "string",
+      "pattern": "^(PA|QA|CO|LA|DM|WE|CL|PI|RC|WP)[1-9]$"
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "page",
+        "quote"
+      ],
+      "properties": {
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "textKo",
+        "evidence"
+      ],
+      "properties": {
+        "textKo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "$ref": "#/definitions/evidence"
+        }
+      }
+    },
+    "requiredCode": {
+      "type": "string",
+      "pattern": "^(PA|QA|CO|LA|DM|WE|CL|PI|RC|WP)[1-9]?$",
+      "description": "원칙 코드(PA) 또는 속성 코드(PA1). 속성이면 ORGANIZATIONAL 이 아니어야 한다(BR-39, 검증기 규칙 4)"
+    }
+  },
+  "properties": {
+    "scenarioId": {
+      "type": "string",
+      "pattern": "^SCN-[A-Za-z0-9-]+$"
+    },
+    "incidentId": {
+      "type": "string",
+      "pattern": "^INC-[A-Za-z0-9-]+$"
+    },
+    "sourceDocument": {
+      "type": "string",
+      "pattern": "^data-src/opis/reports/.+\\.pdf$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "IN_REVIEW",
+        "APPROVED",
+        "REJECTED",
+        "RETIRED"
+      ]
+    },
+    "authoring": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "author",
+        "draftTool",
+        "createdAt"
+      ],
+      "properties": {
+        "author": {
+          "type": "string",
+          "enum": [
+            "claude-code"
+          ]
+        },
+        "draftTool": {
+          "type": "string",
+          "enum": [
+            "none",
+            "gemini"
+          ]
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "promptVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "createdAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}"
+        }
+      }
+    },
+    "titleKo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "difficulty": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "operator",
+        "maintenance"
+      ]
+    },
+    "estMinutes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "facts": {
+      "type": "array",
+      "description": "근거가 있는 사실 문장 목록(범용). factId = <scenarioId>-F<n>",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "factId",
+          "textKo",
+          "evidence"
+        ],
+        "properties": {
+          "factId": {
+            "type": "string",
+            "pattern": "^SCN-[A-Za-z0-9-]+-F\\d+$"
+          },
+          "textKo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "$ref": "#/definitions/evidence"
+          },
+          "glossaryIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^TERM-[A-Za-z0-9-]+$"
+            }
+          }
+        }
+      }
+    },
+    "precursorBlocks": {
+      "type": "array",
+      "description": "전조 블록(타일 매칭 퍼즐). 문장·근거는 factId 로 참조한 사실에서 가져온다. blockId = <scenarioId>-B<n>",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "blockId",
+          "factId",
+          "requiredCode",
+          "hp"
+        ],
+        "properties": {
+          "blockId": {
+            "type": "string",
+            "pattern": "^SCN-[A-Za-z0-9-]+-B\\d+$"
+          },
+          "factId": {
+            "type": "string",
+            "pattern": "^SCN-[A-Za-z0-9-]+-F\\d+$"
+          },
+          "requiredCode": {
+            "$ref": "#/definitions/requiredCode"
+          },
+          "hp": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9
+          }
+        }
+      }
+    },
+    "timeline": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "cardId",
+          "textKo",
+          "evidence",
+          "glossaryIds"
+        ],
+        "properties": {
+          "cardId": {
+            "type": "string"
+          },
+          "textKo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "$ref": "#/definitions/evidence"
+          },
+          "glossaryIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^TERM-[A-Za-z0-9-]+$"
+            }
+          }
+        }
+      }
+    },
+    "decisionPoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "decisionPointId",
+          "promptKo",
+          "contextFacts",
+          "choices"
+        ],
+        "properties": {
+          "decisionPointId": {
+            "type": "string"
+          },
+          "promptKo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "contextFacts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/fact"
+            }
+          },
+          "choices": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "choiceId",
+                "textKo",
+                "attributeEffects",
+                "practiceTags",
+                "feedbackKo"
+              ],
+              "properties": {
+                "choiceId": {
+                  "type": "string"
+                },
+                "textKo": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "isFictional": {
+                  "type": "boolean"
+                },
+                "evidence": {
+                  "$ref": "#/definitions/evidence"
+                },
+                "attributeEffects": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "attributeCode",
+                      "delta"
+                    ],
+                    "properties": {
+                      "attributeCode": {
+                        "$ref": "#/definitions/attributeCode"
+                      },
+                      "delta": {
+                        "type": "integer",
+                        "minimum": -3,
+                        "maximum": 3
+                      }
+                    }
+                  }
+                },
+                "practiceTags": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "STAR",
+                      "PEER_CHECK",
+                      "THREE_WAY_COMM",
+                      "PROCEDURE_USE",
+                      "STOP_WHEN_UNSURE",
+                      "REPORT",
+                      "PRE_JOB_BRIEF"
+                    ]
+                  }
+                },
+                "feedbackKo": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "breakpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "validCardIds",
+        "validPrincipleCodes",
+        "validAttributeCodes",
+        "explanationKo",
+        "evidence"
+      ],
+      "properties": {
+        "validCardIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "validPrincipleCodes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/principleCode"
+          }
+        },
+        "validAttributeCodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/attributeCode"
+          }
+        },
+        "explanationKo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/evidence"
+          }
+        }
+      }
+    },
+    "reveal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "summaryKo"
+      ],
+      "properties": {
+        "summaryKo": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/fact"
+          }
+        }
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "principleCode",
+          "attributeCode",
+          "rationaleKo",
+          "evidence"
+        ],
+        "properties": {
+          "principleCode": {
+            "$ref": "#/definitions/principleCode"
+          },
+          "attributeCode": {
+            "$ref": "#/definitions/attributeCode"
+          },
+          "rationaleKo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "$ref": "#/definitions/evidence"
+          }
+        }
+      }
+    },
+    "lessons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lessonId",
+          "titleKo",
+          "textKo",
+          "principleCodes",
+          "attributeCodes",
+          "evidenceRefs"
+        ],
+        "properties": {
+          "lessonId": {
+            "type": "string"
+          },
+          "titleKo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "textKo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "principleCodes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/definitions/principleCode"
+            }
+          },
+          "attributeCodes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/attributeCode"
+            }
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/definitions/evidence"
+            }
+          }
+        }
+      }
+    }
+  }
+}
