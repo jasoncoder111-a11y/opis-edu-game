@@ -88,3 +88,13 @@ html { word-break: keep-all; overflow-wrap: anywhere; background: var(--color-bg
 }
 [data-contrast="high"] { --color-text: #000000; --color-text-secondary: #1A1D21; --color-text-muted: #1A1D21; --color-border: #1A1D21; --color-border-strong: #1A1D21; --color-hatch: transparent; --color-rule-ledger: transparent; }
 body { margin: 0; font-family: var(--font-sans); font-size: 1rem; line-height: 1.65; background: var(--color-bg); color: var(--color-text); }
+
+/* 앱처럼 보이기(FR-44): 당겨서 새로고침·바운스 방지, 탭 하이라이트 제거, 더블탭 확대 지연 제거 */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overscroll-behavior: none; }
+body { min-height: 100dvh; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+a, button, summary, [role="button"], [role="tab"] { touch-action: manipulation; }
+/* 설치된 앱(standalone)에서는 브라우저 주소창이 없으므로 가로 모드 노치·상태 표시줄만 비켜 간다 */
+@media (display-mode: standalone) {
+  html { background: var(--color-bg); }
+  body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+}

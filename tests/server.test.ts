@@ -28,6 +28,7 @@ function makeFakeDist(): string {
   write("audio/manifest.json", "{}");
   write("audio/sfx/click.mp3", "ID3");
   write("favicon.svg", "<svg/>");
+  write("manifest.webmanifest", "{}");
   return dir;
 }
 
@@ -117,6 +118,14 @@ describe("정적 캐시 (8절)", () => {
     const res = await request(prodApp()).get("/favicon.svg");
     expect(res.status).toBe(200);
     expect(res.headers["cache-control"]).toBe("public, max-age=0");
+  });
+
+  it("매니페스트는 application/manifest+json, no-cache 로 서빙한다 (FR-44)", async () => {
+    const res = await request(prodApp()).get("/manifest.webmanifest");
+    expect(res.status).toBe(200);
+    expect(res.headers["content-type"]).toMatch(/^application\/manifest\+json/);
+    expect(res.headers["cache-control"]).toBe("no-cache");
+    expect(cacheControlFor("/manifest.webmanifest")).toBe("no-cache");
   });
 
   it("cacheControlFor 경로 규칙", () => {

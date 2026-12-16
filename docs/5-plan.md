@@ -3,7 +3,7 @@
 | 항목 | 값 |
 |---|---|
 | 문서 ID | DOC-5 (`docs/5-plan.md`) |
-| 버전 / 상태 | v0.4 · 작업 1에 AI Studio 가져오기 제약 관문 추가(2026-12-16) |
+| 버전 / 상태 | v0.5 · 작업 52(홈 화면 설치) 추가 · v0.4: 작업 1에 AI Studio 가져오기 제약 관문 추가(2026-12-16) |
 | 선행 문서 | 도메인 v0.7, PRD v0.6, `docs/3-architecture.md` v0.4, `docs/4-style-guide.md` v0.3, `CLAUDE.md` |
 | 실행 방법 | Claude Code에서 `/develop-feature <작업 번호>` (예: `/develop-feature 7`) |
 
@@ -24,7 +24,7 @@
 | MS-1 데이터 파이프라인 | 5~15 | Python 전처리 CP-01~CP-09, 근거 검증기, 릴리스 빌드, 시나리오 후보 30+예비 |
 | MS-2 콘텐츠 첫 묶음 | 16~18 | 시나리오 10개 승인·릴리스 |
 | MS-3 코어 루프 | 19~31 | 시나리오 1개를 모바일·데스크톱 E2E로 완주 |
-| MS-4 MVP 완성 | 32~49 | 도감·아카이브·코스·설정, 소리(생성·청취 검수·재생), 시나리오 30개, 접근성·성능·보안 점검, Cloud Run 배포 |
+| MS-4 MVP 완성 | 32~49, 52 | 도감·아카이브·코스·설정, 소리(생성·청취 검수·재생), 시나리오 30개, 접근성·성능·보안 점검, Cloud Run 배포 |
 | MS-5 파일럿 | 50~51 | 진행도 내보내기 집계, 설문·운영 안내 |
 
 ---
@@ -710,6 +710,21 @@
 
 ---
 
+### 작업 52. 홈 화면 설치 (FR-44)
+- **레이어**: UI(`index.html`, `src/index.css`, `src/app/AppShell.tsx`) + 서버(`server/staticCache.ts`) + 정적 자산(`public/`) + 문서
+- **근거**: `FR-44`, `NFR-01`, `NFR-13`, `docs/3-architecture.md` 7.2절, 사용자 결정(2026-12-16)
+- **의존**: 4(앱 셸), 3(서버)
+- **설명**: 폰 홈 화면에 설치할 수 있게 웹 앱 매니페스트, 아이콘(임시 디자인, `scripts/pwa/make_icons.py`로 재생성), iOS 메타, 앱처럼 보이는 CSS(overscroll 차단, 탭 하이라이트 제거, `100dvh`, safe area, `display-mode: standalone`)를 넣는다. 서비스 워커는 넣지 않는다(7.2절 결정). 오프라인 플레이는 `FR-24`(Next).
+
+**완료 조건**
+- [x] `public/manifest.webmanifest`가 `FR-44` ① 필드를 가지며 Vitest가 파싱·검증한다(`tests/pwaManifest.test.ts`)
+- [x] 아이콘 192·512·maskable 512·apple-touch 180이 선언 크기대로 존재한다(Vitest, PNG 헤더 검사)
+- [x] `index.html`에 manifest 링크, `theme-color`, `apple-touch-icon`, `apple-mobile-web-app-capable` 메타
+- [x] 프로덕션 서버가 `/manifest.webmanifest`를 `application/manifest+json`, `no-cache`로 서빙한다(supertest)
+- [x] 앱처럼 보이는 CSS(overscroll 차단, 탭 하이라이트 제거, `touch-action: manipulation`, 탭 `user-select: none`, `100dvh`, safe area, standalone)가 기존 디자인 토큰을 바꾸지 않고 적용됐다
+- [x] E2E(chromium): 매니페스트 링크·아이콘이 풀리고 콘솔·CSP 오류가 없다
+- [ ] [사용자] 배포된 Cloud Run URL에서 Android Chrome "앱 설치"와 iOS Safari "홈 화면에 추가"로 실제 설치를 확인한다(서비스 워커 없이 "앱 설치"가 뜨는지 포함. 안 뜨면 7.2절 대비책의 최소 서비스 워커 추가)
+
 ## MS-5 파일럿
 
 ### 작업 50. 파일럿 지표 내보내기·집계
@@ -746,3 +761,4 @@
 | v0.2 | 2026-12-16 | 작업 11 제외 목록 4건, 2016-07-25 유지 확인 추가; 작업 39 의존·완료 조건에 Pay as you go 이용 조건·크레딧 예산 반영 |
 | v0.3 | 2026-12-16 | 작업 39의 사용자 확인 항목 완료(개인·비수익·개인 이메일) |
 | v0.4 | 2026-12-16 | 작업 1 완료 조건 추가(번호 변경 없음): Import 전 `data-src/` 위치 확인, 파일 수·바이너리 해시 기록, Force push 전 파일 수 확인, push 후 바이너리 비교, 빌드 스크립트 Python 비의존·`PORT`. 근거: AI Studio 파일 1,000개 제한·바이너리 손상 보고(`docs/3-architecture.md` 12.4절). 교차검토 반영: 선행 문서 버전(도메인 v0.7, PRD v0.6, 스타일 v0.3), 작업 1·13·20·22 근거에 새 ID(`RSK-13`, `PQ-11`, `ST-`, `ROL-`, `FR-09`), 작업 4 글꼴 3종·AI 느낌 점검표 추가: 작업 1의 `data-src/` 위치 확인 완료(PRD `PQ-11`), 작업 6 설명에 별도 저장소 링크. |
+| v0.5 | 2026-12-16 | 작업 52 추가(홈 화면 설치, `FR-44`, MS-4, 번호 변경 없음). 사유: 사용자 요청 — 폰 홈 화면 설치 |

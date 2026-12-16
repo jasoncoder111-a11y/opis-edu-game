@@ -19,6 +19,7 @@ export function cacheControlFor(urlPath: string): string | undefined {
   if (p.startsWith("/data/")) return CACHE_REVALIDATE;
   if (p === "/audio/manifest.json") return CACHE_REVALIDATE;
   if (p.startsWith("/audio/") && p.endsWith(".mp3")) return CACHE_AUDIO;
+  if (p === "/manifest.webmanifest") return CACHE_REVALIDATE;
   if (p === "/index.html") return CACHE_REVALIDATE;
   return undefined;
 }

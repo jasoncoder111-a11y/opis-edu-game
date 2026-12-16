@@ -12,7 +12,7 @@ export function AppShell() {
   const showTabs = !isTabsHidden(pathname);
 
   return (
-    <div className="min-h-dvh lg:flex">
+    <div className="min-h-dvh select-none lg:flex">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:bg-surface focus:px-3 focus:py-2 focus:text-primary"
@@ -62,7 +62,7 @@ export function AppShell() {
           id="main"
           tabIndex={-1}
           className={[
-            "mx-auto w-full max-w-[75rem] flex-1 px-4 pt-6 sm:px-6 lg:px-8 lg:pb-12 xl:max-w-[75rem]",
+            "select-text mx-auto w-full max-w-[75rem] flex-1 px-4 pt-6 sm:px-6 lg:px-8 lg:pb-12 xl:max-w-[75rem]",
             showTabs ? "pb-[calc(3.5rem+max(1rem,env(safe-area-inset-bottom))+1.5rem)]" : "pb-[max(1.5rem,env(safe-area-inset-bottom))]",
           ].join(" ")}
         >
