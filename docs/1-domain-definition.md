@@ -4,14 +4,15 @@
 |---|---|
 | 문서 ID | DOC-1 (`docs/1-domain-definition.md`) |
 | 프로젝트 / 저장소 | opis-edu-game · https://github.com/jasoncoder111-a11y/opis-edu-game |
-| 버전 / 상태 | v0.2 · 사용자 결정 반영(2026-12-16) |
+| 버전 / 상태 | v0.3 · 사용자 제공 한수원 모델·추가 결정 반영(2026-12-16) |
 | 작성일 | 2026-12-16 (KST) |
 | 후속 문서 | 2-prd.md (v0.1 작성됨) |
 | 독자 | 기획 검토자(사용자), Claude Code 에이전트(business-analyst, api-designer, backend-expert, frontend-expert, ui-designer, security-auditor, technical-writer, document-engineer) |
 
 > **이 문서를 읽는 Claude Code 에이전트에게**
 > - 이 문서의 ID(`GL-`, `ENT-`, `VO-`, `BR-`, `BC-`, `DS-`, `FM-`, `ASM-`, `OQ-`)는 **안정 ID**입니다. PRD(`FR-`, `NFR-`), 계획(`docs/5-plan.md`의 Task) 및 코드 주석/테스트 이름에서 이 ID를 그대로 참조하세요. ID는 재사용하거나 번호를 바꾸지 않습니다(폐기 시 "폐기"로 표시).
-> - 표시 규칙: **[검증]** = 2026-12-16에 원 출처에서 직접 확인, **[사용자데이터]** = 사용자 로컬 파일에서 읽기 전용으로 확인, **[가정]** = 확인되지 않은 설계 가정(구현 전 확인 필요), **[예시]** = 설명용 예시이며 사실 주장이 아님.
+> - 안전문화 원칙·속성 코드는 사용자 제공 한수원 모델 표기(**`PA1` 형식, 점 없음**)로 통일합니다. 코드 필드명도 `principleCode`, `attributeCode`를 씁니다.
+> - 표시 규칙: **[검증]** = 2026-12-16에 원 출처에서 직접 확인, **[사용자데이터]** = 사용자 로컬 파일에서 읽기 전용으로 확인, **[사용자제공]** = 사용자가 직접 제공한 자료, **[가정]** = 확인되지 않은 설계 가정(구현 전 확인 필요), **[예시]** = 설명용 예시이며 사실 주장이 아님.
 > - 사용자 결정 사항은 `10장`의 "결정됨" 항목과 `11장 변경 이력`을 보세요. 결정은 이 문서의 다른 서술보다 우선합니다.
 > - 사실(사건 내용·통계·발전소 제원)은 이 문서나 소스 데이터에 있는 것만 사용하고, 절대 생성·추정하지 않습니다(`BR-01`).
 
@@ -61,7 +62,7 @@ Claude Code 개발 스킬은 `docs/` 전체와 `docs/5-plan.md`의 Task 번호�
 
 | ID | 이해관계자 | 관심사 | 비고 |
 |---|---|---|---|
-| `SH-01` | 기획·제작자(사용자) | 근거가 확실한 교육 콘텐츠, 기존 OPIS 파이프라인 재사용, 승인 게이트 운영 | 콘텐츠 최종 승인자 |
+| `SH-01` | 기획·제작자(사용자) | 근거가 확실한 교육 콘텐츠, 기존 OPIS 파이프라인 재사용, 승인 게이트 운영 | 콘텐츠 정책·분쟁 최종 판단자(승인 흐름은 `BR-40`) |
 | `SH-02` | **발전소 직원·신입사원** | 짧은 시간에 실제 사례로 안전문화 행동 습관 익히기 | **1순위 플레이어(결정됨 2026-12-16)** |
 | `SH-03` | 원자력·에너지 전공 학생 | 실제 사건 맥락의 학습, 계통 이해 | 2순위 이후(MVP 대상 아님) |
 | `SH-04` | 일반 시민·청소년 | 원전 안전을 어떻게 지키는지 이해(공포 아닌 신뢰·이해) | MVP 대상 아님 |
@@ -110,13 +111,15 @@ Claude Code 개발 스킬은 `docs/` 전체와 `docs/5-plan.md`의 Task 번호�
 | `GL-31` | 의문을 제기하는 태도 | Questioning attitude | 작업 전 "무엇이 잘못될 수 있는가? 실수의 결과는? 방지하려면?" 등을 묻는 자세 [검증: INSAG-4 개개인의 자세, SNU Atomic Wiki 요약] |
 | `GL-32` | 철저하고 신중한 접근 | Rigorous and prudent approach | 절차를 이해·준수하고, 예상과 다르면 작업을 멈추고 확인하는 자세 [검증: 동일 출처] |
 | `GL-33` | 의사소통 | Communication | 안전 정보를 정확히 주고받는 자세 [검증: 동일 출처] |
-| `GL-34` | 보수적 의사결정 | Conservative decision-making | 불확실할 때 안전 쪽으로 판단. INPO 12-012 속성 **DM.2 Conservative Bias**에 대응 [검증: INPO 12-012] |
+| `GL-34` | 보수적 의사결정 | Conservative decision-making | 불확실할 때 안전 쪽으로 판단. 한수원 모델 속성 **DM2 [보수적 성향]** "모든 종사자는 의사결정 시 원자력안전을 고려하여 보수적이고 신중함을 견지한다."에 대응 [사용자제공] |
 | `GL-35` | STAR 자기확인 | STAR self-check (Stop-Think-Act-Review) | 인적오류 예방 도구. 특성 체계의 항목이 아니라 **실천 태그(`VO-12`)** 로 쓴다 [가정: 도구 정의 출처 추가 필요] |
 | `GL-36` | 동료 확인 | Peer check | 작업자 행동을 동료가 확인. 실천 태그(`VO-12`) [가정: 출처 추가 필요] |
-| `GL-37` | 절차서 준수 | Procedure use and adherence | 절차서 사용·준수. INPO 12-012 속성 **WP.4 Procedure Adherence**에 대응 [검증] |
-| `GL-38` | 보고 문화 | Reporting culture | 이상·실수를 숨기지 않고 보고. 특성 **PI(문제 식별·해결)**, **RC(우려 제기 환경)** 와 연결되는 실천 태그(`VO-12`) [매핑은 제안] |
-| `GL-39` | 안전문화 특성(원칙) | Safety culture trait / `trait` | 이 게임의 기준 체계는 **한수원(KHNP) 원자력안전문화 모델**(2019 개정, 10개 원칙·40개 속성)이며, INPO 12-012 / WANO PL 2013-1의 10개 특성과 같은 코드(PA, QA, CO, LA, DM, WE, CL, PI, RC, WP)를 쓴다(`VO-10`, `3.4`) [검증] |
-| `GL-41` | 특성 속성 | Trait attribute / `traitAttribute` | 각 특성의 하위 속성(예: QA.2 Challenge the Unknown). 총 40개(`VO-11`) [검증] |
+| `GL-37` | 절차서 준수 | Procedure use and adherence | 절차서 사용·준수. 한수원 모델 속성 **WP4 [절차 준수]** "모든 종사자는 프로세스, 절차 및 작업 지침을 준수한다."에 대응 [사용자제공] |
+| `GL-38` | 보고 문화 | Reporting culture | 이상·실수를 숨기지 않고 보고. 원칙 **PI**, **RC**, **RC(우려 제기 환경)** 와 연결되는 실천 태그(`VO-12`) [매핑은 제안] |
+| `GL-39` | 안전문화 원칙 | Safety culture principle / `principle` | 이 게임의 기준 체계는 **한수원 원자력안전문화 10원칙·40속성**(사용자 제공 한수원 모델 (2026-12-16), INPO 12-012 기반)이다. 원칙 코드 PA, QA, CO, LA, DM, WE, CL, PI, RC, WP (`VO-10`, `3.4`, `ENT-07`). 문서 전체에서 편의상 "특성"이라 부르는 곳은 원칙을 가리킨다 [사용자제공] |
+| `GL-41` | 안전문화 속성 | Safety culture attribute / `attribute` | 각 원칙의 하위 속성. 코드는 `PA1`~`WP4` 형식. 총 40개(`VO-11`, `ENT-18`) [사용자제공] |
+| `GL-44` | 속성 게임 적용 등급 | Attribute game tier / `gameTier` | 속성이 신입사원·현장 직원 관점과 OPIS 보고서 근거에 얼마나 맞는지에 따른 설계 등급: 핵심(A) / 보조(B) / 조직·배경(C) (`VO-14`, `3.5`) |
+| `GL-45` | 작성·자체점검 / 교차검증 승인 | Author & self-check / Cross-check approval | 콘텐츠 승인 흐름의 두 역할. Claude Code가 작성·자체점검하고, 기획 어시스턴트가 독립적으로 교차검증해 승인한다(`BR-40`, `VO-15`) |
 | `GL-42` | 실천 태그 | Practice tag / `practiceTag` | STAR, 동료 확인, 3-way 소통 등 현장 행동 도구. 특성·속성과 별개의 보조 태그(`VO-12`) |
 | `GL-43` | SCWE | Safety-Conscious Work Environment | 보복·위협·괴롭힘·차별에 대한 두려움 없이 안전 우려를 제기할 수 있는 작업 환경(INPO RC 정의) [검증] |
 | `GL-40` | 교훈 | Lesson / `lesson` | 특정 사건에서 도출한, 특성과 연결된 짧은 학습 메시지(검수 필수) |
@@ -133,54 +136,192 @@ Claude Code 개발 스킬은 `docs/` 전체와 `docs/5-plan.md`의 Task 번호�
 | `GL-55` | 실제 경과 공개 | Reality reveal / `realityReveal` | 플레이 후 "실제로는 이렇게 됐다"를 출처 기반으로 보여주는 단계 |
 | `GL-56` | 특성 숙련도 | Trait mastery / `traitMastery` | 플레이어의 특성별 진행 지표 |
 | `GL-57` | 플레이어 | Player / `player` | 게임 사용자(익명 또는 로그인) |
-| `GL-58` | 콘텐츠 검수 게이트 | Content review gate / `reviewGate` | 사건 데이터·시나리오가 게임에 들어가기 전 사람이 승인하는 단계 |
+| `GL-58` | 콘텐츠 검수 게이트 | Content review gate / `reviewGate` | 사건 데이터·시나리오가 게임에 들어가기 전 작성·자체점검과 교차검증 승인을 거치는 단계(`BR-40`) |
 
-### 3.4 안전문화 특성 체계 (결정됨 2026-12-16)
+### 3.4 안전문화 원칙·속성 체계 (결정됨 2026-12-16)
 
-**기준**: 한수원(KHNP) 원자력안전문화 모델. 사용자 결정에 따라 INPO 12-012를 바탕으로 한 KHNP 모델을 쓴다.
+**정본(authoritative)**: **사용자 제공 한수원 모델 (2026-12-16), INPO 12-012 기반**.
+- 원문 사본: `docs/ref-khnp-safety-culture-model.md` (사용자 파일 `ref/khnp-safety-culture-10-principles-40-attributes.md`와 동일).
+- 아래 표의 한국어 문장·속성명·영문 병기는 모두 이 원문을 **그대로** 옮긴 것이다(띄어쓰기 포함). 다른 출처에서 도출한 번역·명칭은 쓰지 않는다.
+- 구조는 2단계: **SafetyCulturePrinciple(10)** → **SafetyCultureAttribute(40)** (`ENT-07`, `ENT-18`).
+- 코드 표기: 속성 코드는 사용자 원문 표기인 **`PA1` 형식(점 없음)** 으로 통일한다. 이전 초안의 `PA.1` 표기는 쓰지 않는다.
 
-확인한 사실 [검증]:
-- INPO 12-012 *Traits of a Healthy Nuclear Safety Culture*(2012년 12월, Open Distribution)는 특성을 3개 범주로 나눈다: 개인의 안전 의지(Individual Commitment to Safety: PA, QA, CO), 경영진의 안전 의지(Management Commitment to Safety: LA, DM, WE), 관리 체계(Management Systems: CL, PI, RC, WP). 10개 특성, 40개 속성이다. 출처: NRC 공개본 https://www.nrc.gov/docs/ml1303/ml13031a707.pdf
-- 한수원은 2012년에 INPO 안전문화 원칙을 바탕으로 안전문화 모델(8개 원칙·32개 속성)을 만들었고, 2019년에 WANO PL 2013-1을 바탕으로 한국 문화와 규제기관의 안전문화 요소를 반영해 **10개 원칙·40개 속성**으로 개정했다. 개정 모델의 원칙·속성 코드와 이름은 INPO 12-012와 같다(원칙 번호 K1~K10). 출처: 김영갑(KHNP 중앙연구원), "Development of Safety Culture Questionnaire for Each Job Position", 한국원자력학회 2019 추계학술발표회 https://www.kns.org/files/pre_paper/42/19A-155-%EA%B9%80%EC%98%81%EA%B0%91.pdf
-- 위 논문은 직급별 행동 규범을 INPO 12-012 Addendum I(조직 계층별 행동)을 참고해 정의했다고 밝힌다. Addendum I 원문은 이번에 열어 보지 않았다.
+| 번호 | 원칙 코드(`VO-10`) | 원칙 문장(한국어, 원문) | English | 속성 수 |
+|---|---|---|---|---|
+| 1 | PA | 모든 종사자는 원자력안전에 책임이 있다. | Personal Accountability | 3 |
+| 2 | QA | 모든 종사자는 자만하지 않고 지속적으로 의문을 제기한다. | Questioning Attitude | 4 |
+| 3 | CO | 모든 종사자는 원자력안전에 중점을 두고 의사소통 한다. | Safety Communication | 4 |
+| 4 | LA | 리더는 원자력안전을 위한 의사결정과 행동으로 모범을 보인다. | Leadership Accountability | 8 |
+| 5 | DM | 원자력안전에 관한 의사결정은 체계적이고 엄격해야 한다. | Decision Making | 3 |
+| 6 | WE | 신뢰와 존중의 업무환경을 조성한다. | Respectful Work Environment | 4 |
+| 7 | CL | 지속적으로 학습할 수 있는 분위기를 조성한다. | Continuous Learning | 4 |
+| 8 | PI | 원자력안전에 영향을 줄 수 있는 문제를 즉시 확인하고 조치한다. | Problem Identification and Resolution | 4 |
+| 9 | RC | 원자력안전에 관한 우려사항을 자유롭게 제기할 수 있는 안전중시 업무환경을 조성한다. | Environment for Raising Concerns | 2 |
+| 10 | WP | 원자력안전 유지를 위한 작업 활동을 계획하고 관리하는 프로세스를 운영한다. | Work Processes | 4 |
 
-확인하지 못한 것:
-- 한수원 모델의 **공식 한국어 명칭·정의 문구**(사내 문서로 보이며 공개본을 찾지 못함). 아래 한국어 이름은 **번역 제안**이며 공식 표기로 바꿔야 한다(`OQ-13`).
-- 2019년 이후 추가 개정 여부.
+#### 속성 40개 (원문 그대로)
 
-| 코드(`VO-10`) | KHNP 원칙 번호 | 영문(INPO 12-012) | 한국어(번역 제안) | 범주 | 정의 요지(INPO 12-012 원문 첫 문장) |
-|---|---|---|---|---|---|
-| PA | K1 | Personal Accountability | 개인의 책임 | 개인 | All individuals take personal responsibility for safety. |
-| QA | K2 | Questioning Attitude | 의문을 갖는 태도 | 개인 | Individuals avoid complacency and continuously challenge existing conditions, assumptions, anomalies, and activities in order to identify discrepancies that might result in error or inappropriate action. |
-| CO | K3 | Safety Communication | 안전 의사소통 | 개인 | Communications maintain a focus on safety. |
-| LA | K4 | Leadership Accountability | 리더십 책임 | 경영진 | Leaders demonstrate a commitment to safety in their decisions and behaviors. |
-| DM | K5 | Decision-Making | 의사결정 | 경영진 | Decisions that support or affect nuclear safety are systematic, rigorous, and thorough. |
-| WE | K6 | Respectful Work Environment | 존중하는 작업 환경 | 경영진 | Trust and respect permeate the organization, creating a respectful work environment. |
-| CL | K7 | Continuous Learning | 지속적 학습 | 관리 체계 | Opportunities to continuously learn are valued, sought out, and implemented. |
-| PI | K8 | Problem Identification and Resolution | 문제 식별 및 해결 | 관리 체계 | Issues potentially impacting safety are promptly identified, fully evaluated, and promptly addressed and corrected commensurate with their significance. |
-| RC | K9 | Environment for Raising Concerns | 우려 제기 환경 | 관리 체계 | A safety-conscious work environment (SCWE) is maintained where personnel feel free to raise safety concerns without fear of retaliation, intimidation, harassment, or discrimination. |
-| WP | K10 | Work Processes | 작업 프로세스 | 관리 체계 | The process of planning and controlling work activities is implemented so that safety is maintained. |
+**1. PA** 모든 종사자는 원자력안전에 책임이 있다.
 
-속성 40개(`VO-11`) [검증: INPO 12-012 원문과 KHNP 2019 논문 Table 2가 일치]:
-- **PA**: PA.1 Standards, PA.2 Job Ownership, PA.3 Teamwork
-- **QA**: QA.1 Nuclear is Recognized as Special and Unique, QA.2 Challenge the Unknown, QA.3 Challenge Assumptions, QA.4 Avoid Complacency
-- **CO**: CO.1 Work Process Communications, CO.2 Bases for Decisions, CO.3 Free Flow of Information, CO.4 Expectations
-- **LA**: LA.1 Resources, LA.2 Field Presence, LA.3 Incentives, Sanctions, and Rewards, LA.4 Strategic Commitment to Safety, LA.5 Change Management, LA.6 Roles, Responsibilities, and Authorities, LA.7 Constant Examination, LA.8 Leader Behaviors
-- **DM**: DM.1 Consistent Process, DM.2 Conservative Bias, DM.3 Accountability for Decisions
-- **WE**: WE.1 Respect is Evident, WE.2 Opinions are Valued, WE.3 High Level of Trust, WE.4 Conflict Resolution
-- **CL**: CL.1 Operating Experience, CL.2 Self-Assessment, CL.3 Benchmarking, CL.4 Training
-- **PI**: PI.1 Identification, PI.2 Evaluation, PI.3 Resolution, PI.4 Trending
-- **RC**: RC.1 SCWE Policy, RC.2 Alternate Process for Raising Concerns
-- **WP**: WP.1 Work Management, WP.2 Design Margins, WP.3 Documentation, WP.4 Procedure Adherence
+| 속성 코드(`VO-11`) | 속성명 | 속성 문장(원문) |
+|---|---|---|
+| PA1 | [규정] | 모든 종사자는 원자력안전 규정 및 절차의 중요성을 인식하고 준수한다. |
+| PA2 | [업무 책임의식] | 모든 종사자는 원자력안전을 위한 본인의 업무에 대해 책임을 이해하고 실천한다. |
+| PA3 | [팀워크] | 모든 종사자는 원자력안전이 유지될 수 있도록 본인의 업무에 대해 조직 안팎으로 소통하고 협력한다. |
 
-표기 규칙: KHNP 논문은 속성을 "1-A, 2-B" 형식으로, INPO는 "PA.1, QA.2" 형식으로 적는다. 코드에는 INPO 형식(`QA.2`)을 쓰고 KHNP 번호(`K2-B`)는 별도 필드로 둔다.
+**2. QA** 모든 종사자는 자만하지 않고 지속적으로 의문을 제기한다.
 
-게임 적용 원칙: 1순위 플레이어가 현장 직원·신입사원이므로 **개인 범주(PA, QA, CO)와 DM, PI, WP, RC의 개인 행동 측면**을 주로 다룬다. 경영진 범주(LA 등)는 "내가 팀장이라면" 같은 관점 카드로 제한적으로 다룬다 [제안].
+| 속성 코드(`VO-11`) | 속성명 | 속성 문장(원문) |
+|---|---|---|
+| QA1 | [원자력의 특수성] | 모든 종사자는 복잡한 원자력기술이 예상치 못한 사건을 발생시킬 수 있음을 인식한다. |
+| QA2 | [불확실성 확인] | 모든 종사자는 불확실할 경우 작업을 중단하고 작업 재개 전 리스크를 평가하고 관리한다. |
+| QA3 | [가정상황 확인] | 모든 종사자는 어떤 사안이 정확하지 않다고 판단될 경우 의문을 제기하고 반대의견을 제시한다. |
+| QA4 | [자만 방지] | 모든 종사자는 발생 가능한 실수, 잠재적인 문제 및 리스크를 인지하고 대비한다. |
 
-INSAG-4 개념(`GL-31`~`GL-33`)과의 관계: 의문을 제기하는 태도 → QA, 철저하고 신중한 접근 → WP.4·DM.2, 의사소통 → CO [매핑 제안].
+**3. CO** 모든 종사자는 원자력안전에 중점을 두고 의사소통 한다.
+
+| 속성 코드(`VO-11`) | 속성명 | 속성 문장(원문) |
+|---|---|---|
+| CO1 | [업무 소통] | 모든 종사자는 모든 업무 활동에서 원자력안전을 염두에 두고 소통한다. |
+| CO2 | [의사결정 근거] | 리더는 운영 및 조직의 의사결정 근거에 대해 시의 적절하게 소통한다. |
+| CO3 | [투명한 정보 공유] | 모든 종사자는 수직•수평 관계에 있는 직원 및 조직과 투명하고 솔직하게 정보를 공유하고 소통한다. |
+| CO4 | [방침] | 리더는 원자력안전 최우선 방침을 수시로 전파하고 강조한다. |
+
+**4. LA** 리더는 원자력안전을 위한 의사결정과 행동으로 모범을 보인다.
+
+| 속성 코드(`VO-11`) | 속성명 | 속성 문장(원문) |
+|---|---|---|
+| LA1 | [자원] | 리더는 인력, 설비 및 예산 등의 자원이 원자력안전을 위해 이용 가능하도록 지원한다. |
+| LA2 | [현장 순시] | 리더는 자주 현장을 방문하여 관찰, 코칭하고 규정과 방침을 준수하도록 강조한다. |
+| LA3 | [인센티브, 보상 및 징벌] | 리더는 보상과 징벌이 원자력안전 정책에 부합되도록 하며 원자력안전을 최우선시 하는 행위와 성과를 강조한다. |
+| LA4 | [전략적 안전방침] | 리더는 의사결정 시 원자력안전을 최우선으로 고려한다. |
+| LA5 | [변화 관리] | 리더는 원자력안전 최우선 방침이 유지되도록 변화를 체계적으로 평가하고 관리한다. |
+| LA6 | [역할, 책임 및 권한] | 리더는 원자력안전을 보장하기 위하여 역할, 책임 및 권한을 명확히 규정한다. |
+| LA7 | [지속적 진단] | 리더는 다양한 모니터링 기법을 활용하여 원자력 안전을 지속적으로 진단한다. |
+| LA8 | [리더의 솔선수범] | 리더는 원자력안전에 대한 본보기가 되도록 행동하고 실천한다. |
+
+**5. DM** 원자력안전에 관한 의사결정은 체계적이고 엄격해야 한다.
+
+| 속성 코드(`VO-11`) | 속성명 | 속성 문장(원문) |
+|---|---|---|
+| DM1 | [일관적 프로세스] | 모든 종사자는 의사결정 시 일관적이고 체계적인 방법을 사용한다. |
+| DM2 | [보수적 성향] | 모든 종사자는 의사결정 시 원자력안전을 고려하여 보수적이고 신중함을 견지한다. |
+| DM3 | [의사결정 책임] | 원자력안전에 대한 의사결정 시 개개인의 책임을 명확히 한다. |
+
+**6. WE** 신뢰와 존중의 업무환경을 조성한다.
+
+| 속성 코드(`VO-11`) | 속성명 | 속성 문장(원문) |
+|---|---|---|
+| WE1 | [분명한 존중] | 모든 종사자는 상호간 존엄과 존중으로 대한다. |
+| WE2 | [의견 존중] | 모든 종사자가 원자력안전에 대한 의문을 제기하고 다른 의견을 제안할 수 있도록 격려하고 존중한다. |
+| WE3 | [높은 신뢰] | 신뢰가 직원들 상호간 및 조직 전반에 형성되어 있다. |
+| WE4 | [갈등 해소] | 공정하고 객관적인 방법을 통해 갈등을 해결한다. |
+
+**7. CL** 지속적으로 학습할 수 있는 분위기를 조성한다.
+
+| 속성 코드(`VO-11`) | 속성명 | 속성 문장(원문) |
+|---|---|---|
+| CL1 | [운전 경험] | 운전경험은 체계적이고 효과적으로 수집하고 분석하며 그 결과는 시의 적절하게 조치한다. |
+| CL2 | [자체 진단] | 프로그램, 관행 및 성과에 대해 비판적이고 객관적인 평가를 정기적으로 수행한다. |
+| CL3 | [벤치마킹] | 지식, 기술 및 안전성능을 지속적으로 향상시키기 위해 벤치마킹한다. |
+| CL4 | [교육 훈련] | 높은 수준의 교육훈련을 통해 전문 인력을 양성하고 엄격한 원자력안전 기준을 강조한다. |
+
+**8. PI** 원자력안전에 영향을 줄 수 있는 문제를 즉시 확인하고 조치한다.
+
+| 속성 코드(`VO-11`) | 속성명 | 속성 문장(원문) |
+|---|---|---|
+| PI1 | [문제 파악] | 원자력안전에 대한 문제점 도출이 용이하도록 운영개선프로그램(CAP)을 운영한다. |
+| PI2 | [문제 평가] | 문제에 대한 원인분석 및 시정조치를 원자력안전의 중요도에 맞게 철저히 평가한다. |
+| PI3 | [문제 해결] | 원자력안전에 대한 문제를 중요도에 따라 시의 적절하고 효과적으로 조치한다. |
+| PI4 | [경향 분석] | 운영개선프로그램 등에서 수집한 정보를 종합하여 주기적으로 경향을 분석한다. |
+
+**9. RC** 원자력안전에 관한 우려사항을 자유롭게 제기할 수 있는 안전중시 업무환경을 조성한다.
+
+| 속성 코드(`VO-11`) | 속성명 | 속성 문장(원문) |
+|---|---|---|
+| RC1 | [안전중시 업무환경 정책] | 원자력안전에 관한 우려사항을 제기 할 수 있도록 개인의 권리와 의무를 보장하는 정책을 시행한다. |
+| RC2 | [안전건의 프로세스] | 원자력안전에 관한 우려사항을 자유롭게 제기하고 처리할 수 있는 독립적인 프로세스를 운영한다. |
+
+**10. WP** 원자력안전 유지를 위한 작업 활동을 계획하고 관리하는 프로세스를 운영한다.
+
+| 속성 코드(`VO-11`) | 속성명 | 속성 문장(원문) |
+|---|---|---|
+| WP1 | [작업 관리] | 원자력안전을 최우선적으로 고려하여 작업계획을 수립하고 시행하는 프로세스를 운영한다. |
+| WP2 | [설계 여유도] | 설계 여유도 내에서 설비를 운영하고 변경 시에는 체계적이고 엄격한 프로세스를 적용한다. 특히, 핵분열물질 방어, 심층 방어 및 안전설비 유지 등에 주의를 기울인다. |
+| WP3 | [문서화] | 문서 작성 및 관리는 완벽하고 정확하며 최신의 상태를 유지한다. |
+| WP4 | [절차 준수] | 모든 종사자는 프로세스, 절차 및 작업 지침을 준수한다. |
+
+#### 배경 자료 (참고용, 정본 아님)
+- INPO 12-012 *Traits of a Healthy Nuclear Safety Culture*(2012년 12월), NRC 공개본: https://www.nrc.gov/docs/ml1303/ml13031a707.pdf — 10개 특성·40개 속성의 기반 문서. 특성을 개인/경영진/관리 체계 3개 범주로 나눈다.
+- 김영갑(KHNP 중앙연구원), 한국원자력학회 2019 추계학술발표회 논문: https://www.kns.org/files/pre_paper/42/19A-155-%EA%B9%80%EC%98%81%EA%B0%91.pdf — 한수원이 2019년에 10개 원칙·40개 속성으로 개정했다는 배경.
+- 사용자 제공 모델은 이후 개정본일 수 있다. 문구가 다르면 **사용자 제공 모델을 따른다**.
+
+
+### 3.5 속성의 게임 적용 등급 (설계 제안 [가정])
+
+목적: 1순위 플레이어가 **발전소 직원·신입사원**(`SH-02`)이므로, OPIS 사건 보고서의 사건 경과·원인·조치에서 **개인·작업 수준의 행동으로 근거를 찾기 쉬운 속성**을 게임의 중심에 둔다. 조직·리더 수준의 속성은 빼지 않고 보여주되 플레이의 초점이 되지 않게 한다.
+
+**주의**: 아래 등급은 보고서 본문을 검토하기 **전**의 제안이다. 실제 분류는 시나리오 작성 과정에서 보고서 근거(`BR-14`)로 확인하며, 근거가 있는 속성은 등급과 상관없이 연결할 수 있다.
+
+| 등급(`VO-14`) | 의미 | 게임 처리 |
+|---|---|---|
+| 핵심(A) | 개인·작업 행동 수준. 신입사원이 자기 행동으로 실천할 수 있고 보고서의 사건 경과에서 근거를 찾기 쉬움 | 판단 지점·브레이크포인트의 선택지, 교훈 카드, 숙련도의 중심. 신입 입문 코스 구성 |
+| 보조(B) | 개인 행동과 조직 활동이 섞임. 보고서의 원인·시정조치·후속 조치 부분에서 주로 근거를 찾음 | 실제 기록 공개 뒤 "이 사건 이후 무엇을 바꿨나" 같은 교훈·해설에 주로 연결. 판단 지점에는 근거가 명확할 때만 |
+| 조직·배경(C) | 리더·조직 수준(LA, RC, WE 대부분). 보고서가 조직 문제를 직접 서술하는 경우는 드묾 [가정] | 원칙 소개 화면·도감에 **표시는 하되**, MVP에서는 점수·숙련도 대상이 아님. 근거가 보고서에 있으면 해설로만 연결. 후순위 "리더 관점" 모드에서 판단 대상으로 확장 검토 |
+
+| 속성 | 속성명 | 등급 |
+|---|---|---|
+| PA1 | [규정] | 핵심(A) |
+| PA2 | [업무 책임의식] | 핵심(A) |
+| PA3 | [팀워크] | 핵심(A) |
+| QA1 | [원자력의 특수성] | 보조(B) |
+| QA2 | [불확실성 확인] | 핵심(A) |
+| QA3 | [가정상황 확인] | 핵심(A) |
+| QA4 | [자만 방지] | 핵심(A) |
+| CO1 | [업무 소통] | 핵심(A) |
+| CO2 | [의사결정 근거] | 조직·배경(C) |
+| CO3 | [투명한 정보 공유] | 핵심(A) |
+| CO4 | [방침] | 조직·배경(C) |
+| LA1 | [자원] | 조직·배경(C) |
+| LA2 | [현장 순시] | 조직·배경(C) |
+| LA3 | [인센티브, 보상 및 징벌] | 조직·배경(C) |
+| LA4 | [전략적 안전방침] | 조직·배경(C) |
+| LA5 | [변화 관리] | 조직·배경(C) |
+| LA6 | [역할, 책임 및 권한] | 조직·배경(C) |
+| LA7 | [지속적 진단] | 조직·배경(C) |
+| LA8 | [리더의 솔선수범] | 조직·배경(C) |
+| DM1 | [일관적 프로세스] | 보조(B) |
+| DM2 | [보수적 성향] | 핵심(A) |
+| DM3 | [의사결정 책임] | 보조(B) |
+| WE1 | [분명한 존중] | 조직·배경(C) |
+| WE2 | [의견 존중] | 보조(B) |
+| WE3 | [높은 신뢰] | 조직·배경(C) |
+| WE4 | [갈등 해소] | 조직·배경(C) |
+| CL1 | [운전 경험] | 보조(B) |
+| CL2 | [자체 진단] | 조직·배경(C) |
+| CL3 | [벤치마킹] | 조직·배경(C) |
+| CL4 | [교육 훈련] | 보조(B) |
+| PI1 | [문제 파악] | 보조(B) |
+| PI2 | [문제 평가] | 보조(B) |
+| PI3 | [문제 해결] | 보조(B) |
+| PI4 | [경향 분석] | 조직·배경(C) |
+| RC1 | [안전중시 업무환경 정책] | 조직·배경(C) |
+| RC2 | [안전건의 프로세스] | 조직·배경(C) |
+| WP1 | [작업 관리] | 핵심(A) |
+| WP2 | [설계 여유도] | 핵심(A) |
+| WP3 | [문서화] | 핵심(A) |
+| WP4 | [절차 준수] | 핵심(A) |
+
+- **핵심(A)**: PA1, PA2, PA3, QA2, QA3, QA4, CO1, CO3, DM2, WP1, WP2, WP3, WP4
+- **보조(B)**: QA1, DM1, DM3, WE2, CL1, CL4, PI1, PI2, PI3
+- **조직·배경(C)**: CO2, CO4, LA1~LA8, WE1, WE3, WE4, CL2, CL3, PI4, RC1, RC2
+- PI2(원인분석·시정조치 평가)와 PI3(시정조치)는 보고서의 원인·대책 부분에 근거가 자주 나올 것으로 보지만, 플레이어가 직접 선택하는 행동은 아니어서 보조(B)로 두었다. CL1(운전 경험)은 게임 자체가 "운전경험 학습"이라 결과 화면의 마무리 메시지로 쓴다.
+- 원칙 단위 레이더(10축)는 유지하되, 조직·배경(C) 원칙(LA, RC 등)은 숙련도가 아닌 **"알아본 원칙" 표시**(도감 방문·해설 열람)로 진행을 보여줄 수 있다 [제안, PRD FR-18].
+- 리더를 대상으로 한 속성(CO2, CO4, LA 전체)은 종사자를 "리더"로 부르며, 팀장·관리자 역할 플레이에서만 선택 대상으로 삼는다.
 
 ---
 
+## 4.
 ## 4. 핵심 엔터티와 관계
 
 ### 4.1 엔터티 목록
@@ -193,19 +334,19 @@ INSAG-4 개념(`GL-31`~`GL-33`)과의 관계: 의문을 제기하는 태도 → 
 | `ENT-04` | SourceDocument(보고서) | documentId, incidentId, fileName, format(pdf/hwp), localPath(로컬 전용), pageCount?, figures[] | 사용자 로컬 다운로드 [사용자데이터] | `BC-01` |
 | `ENT-05` | CauseCategory(원인) | code, labelKo, definitionKo | OPIS 도움말 [검증] | `BC-01` |
 | `ENT-06` | SystemCategory(계통·기기 분류) | systemCategoryId, labelKo, labelEn | 사용자 DB 파생 [사용자데이터] — 목록 확정 필요 | `BC-01` |
-| `ENT-07` | SafetyCultureTrait(안전문화 특성) | traitCode(`VO-10`), khnpPrincipleNo(K1~K10), labelEn, labelKo, category(개인/경영진/관리 체계), definitionEn, definitionKo, sourceCitation | INPO 12-012 + KHNP 2019 모델 [검증, 한국어 문구는 번역 제안] | `BC-03` |
-| `ENT-08` | IncidentTraitLink(사건-특성 연결) | incidentId, traitCode, attributeCode?, rationaleKo, evidenceQuote, evidencePage?, reviewStatus | 큐레이터 작성 + 검수 | `BC-04` |
-| `ENT-09` | Lesson(교훈) | lessonId, incidentId, traitIds[], textKo, evidenceRefs[], reviewStatus | 큐레이터 작성(+Gemini 초안 가능) + 검수 | `BC-04` |
+| `ENT-07` | SafetyCulturePrinciple(안전문화 원칙) | principleCode(`VO-10`), principleNo(1~10), statementKo(원칙 문장 원문), labelEn, sourceCitation = "사용자 제공 한수원 모델 (2026-12-16), INPO 12-012 기반" | 사용자 제공 한수원 모델 [사용자제공] | `BC-03` |
+| `ENT-08` | IncidentPrincipleLink(사건-원칙·속성 연결) | incidentId, principleCode, attributeCode(가급적 속성까지 지정), rationaleKo, evidenceQuote, evidencePage?, reviewStatus | 큐레이터 작성 + 검수 | `BC-04` |
+| `ENT-09` | Lesson(교훈) | lessonId, incidentId, principleCodes[], attributeCodes[], textKo, evidenceRefs[], reviewStatus | 큐레이터 작성(+Gemini 초안 가능) + 검수 | `BC-04` |
 | `ENT-10` | Scenario(시나리오) | scenarioId, incidentId, title, difficulty, decisionPointIds[], realityReveal, reviewStatus, contentVersion | 큐레이터 작성 + 검수 | `BC-04` |
 | `ENT-11` | DecisionPoint(판단 지점) | decisionPointId, scenarioId, promptKo, contextFacts[](출처 인용), choiceIds[] | 큐레이터 | `BC-04` |
-| `ENT-12` | Choice(선택지) | choiceId, decisionPointId, textKo, traitEffects[{traitCode, attributeCode?, delta}], practiceTags[](`VO-12`), feedbackKo, isFictional(가상 여부) | 큐레이터 | `BC-04` |
-| `ENT-13` | ReviewRecord(검수 기록) | reviewId, targetType, targetId, gate, reviewer, decision, note, reviewedAt | 운영 | `BC-04` |
+| `ENT-12` | Choice(선택지) | choiceId, decisionPointId, textKo, attributeEffects[{attributeCode, delta}](→ 원칙 점수는 속성에서 합산), practiceTags[](`VO-12`), feedbackKo, isFictional(가상 여부) | 큐레이터 | `BC-04` |
+| `ENT-13` | ReviewRecord(검수 기록) | reviewId, targetType, targetId, gate, reviewerRole(`VO-15`), reviewer, decision, note, reviewedAt, selfCheckReportRef? | 운영 | `BC-04` |
 | `ENT-14` | Player(플레이어) | localPlayerId(기기에서 생성한 무작위 ID), nickname?(기기에만 저장), createdAt | 런타임·**기기 내 저장만**(로그인 없음, 결정됨) | `BC-06` |
 | `ENT-15` | PlaySession(플레이 세션) | sessionId, playerId, scenarioId, contentVersion, choicesMade[], startedAt, completedAt | 런타임 | `BC-05` |
-| `ENT-16` | TraitMastery(특성 숙련도) | playerId, traitId, score, updatedAt | 런타임(파생) | `BC-06` |
+| `ENT-16` | PrincipleMastery(원칙 숙련도) | localPlayerId, principleCode, attributeScores{attributeCode: score}, score, updatedAt | 런타임(파생) | `BC-06` |
 | `ENT-17` | DatasetRelease(데이터셋 릴리스) | contentVersion, builtAt, sourceSnapshotDate, masterSetId(`opis_30yrs_list.csv`), counts, excludedIncidentIds[], checksum | 전처리 산출 | `BC-04` |
-| `ENT-18` | TraitAttribute(특성 속성) | attributeCode(`VO-11`, 예: QA.2), traitCode, khnpCode(예: 2-B), labelEn, labelKo, sourceCitation | INPO 12-012 + KHNP 2019 [검증] | `BC-03` |
-| `ENT-19` | ExclusionRecord(제외 기록) | incidentId, reason(`FATALITY_OR_INJURY` 등), decidedBy, decidedAt | 큐레이터 | `BC-04` |
+| `ENT-18` | SafetyCultureAttribute(안전문화 속성) | attributeCode(`VO-11`, 예: QA2), principleCode, labelKo(속성명, 예: "불확실성 확인"), statementKo(속성 문장 원문), gameTier(`VO-14`), sourceCitation | 사용자 제공 한수원 모델 [사용자제공] | `BC-03` |
+| `ENT-19` | ExclusionRecord(제외 기록) | incidentId, reason(`FATALITY` 등), decidedBy, decidedAt | 큐레이터 | `BC-04` |
 
 ### 4.2 값 객체(열거형)
 
@@ -219,10 +360,12 @@ INSAG-4 개념(`GL-31`~`GL-33`)과의 관계: 의문을 제기하는 태도 → 
 | `VO-06` | TripType | `AUTO` 자동, `MANUAL` 수동, `NONE` 없음 | [검증] |
 | `VO-07` | Grade | `"0"`, `"1"`, `"2"`, `"-"`(미평가/해당없음 — 의미 확인 필요), `PENDING` 평가예정. INES는 0~7까지 정의되지만 데이터에 없는 값은 만들지 않음 | [검증·사용자데이터] |
 | `VO-08` | ReviewStatus | `DRAFT`, `IN_REVIEW`, `APPROVED`, `REJECTED`, `RETIRED` | 설계 |
-| `VO-10` | TraitCode | PA, QA, CO, LA, DM, WE, CL, PI, RC, WP (10개) | [검증] INPO 12-012, KHNP 2019 |
-| `VO-11` | AttributeCode | PA.1~PA.3, QA.1~QA.4, CO.1~CO.4, LA.1~LA.8, DM.1~DM.3, WE.1~WE.4, CL.1~CL.4, PI.1~PI.4, RC.1~RC.2, WP.1~WP.4 (40개, `3.4`) | [검증] |
+| `VO-10` | PrincipleCode | PA, QA, CO, LA, DM, WE, CL, PI, RC, WP (10개) | [사용자제공] 사용자 제공 한수원 모델 (2026-12-16), INPO 12-012 기반 |
+| `VO-11` | AttributeCode | PA1~PA3, QA1~QA4, CO1~CO4, LA1~LA8, DM1~DM3, WE1~WE4, CL1~CL4, PI1~PI4, RC1~RC2, WP1~WP4 (40개, `3.4`). 표기: 원칙 코드 + 숫자, **점 없음** | [사용자제공] |
+| `VO-14` | GameTier | `CORE`(핵심 A), `SUPPORTING`(보조 B), `ORGANIZATIONAL`(조직·배경 C) — 설계 제안(`3.5`) | [가정] |
+| `VO-15` | ReviewerRole | `AUTHOR_SELF_CHECK`(Claude Code 작성·자체점검), `CROSS_CHECK_APPROVER`(기획 어시스턴트 독립 교차검증 승인), `OWNER_FINAL`(사용자 — 분쟁·정책 결정 최종 판단) | 결정됨 2026-12-16 |
 | `VO-12` | PracticeTag | `STAR`, `PEER_CHECK`, `THREE_WAY_COMM`, `PROCEDURE_USE`, `STOP_WHEN_UNSURE`, `REPORT`, `PRE_JOB_BRIEF` (초기 목록) | [가정] 업계 통용 도구, 정의 출처 추가 필요. 특성 점수에는 반영하지 않음 |
-| `VO-13` | ExclusionReason | `FATALITY_OR_INJURY`(인명사고), `UNDER_INVESTIGATION`, `NO_SOURCE_DOC`(시나리오만 제외), `OTHER` | 설계 |
+| `VO-13` | ExclusionReason | `FATALITY`(사망사고; 이전 이름 `FATALITY_OR_INJURY`는 폐기 — 부상만 있는 사건은 제외하지 않음), `UNDER_INVESTIGATION`, `NO_SOURCE_DOC`(시나리오만 제외), `OTHER` | 설계 |
 | `VO-09` | ReviewGate | `G1_SOURCE`(출처·의미 검수), `G2_SCENARIO`(시나리오·교육 메시지), `G3_RELEASE`(데이터셋 릴리스) | 설계 — 사용자의 기존 H1~H4 게이트 방식을 참고한 제안 [가정] |
 
 원인 정의(OPIS 도움말 원문, [검증]):
@@ -244,17 +387,17 @@ classDiagram
     class SourceDocument { documentId; fileName; format }
     class CauseCategory { code; labelKo }
     class SystemCategory { systemCategoryId; labelKo }
-    class SafetyCultureTrait { traitCode; khnpPrincipleNo; labelKo; sourceCitation }
-    class TraitAttribute { attributeCode; khnpCode; labelEn }
-    class IncidentTraitLink { rationaleKo; evidenceQuote; reviewStatus }
+    class SafetyCulturePrinciple { principleCode; principleNo; statementKo }
+    class SafetyCultureAttribute { attributeCode; labelKo; statementKo; gameTier }
+    class IncidentPrincipleLink { rationaleKo; evidenceQuote; reviewStatus }
     class Lesson { lessonId; textKo; reviewStatus }
     class Scenario { scenarioId; difficulty; contentVersion; reviewStatus }
     class DecisionPoint { decisionPointId; promptKo }
-    class Choice { choiceId; traitEffects; feedbackKo; isFictional }
+    class Choice { choiceId; attributeEffects; feedbackKo; isFictional }
     class ReviewRecord { gate; decision; reviewedAt }
     class Player { localPlayerId }
     class PlaySession { sessionId; contentVersion }
-    class TraitMastery { score }
+    class PrincipleMastery { score }
     class DatasetRelease { contentVersion; sourceSnapshotDate }
 
     Site "1" --> "1..*" Unit : has
@@ -262,24 +405,24 @@ classDiagram
     Incident "*" --> "1" CauseCategory : classifiedAs
     Incident "*" --> "0..*" SystemCategory : involves
     Incident "1" --> "0..1" SourceDocument : reportedIn
-    Incident "1" --> "0..*" IncidentTraitLink
-    IncidentTraitLink "*" --> "1" SafetyCultureTrait
-    SafetyCultureTrait "1" --> "2..8" TraitAttribute
+    Incident "1" --> "0..*" IncidentPrincipleLink
+    IncidentPrincipleLink "*" --> "0..1" SafetyCultureAttribute
+    SafetyCulturePrinciple "1" --> "2..8" SafetyCultureAttribute
     Lesson "*" --> "1" Incident : derivedFrom
-    Lesson "*" --> "1..*" SafetyCultureTrait : teaches
+    Lesson "*" --> "1..*" SafetyCultureAttribute : teaches
     Scenario "*" --> "1" Incident : basedOn
     Scenario "1" --> "1..*" DecisionPoint
     DecisionPoint "1" --> "2..*" Choice
-    Choice "*" --> "0..*" SafetyCultureTrait : affects
+    Choice "*" --> "0..*" SafetyCultureAttribute : affects
     ReviewRecord "*" --> "1" Scenario : reviews
     DatasetRelease "1" --> "*" Scenario : bundles
     Player "1" --> "*" PlaySession
     PlaySession "*" --> "1" Scenario
-    Player "1" --> "*" TraitMastery
-    TraitMastery "*" --> "1" SafetyCultureTrait
+    Player "1" --> "*" PrincipleMastery
+    PrincipleMastery "*" --> "1" SafetyCulturePrinciple
 ~~~
 
-(ReviewRecord는 Incident·Lesson·IncidentTraitLink에도 연결되지만 그림에서는 생략.)
+(ReviewRecord는 Incident·Lesson·IncidentPrincipleLink에도 연결되지만 그림에서는 생략.)
 
 ---
 
@@ -297,7 +440,7 @@ classDiagram
 | `DS-06` | 사용자 로컬: `opis_knowledge.db` (SQLite, 테이블 `incidents`, `diagrams`, FTS5 색인) | 읽기 전용 스키마 확인 | [사용자데이터] `incidents` 열: incident_id, seq, date, datetime_raw, year, era, facility, plant_name, unit, plant_type, plant_state, rx_power, gen_power, system_col, category, system_category, trip_type, ines_grade, title, pdf_filename, has_local_pdf, diagram_count, detected_tags_json, linked_diagrams_json, sections_json, qa_pairs_json, drill_scenario_json, self_quiz_json |
 | `DS-07` | 사용자 로컬 JSONL: `master_incidents_811.jsonl`(811줄), `educational_knowledge_base.jsonl`(818), `educational_graph_cot_v1.jsonl`(811), `distilled_diagram_graphs_v1.jsonl`(1,736), `metadata.jsonl`(저장소 루트, 72줄) | 키 이름만 확인 | [사용자데이터] 키 예: qa_pairs, drill_scenario, self_quiz, system_causal_graph, branching_decision_tree, nodes/edges. **내용의 정확성은 미검증** — AI 생성 가능성이 있어 게임 사실 출처로 바로 쓰지 않음(`BR-03`) |
 | `DS-08` | 안전문화 정의 | IAEA INSAG-4 정의(IAEA GNSSN 발표자료), 개개인의 자세 3요소(SNU Atomic Wiki "원자력 안전문화 구성요소") | [검증] 정의·3요소. 그 외 HU 도구(STAR 등)는 출처 추가 필요 |
-| `DS-09` | 안전문화 특성 체계(정본) | INPO 12-012(NRC 공개본 ML13031A707), KHNP 2019 KNS 논문 | [검증] 10개 특성·40개 속성(`3.4`). 사본: `trait-sources/`(작업용, 저장소 비포함) |
+| `DS-09` | 안전문화 원칙·속성 체계(**정본**) | 사용자 제공 한수원 모델 (2026-12-16), INPO 12-012 기반 — `docs/ref-khnp-safety-culture-model.md` | [사용자제공] 10원칙·40속성(`3.4`). 배경: INPO 12-012(NRC 공개본), KHNP 2019 KNS 논문 |
 
 > **정본 결정(2026-12-16)**: 사건 정본은 `DS-03` CSV 472행(1996-01-23~2025-09-19)이다. 로컬 파일(396개)·`master_incidents_811.jsonl`·SQLite는 정본이 아니며, CSV 행과 매칭될 때만 원문·보조 자료로 쓴다(`BR-35`). CSV 이후 OPIS에 올라온 2026년 사건과 "(조사중)" 사건은 MVP 범위 밖이다. CSV 다운로드 상태: 완료(PDF) 384, 완료(HWP) 3, 미등록 85 → 원문이 없는 행은 시나리오로 만들지 않는다(`BR-37`).
 
@@ -317,7 +460,7 @@ classDiagram
 | `FM-10` | tripType | 정지유형 | 정지 유형 | trip_type | `VO-06` |
 | `FM-11` | grade | 등급 | 등급 | ines_grade | `VO-07`, 문자열로 보관 |
 | `FM-12` | sourceRef | 목록 URL + 검색 조건 | — | — | {listUrl, eventDate, facilityLabel, title, detailPopupId?}. 상세 팝업 파라미터 형식은 미확인(`OQ-04`) |
-| `FM-13` | sourceDocument | — | 다운로드 완료 여부 | pdf_filename, has_local_pdf | 원문 PDF는 저장소·앱에 탑재하지 않음 [가정, `OQ-05`] |
+| `FM-13` | sourceDocument | — | 다운로드 완료 여부 | pdf_filename, has_local_pdf | 원문 PDF는 저장소에 커밋 가능(결정됨, `BR-41`), 앱 번들에는 탑재하지 않음 |
 | `FM-14` | systemCategoryIds | — | — | system_category | 사용자 파생 분류. 공식값 아님 표시 |
 | `FM-15` | reactorModel(참고) | — | — | plant_type (OPR1000, CANDU 등) | 공식 노형(`VO-01`)과 별도 속성 |
 
@@ -346,7 +489,7 @@ classDiagram
 | `BR-02` | **출처 연결 필수**: 모든 사건 카드(`GL-50`)와 실제 경과 공개(`GL-55`)는 sourceRef(`FM-12`)를 갖고, 화면에 "OPIS 원문 보기" 링크와 출처 표기(KINS OPIS, 사건일자, 제목)를 보여준다. sourceRef가 없으면 게임에 실릴 수 없다. |
 | `BR-03` | **파생 데이터 구분**: `DS-06`·`DS-07`의 요약·QA·인과 그래프·훈련 시나리오는 "초안 재료"일 뿐이다. 게임에 쓰려면 원문(`ENT-04`)의 근거 인용(evidenceQuote, 쪽수)과 함께 검수(`G1_SOURCE`)를 통과해야 한다. |
 | `BR-04` | **공식 분류 우선**: 원인·계통·정지유형·등급은 OPIS 표기를 정본으로 한다. 폴더명·cause_mapping·DB 값과 다르면 OPIS 값을 쓰고 차이를 전처리 리포트에 남긴다. |
-| `BR-05` | **안정 ID**: incidentId, unitId, traitId, scenarioId는 결정적으로 생성되고 데이터셋 버전이 바뀌어도 유지된다(플레이 기록 호환). |
+| `BR-05` | **안정 ID**: incidentId, unitId, principleCode·attributeCode, scenarioId는 결정적으로 생성되고 데이터셋 버전이 바뀌어도 유지된다(플레이 기록 호환). |
 | `BR-06` | **미확정 사건**: 원인·계통이 "조사중"이거나 등급이 "평가예정"인 사건은 시나리오 대상에서 제외한다. 카드에 표시할 경우 "조사중" 배지를 달고 결과·원인을 서술하지 않는다. |
 | `BR-07` | **복수 호기 사건**: "외 N개 호기" 사건은 원문에서 호기 목록을 확인하기 전까지 대표 호기만 연결하고 isMultiUnit=true로 표시한다. |
 | `BR-08` | **명칭 별칭**: 과거 명칭(예: 파일명·제목의 "영광", "울진", "신고리 3호기")은 별칭표로 현재 호기에 연결하되, 사건 제목 원문은 바꾸지 않는다. 별칭표의 각 항목은 근거를 남긴다. [별칭 대응 관계는 검증 필요 `OQ-07`] |
@@ -358,9 +501,9 @@ classDiagram
 |---|---|
 | `BR-10` | **비선정성**: 폭발·공포 연출, 과장 수식어, 재난 영화식 연출을 쓰지 않는다. 결과 표현은 출처의 사실 수준을 넘지 않는다. |
 | `BR-11` | **실명 존중**: 실제 발전소·조직을 조롱하거나 비난하는 연출을 하지 않는다. 개인(운전원 등)을 특정하거나 실명을 쓰지 않는다. 초점은 개인 탓이 아니라 태도·시스템·문화다. |
-| `BR-12` | **인명사고 완전 제외(결정됨 2026-12-16)**: 작업자 사망·부상 등 인명사고 사건은 게임의 어떤 화면·모드·데이터셋(카드, 시나리오, 도감, 통계, 검색)에도 넣지 않는다. 전처리 단계에서 `ExclusionRecord`(`ENT-19`, 사유 `FATALITY_OR_INJURY`)로 기록하고 릴리스 JSON에서 뺀다. 제목 키워드(인명, 사망, 부상, 안전사고 등)로 후보를 뽑고 사람이 확정한다. CSV 기준 키워드 후보 7건 [사용자데이터] — 확정 목록은 `OQ-14`. |
+| `BR-12` | **사망사고 완전 제외(결정됨 2026-12-16; 같은 날 범위 조정 — 부상만 있는 사건은 포함 가능)**: 사망사고(인명 사망) 사건은 게임의 어떤 화면·모드·데이터셋(카드, 시나리오, 도감, 통계, 검색)에도 넣지 않는다. 전처리 단계에서 `ExclusionRecord`(`ENT-19`, 사유 `FATALITY`)로 기록하고 릴리스 JSON에서 뺀다. 제목 키워드(인명, 사망, 부상, 안전사고 등)로 후보를 뽑고 사람이 확정한다. CSV 기준 키워드 후보 7건 중 부상만 있는 2007-05-07(영광2 작업자 부상)은 **남기고**, 나머지 6건이 제외 후보 [사용자데이터] — 확정 목록은 `OQ-14`. |
 | `BR-13` | **가상 요소 표시**: 시나리오 선택지 중 실제 사건에 없던 가상 분기는 isFictional=true로 두고 화면에 "가상 상황"으로 구분한다. 실제 경과(`GL-55`)와 섞지 않는다. |
-| `BR-14` | **특성 연결 근거**: 사건-특성 연결(`ENT-08`)은 원문 근거(인용·쪽)와 근거 설명이 있어야 승인된다. 원인이 "기계 결함"이어도 특성 연결은 가능하지만(예: 이상 징후 보고) 근거가 필수다. |
+| `BR-14` | **원칙·속성 연결 근거**: 사건-원칙·속성 연결(`ENT-08`)은 원문 근거(인용·쪽)와 근거 설명이 있어야 승인된다. 원인이 "기계 결함"이어도 특성 연결은 가능하지만(예: 이상 징후 보고) 근거가 필수다. |
 | `BR-15` | **정답 강요 금지**: 피드백은 "왜 이 태도가 안전에 도움이 되는가"를 설명하며, 실제 종사자를 깎아내리는 정답/오답 표현을 피한다. |
 | `BR-16` | **등급 표현**: 등급은 OPIS 값 그대로 표시하고, INES 의미 설명은 공식 문구를 인용할 때만 쓴다. 등급을 게임 난이도나 "위험 점수"로 바꾸지 않는다. |
 
@@ -379,12 +522,15 @@ classDiagram
 |---|---|
 | `BR-30` | 앱은 런타임에 OPIS에 접속하지 않는다. 사용자가 로컬에서 전처리 스크립트를 실행해 정적 JSON(`ENT-17`)을 만들고 저장소에 커밋한다. |
 | `BR-31` | 데이터셋에는 contentVersion과 sourceSnapshotDate가 있어야 하며, 플레이 기록(`ENT-15`)은 사용한 contentVersion을 저장한다. |
-| `BR-32` | 원문 PDF/HWP와 사용자 로컬 경로는 저장소·앱에 포함하지 않는다(용량·이용 조건). |
+| `BR-32` | (개정 2026-12-16) 원문 PDF는 저장소에 커밋할 수 있다(`BR-41`). HWP는 앱에 탑재하지 않는다. 사용자 로컬 절대경로는 저장소·앱에 남기지 않는다. 앱 번들에는 PDF를 넣지 않고 정적 JSON만 넣는다. |
 | `BR-33` | 검수(`VO-09`)를 통과(`APPROVED`)한 항목만 릴리스 데이터셋에 포함된다. 릴리스 시 `G3_RELEASE` 기록이 필요하다. |
 | `BR-35` | **정본 사건 집합**: 게임에 쓰는 사건은 `opis_30yrs_list.csv` 472행 중에서만 고른다. 다른 자료(SQLite, JSONL, 폴더)는 CSV 행과 (일자+시설+제목)으로 매칭될 때만 보조 자료로 쓴다. |
 | `BR-36` | **기기 내 진행도 저장**: 로그인 없음. 진행도·설정은 브라우저 저장소(localStorage 또는 IndexedDB)에만 저장하고 서버로 보내지 않는다. Firebase Auth/Firestore는 MVP에서 쓰지 않는다. 저장 데이터에는 스키마 버전을 두고 contentVersion이 바뀌어도 읽을 수 있게 한다. |
 | `BR-37` | **원문 없는 사건**: CSV에서 원문이 "미등록"인 사건은 시나리오(`ENT-10`)로 만들지 않는다. 사건 카드로 보여줄 때도 OPIS 목록 값만 쓴다. HWP 3건은 수동 변환 후 검수되기 전까지 같은 취급. |
-| `BR-38` | **특성 체계 고정**: 사건-특성 연결과 선택지 효과는 `VO-10`/`VO-11` 코드만 쓴다. 실천 태그(`VO-12`)는 표시·필터용이며 점수 계산에 쓰지 않는다. |
+| `BR-40` | **콘텐츠 승인 흐름(결정됨 2026-12-16)**: ① Claude Code가 콘텐츠(시나리오·연결·교훈)를 작성하고 자체점검(근거 검증 CP-07, 규칙 준수)한 뒤 `ReviewRecord`(`reviewerRole=AUTHOR_SELF_CHECK`)를 남긴다 → ② 기획 어시스턴트가 **독립적으로 교차검증**해 승인/반려하고 `ReviewRecord`(`reviewerRole=CROSS_CHECK_APPROVER`)를 남긴다 → ③ 이견이나 정책 판단이 필요하면 사용자(`OWNER_FINAL`)가 결정한다. 자체점검만 통과한 항목은 릴리스하지 않는다(`BR-33`). |
+| `BR-41` | **원문 PDF 공개 저장소 커밋 허용(결정됨 2026-12-16)**: OPIS 사건 보고서 PDF는 공개 자료이므로 공개 저장소에 커밋해도 된다. 단 앱 런타임은 PDF를 읽지 않고 정적 JSON만 쓴다(`BR-30`). 비밀값은 계속 커밋 금지(`BR-34`). |
+| `BR-39` | **조직·배경 속성 처리**: `ORGANIZATIONAL`(C) 속성은 MVP에서 숙련도 점수 대상이 아니며, 원칙 소개·도감·해설에 표시한다. 보고서에 근거가 있을 때만 해설에 연결한다(`3.5`). |
+| `BR-38` | **특성 체계 고정**: 사건-원칙·속성 연결과 선택지 효과는 `VO-10`/`VO-11` 코드만 쓰고, 원칙·속성 문구는 사용자 제공 한수원 모델 원문과 글자 단위로 일치해야 한다(데이터 테스트). 실천 태그(`VO-12`)는 표시·필터용이며 점수 계산에 쓰지 않는다. |
 | `BR-34` | 비밀값(예: GCP 서비스 계정 키)은 저장소에 절대 커밋하지 않는다. (참고: 기존 opis-assets 루트에 키 파일이 있음 — 새 저장소로 복사 금지) |
 
 ---
@@ -395,8 +541,8 @@ classDiagram
 |---|---|---|---|---|
 | `BC-01` | 사건 아카이브 (Incident Catalog) | OPIS 사건 메타데이터 정규화, 출처 연결, 원문 근거 관리 | `ENT-03`~`ENT-06` | 로컬 전처리(읽기 전용 결과를 JSON으로) |
 | `BC-02` | 원전 레지스트리 (Plant Registry) | 발전소·호기 기본정보, 명칭 별칭 | `ENT-01`, `ENT-02` | 로컬 전처리 |
-| `BC-03` | 안전문화 분류 (Safety Culture Taxonomy) | 특성 목록·정의·인용 출처 | `ENT-07` | 정적 JSON(사람 관리) |
-| `BC-04` | 교육 콘텐츠 큐레이션 (Content Curation) | 사건-특성 연결, 교훈, 시나리오 작성·검수·릴리스 | `ENT-08`~`ENT-13`, `ENT-17` | 로컬(+선택적 Gemini 초안) |
+| `BC-03` | 안전문화 분류 (Safety Culture Taxonomy) | 원칙·속성 목록·정의·인용 출처 | `ENT-07`, `ENT-18` | 정적 JSON(사람 관리) |
+| `BC-04` | 교육 콘텐츠 큐레이션 (Content Curation) | 사건-원칙·속성 연결, 교훈, 시나리오 작성·검수·릴리스 | `ENT-08`~`ENT-13`, `ENT-17` | 로컬(+선택적 Gemini 초안) |
 | `BC-05` | 게임 플레이 (Gameplay) | 시나리오 진행, 선택 처리, 피드백·실제 경과 공개 | `ENT-15` (+읽기: `ENT-10`~`ENT-12`) | 앱 프런트엔드(+서버) |
 | `BC-06` | 플레이어 진행 (Player Progress) | 프로필, 특성 숙련도, 기록 저장 | `ENT-14`, `ENT-16` | **브라우저 기기 내 저장만**(localStorage/IndexedDB, `BR-36`) |
 | `BC-07` | AI 보조 (AI Assist, 선택) | Gemini 호출, 검증기, 출력 표시 | — | 앱 서버(Node) 또는 로컬 전처리 |
@@ -454,15 +600,16 @@ PRD·아키텍처 문서에서 상세화하되, 도메인 결정에 영향을 �
 | `OQ-02` | **[결정됨 2026-12-16] 발전소 직원·신입사원(`SH-02`).** (원래 질문) 1순위 타깃은 누구인가요? (원전 종사자·신입 / 전공 학생 / 일반 시민·청소년) — 난이도, 용어 수준, 계통 설명 깊이가 달라집니다. |
 | `OQ-03` | **[결정됨 2026-12-16] `opis_30yrs_list.csv` 472행이 정본(`BR-35`).** 나머지는 정본 아님. (원래 질문) 기준 사건 집합: CSV 472건, 로컬 파일 396개, master_incidents 811건 중 무엇이 정본인가요? 811건은 어떤 범위인가요? |
 | `OQ-04` | 사건별 OPIS 직접 링크(상세 팝업 식별자)를 확보할 수 있나요? 없으면 "목록 URL + 일자·제목 검색 안내"로 출처를 표시합니다. |
-| `OQ-05` | KINS OPIS 자료의 인용·요약·도면 이미지 사용 범위(특히 보고서 내 도면·사진)를 어떻게 할까요? 기본안은 이미지 미탑재, 텍스트 요약+링크입니다. |
+| `OQ-05` | **[부분 결정됨 2026-12-16] OPIS 보고서 PDF는 공개 자료이며 공개 저장소에 커밋해도 된다(`BR-41`).** 보고서 속 도면·사진을 게임 화면에 쓸지는 아직 정하지 않았습니다. (원래 질문) KINS OPIS 자료의 인용·요약·도면 이미지 사용 범위를 어떻게 할까요? |
 | `OQ-06` | **[결정됨 2026-12-16] 한수원 원자력안전문화 모델(INPO 12-012 기반, 10개 원칙·40개 속성, `3.4`).** (원래 질문) 안전문화 특성의 기준 체계를 무엇으로 할까요? (INSAG-4 3요소만 / IAEA GSR Part 2·안전문화 특성 / KINS 안전문화 체계 / 업계 HU 도구 STAR·동료 확인 포함) 원문 출처를 지정해 주시면 `ENT-07`을 확정합니다. |
 | `OQ-07` | 명칭 별칭(영광→한빛, 울진→한울, 신고리3·4→새울1·2 등)의 공식 근거 자료를 함께 확인할까요? |
 | `OQ-08` | **[결정됨 2026-12-16] 로그인 없음, 기기 내 저장만(`BR-36`). MVP에서 Firebase Auth/Firestore 미사용.** (원래 질문) 로그인·진행도 저장: 익명 로컬 저장으로 시작할지, AI Studio의 Firebase Auth(Google 로그인)+Firestore를 처음부터 쓸지? |
 | `OQ-09` | 정적 데이터셋 크기 상한과 이미지 포함 여부(AI Studio 파일 제한 미확인). |
-| `OQ-10` | 콘텐츠 검수 게이트를 기존 영상 제작 파이프라인의 H1~H4처럼 운영할까요? 누가 승인자인가요? |
+| `OQ-10` | **[결정됨 2026-12-16] Claude Code 작성·자체점검 → 기획 어시스턴트 독립 교차검증 승인(`BR-40`).** (원래 질문) 콘텐츠 검수 게이트를 기존 영상 제작 파이프라인의 H1~H4처럼 운영할까요? 누가 승인자인가요? |
 | `OQ-11` | **[결정됨 2026-12-16] 게임에서 완전히 제외(`BR-12`).** (원래 질문) 인명 사고 사건(`BR-12`)은 게임에서 완전히 제외할까요, 별도 추모·교훈 형식으로 다룰까요? |
-| `OQ-13` | 한수원 안전문화 모델의 공식 한국어 원칙·속성 명칭과 정의 문구(사내 자료)를 제공해 주실 수 있나요? 지금은 번역 제안을 쓰고 있습니다. |
-| `OQ-14` | 인명사고 제외 확정 목록: CSV 제목 키워드 후보 7건(2019-03-08 한울6, 2017-08-31 신고리1, 2016-07-25 한울5, 2014-09-27 월성3, 2014-01-06 계획예방정비 중 방수로 작업자 인명사건, 2007-05-07 영광2 작업자 부상, 2007-03-31 영광3 직원 사망사고). 부상만 있는 사건(2007-05-07)도 제외하나요? 제목에 드러나지 않는 인명사고가 있는지 확인이 필요합니다. |
+| `OQ-13` | **[결정됨 2026-12-16] 사용자 제공 한수원 모델(10원칙·40속성, `docs/ref-khnp-safety-culture-model.md`)의 한국어 원문을 그대로 쓴다(`3.4`).** (원래 질문) 한수원 안전문화 모델의 공식 한국어 원칙·속성 명칭과 정의 문구를 제공해 주실 수 있나요? |
+| `OQ-14` | **[부분 결정됨 2026-12-16] 부상만 있는 사건은 포함 가능 — 2007-05-07 영광2 작업자 부상은 남긴다. 사망사고만 제외(`BR-12`).** 제외 후보 6건(제목 기준): 2019-03-08 한울6 계획예방정비 중 원자로건물 작업자 안전사고 발생, 2017-08-31 신고리1 순환수 거품제거장치 작업 중 작업자 사망, 2016-07-25 한울5 현장직무교육 직원 인명사고 발생, 2014-09-27 월성3 계획예방정비 중 취수구 잠수작업자 인명사고 발생, 2014-01-06 계획예방정비 중 방수로 작업자 인명사건 발생, 2007-03-31 영광3 해수위 급상승으로 직원 사망사고 발생. 제목만으로 사망 여부가 불분명한 건("안전사고", "인명사고/사건")은 원문으로 확인이 필요합니다. 제목에 드러나지 않은 사망사고가 있는지도 확인이 필요합니다. |
+| `OQ-15` | 속성 게임 적용 등급(`3.5`)과 조직·배경(C) 속성을 MVP 점수에서 빼는 안(`BR-39`)에 동의하나요? |
 | `OQ-12` | 기존 opis-assets의 Python 파이프라인(SQLite, JSONL)을 전처리 도구로 재사용할지, 새 저장소에 Node/TS 전처리 스크립트를 둘지? (앱 런타임은 Node지만 전처리는 로컬이라 Python도 가능) |
 
 ---
@@ -473,6 +620,8 @@ PRD·아키텍처 문서에서 상세화하되, 도메인 결정에 영향을 �
 |---|---|---|
 | v0.1 | 2026-12-16 | 초안 작성 |
 | v0.2 | 2026-12-16 | 사용자 결정 반영: 1순위 플레이어 = 발전소 직원·신입사원(`SH-02`, `OQ-02`); 정본 사건 집합 = CSV 472행(`DS-03`, `BR-35`, `BR-37`, `OQ-03`); 로그인 없는 기기 내 저장(`ENT-14`, `BC-06`, `BR-36`, `OQ-08`); 인명사고 완전 제외(`BR-12` 개정, `ENT-19`, `VO-13`, `OQ-11`, `OQ-14`); 특성 체계 = 한수원 모델/INPO 12-012(`3.4`, `GL-39`·`GL-41`~`GL-43`, `ENT-07`·`ENT-18`, `VO-10`~`VO-12`, `BR-38`, `DS-09`, `OQ-06`, `OQ-13`); 저장소 구조를 `claude-setup/CLAUDE.md` 단일 패키지 구조에 맞춤(`OQ-01` 잠정 해소) |
+
+| v0.3 | 2026-12-16 | (a) 사용자 제공 한수원 모델(10원칙·40속성)로 안전문화 체계 교체: 번역 제안 한국어 명칭 삭제, 원문 문구 그대로 반영(`3.4`); 2단계 SafetyCulturePrinciple(`ENT-07`) → SafetyCultureAttribute(`ENT-18`)로 이름 변경(ID 유지), 코드 표기 `PA1` 형식으로 통일; 속성 게임 적용 등급 추가(`3.5`, `GL-44`, `VO-14`, `BR-39`, `OQ-15`); `DS-09` 정본 교체; `OQ-13` 결정됨; 원문 사본 `docs/ref-khnp-safety-culture-model.md`. (b) 추가 결정: OPIS PDF 공개 저장소 커밋 허용(`BR-32` 개정, `BR-41`, `FM-13`, `OQ-05` 부분 결정); 부상만 있는 사건은 제외하지 않음, 2007-05-07 유지(`BR-12` 범위 조정, `VO-13` `FATALITY`, `OQ-14`); 콘텐츠 승인 흐름 = Claude Code 작성·자체점검 → 기획 어시스턴트 교차검증 승인(`BR-40`, `ENT-13`, `VO-15`, `GL-45`, `OQ-10` 결정) |
 
 ## 부록 A. 국내 원전 호기 기본정보 [검증: OPIS 원전운전현황, 원전명 검색 KORI/HANBIT/HANUL/WOLSONG/SAEUL, 2026-12-16]
 
@@ -532,6 +681,7 @@ PRD·아키텍처 문서에서 상세화하되, 도메인 결정에 영향을 �
 - KINS OPIS 원전운전현황 검색: https://opis.kins.re.kr/operation/SearchNationNuclearOperationPresent.do (2026-12-16 확인, 국내 32개 호기)
 - Google AI Studio Build mode 문서: https://aistudio.google.com/docs/aistudio-build-mode (2026-12-16 확인)
 - IAEA, "IAEA Approach to Culture and Leadership for Safety"(GNSSN 발표자료) — INSAG-4(1991) 안전문화 정의 인용: https://gnssn.iaea.org/NSNI/SC/WSLMSC/Presentations/03%20The%20IAEA%20Approach%20to%20Culture%20and%20Leadership%20for%20Safety.pdf
-- INPO 12-012, *Traits of a Healthy Nuclear Safety Culture*, December 2012 (NRC 공개본): https://www.nrc.gov/docs/ml1303/ml13031a707.pdf
+- 사용자 제공 한수원 모델 (2026-12-16), INPO 12-012 기반 — 「한국수력원자력 원자력안전문화 10원칙 및 40속성」, 사본 `docs/ref-khnp-safety-culture-model.md`
+- (배경) INPO 12-012, *Traits of a Healthy Nuclear Safety Culture*, December 2012 (NRC 공개본): https://www.nrc.gov/docs/ml1303/ml13031a707.pdf
 - 김영갑(KHNP 중앙연구원), "Development of Safety Culture Questionnaire for Each Job Position", Transactions of the Korean Nuclear Society Autumn Meeting, 2019: https://www.kns.org/files/pre_paper/42/19A-155-%EA%B9%80%EC%98%81%EA%B0%91.pdf
 - 서울대 Atomic Wiki, "원자력 안전문화 구성요소"(INSAG-4 기반 개개인의 자세 3요소): https://atomic.snu.ac.kr/index.php/원자력_안전문화_구성요소
