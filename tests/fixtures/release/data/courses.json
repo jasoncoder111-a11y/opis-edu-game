@@ -1,0 +1,15 @@
+{
+  "contentVersion": "2026.12.16-1",
+  "courses": [
+    {
+      "descriptionKo": "가상 코스 설명.",
+      "id": "CRS-01",
+      "scenarioIds": [
+        "SCN-20990101-0900-fixture-1"
+      ],
+      "titleKo": "[테스트용 가상 사건] 가상 코스",
+      "unlockRule": "SEQUENTIAL"
+    }
+  ],
+  "schemaVersion": 1
+}

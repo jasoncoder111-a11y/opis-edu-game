@@ -1,0 +1,25 @@
+{
+  "contentVersion": "2026.12.16-1",
+  "lessons": [
+    {
+      "attributeCodes": [
+        "WP4"
+      ],
+      "evidenceRefs": [
+        {
+          "page": 3,
+          "quote": "절차서에 따라 점검하도록"
+        }
+      ],
+      "incidentId": "INC-20990101-0900-fixture-1",
+      "lessonId": "LSN-20990101-0900-fixture-1-1",
+      "principleCodes": [
+        "WP"
+      ],
+      "scenarioId": "SCN-20990101-0900-fixture-1",
+      "textKo": "진동 경보가 나면 절차서에 따라 점검하도록 교육을 실시했다.",
+      "titleKo": "경보 뒤에는 절차서대로 확인한다"
+    }
+  ],
+  "schemaVersion": 1
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "content/glossary.yaml — 용어 풀이 소스 (ENT-24)",
+  "description": "항목마다 따로 검수한다(targetType GLOSSARY_TERM, contentHash = 항목의 정렬 JSON sha256). REPORT_QUOTE 는 시나리오·쪽 출처와 원문 인용(quote) 필수. 승인된 항목만 glossary.json 에 들어간다.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["terms"],
+  "properties": {
+    "terms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "termKo", "definitionKo", "sourceKind", "source"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^TERM-[A-Za-z0-9-]+$" },
+          "termKo": { "type": "string", "minLength": 1 },
+          "definitionKo": { "type": "string", "minLength": 1 },
+          "sourceKind": { "type": "string", "enum": ["REPORT_QUOTE", "GENERAL"] },
+          "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "scenarioId": { "type": "string", "pattern": "^SCN-[A-Za-z0-9-]+$" },
+              "page": { "type": "integer", "minimum": 1 },
+              "quote": { "type": "string", "minLength": 1 },
+              "url": { "type": "string", "pattern": "^https://" }
+            }
+          }
+        },
+        "if": { "properties": { "sourceKind": { "const": "REPORT_QUOTE" } } },
+        "then": { "properties": { "source": { "type": "object", "required": ["scenarioId", "page", "quote"] } } },
+        "else": { "properties": { "source": { "type": "object", "required": ["url"] } } }
+      }
+    }
+  }
+}

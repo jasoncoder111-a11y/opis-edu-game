@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "content/courses.yaml — 코스 소스 (ENT-25)",
+  "description": "항목마다 따로 검수한다(targetType COURSE). 코스의 시나리오가 모두 릴리스에 들어갈 때만 코스가 릴리스된다(순서 보존, BR-47).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["courses"],
+  "properties": {
+    "courses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "titleKo", "descriptionKo", "scenarioIds", "unlockRule"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^CRS-\\d{2}$" },
+          "titleKo": { "type": "string", "minLength": 1 },
+          "descriptionKo": { "type": "string", "minLength": 1 },
+          "scenarioIds": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^SCN-[A-Za-z0-9-]+$" } },
+          "unlockRule": { "type": "string", "enum": ["SEQUENTIAL"] }
+        }
+      }
+    }
+  }
+}

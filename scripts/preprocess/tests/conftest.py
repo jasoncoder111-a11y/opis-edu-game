@@ -35,3 +35,10 @@ def copy_principle_inputs(root: Path) -> None:
     for rel in ["docs/ref-khnp-safety-culture-model.md", "content/game-tiers.yaml"]:
         (root / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(REPO_ROOT / rel, root / rel)
+
+
+def write_empty_exclusions(root: Path) -> None:
+    """제외 기록이 없는 가상 저장소용 content/exclusions.yaml(작업 11부터 build 필수 입력)."""
+    path = root / "content" / "exclusions.yaml"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("exclusions: []\nkept: []\n", encoding="utf-8")
