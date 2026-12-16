@@ -3,7 +3,7 @@
 | 항목 | 값 |
 |---|---|
 | 문서 ID | DOC-3 (`docs/3-architecture.md`) |
-| 버전 / 상태 | v0.4 · 작업 1 Import 결과, 작업 2 테스트 도구, 작업 3 서버 보안 헤더·캐시 반영(2026-12-16) |
+| 버전 / 상태 | v0.5 · 작업 5~9(전처리 기반·스키마, 인벤토리, CP-01~CP-03) 반영(2026-12-16) |
 | 선행 문서 | `docs/1-domain-definition.md` v0.7(이하 "도메인"), `docs/2-prd.md` v0.6(이하 "PRD"), `CLAUDE.md` |
 | 후속 문서 | `docs/4-style-guide.md`, `docs/5-plan.md` |
 | 독자 | Claude Code(`/develop-feature`), 기획 검토자(사용자), 교차검증 담당(기획 어시스턴트) |
@@ -99,12 +99,13 @@ opis-edu-game/
 │   ├── game-tiers.yaml           # 속성 게임 적용 등급(VO-14)
 │   ├── glossary.yaml · courses.yaml
 ├── data-src/                     # 정본 CSV(커밋). opis/reports/는 opis-edu-data 저장소 로컬 링크(커밋 안 함, BR-41·PQ-11) — data-src/README.md
-│   └── opis/opis_30yrs_list.csv · opis/plants_opis_2026-12-16.csv(작업 8) · opis/reports/<원인 폴더 6개>/*.pdf|*.hwp
+│   └── opis/opis_30yrs_list.csv · opis/plants_opis_2026-12-16.csv(작업 8) · opis/SHA256SUMS·INVENTORY.md(작업 6) · opis/reports/<원인 폴더 6개>/*.pdf|*.hwp
 ├── scripts/
 │   ├── __init__.py
 │   ├── check-dist-secrets.ts     # dist/ 키 패턴 검사(Node, `npm run check:dist`, 작업 3)
 │   ├── preprocess/               # Python 패키지: CP-01~CP-09 (로컬 전용)
-│   │   ├── requirements.txt · cli.py · normalize.py · plants.py · principles.py · exclusions.py
+│   │   ├── requirements.txt · cli.py · paths.py · jsonio.py · schemas.py · opiscsv.py · inventory.py
+│   │   ├── normalize.py · plants.py · principles.py · exclusions.py
 │   │   ├── extract.py · verify.py · review.py · release.py · draft_gemini.py(선택)
 │   │   └── tests/                # pytest
 │   ├── audio/                    # Python 패키지: CP-10 (로컬 전용, ElevenLabs)
@@ -141,9 +142,9 @@ opis-edu-game/
 | 파일 | 내용 | 엔터티·필드 매핑 | 로딩 | 크기 예산 [기본값 적용, 변경 가능] |
 |---|---|---|---|---|
 | `manifest.json` | 데이터셋 릴리스 정보 | `ENT-17` DatasetRelease: contentVersion, builtAt, sourceSnapshotDate, masterSetId, counts{incidents, scenarios, lessons, glossary}, excludedIncidentIds[], files[{path, sha256, bytes}], sources[{label, url}] | 앱 시작 | 5KB |
-| `incidents.json` | 아카이브용 사건 목록(제외 반영) | `ENT-03` + `FM-01`~`FM-14`: incidentId, eventDateTime, facilityLabel(원문), unitIds[], isMultiUnit, plantStateAtEvent(`VO-03`), title(원문, 엔터티 디코딩), reactorPowerPct?, generatorOutputMWe?, systemSide(`VO-04`), causeCategory(`VO-05`), tripType(`VO-06`), grade(`VO-07`), status, sourceRef{listUrl, eventDate, facilityLabel, title}(`FM-12`), hasSourceDocument, scenarioId? | 아카이브 진입 시 | 120KB gzip |
-| `plants.json` | 발전소·호기 | `ENT-01` siteId, nameKo, nameEn, aliases[{aliasKo, evidence}] / `ENT-02` unitId, siteId, unitNo, nameKo, nameEn, reactorType(`VO-01`), grossMWe, netMWe, supplier, constructionStart, commercialOperation?, shutdownDate?, operatingStatus(`VO-02`), verifiedAt | 앱 시작 | 10KB |
-| `principles.json` | 한수원 10원칙·40속성 + 게임 등급 | `ENT-07` principleCode(`VO-10`), principleNo, nameKo, statementKo / `ENT-18` attributeCode(`VO-11`), principleCode, labelKo, statementKo, gameTier(`VO-14`). source = "사용자 제공 한수원 모델 (2026-12-16), INPO 12-012 기반" | 앱 시작 | 15KB |
+| `incidents.json` | 아카이브용 사건 목록(제외 반영) | `ENT-03` + `FM-01`~`FM-14`: incidentId, eventDateTime, facilityLabel(원문), unitIds[], isMultiUnit, plantStateAtEvent(`VO-03`), title(원문, 엔터티 디코딩, "(조사중)" 접두어는 status로 분리), reactorPowerPct(값 없으면 null), generatorOutputMWe(값 없으면 null), systemSide(`VO-04`), causeCategory(`VO-05`), tripType(`VO-06`), grade(`VO-07`), status(`CONFIRMED`/`UNDER_INVESTIGATION`), sourceRef{listUrl, eventDate, facilityLabel, title(OPIS 표시 제목), detailPopupId?}(`FM-12`), hasSourceDocument(CSV 완료·완료(HWP)), sourceDocumentFormat(`pdf`/`hwp`/null), scenarioId?. **작업 11·13 전에는 `scripts/preprocess/.cache/incidents.draft.json`(초안, 커밋 안 함)에만 쓴다** | 아카이브 진입 시 | 120KB gzip |
+| `plants.json` | 발전소·호기 | source{label, url, verifiedAt} / `ENT-01` siteId, nameKo, nameEn, aliases[{aliasKo, evidence}] / `ENT-02` unitId, siteId, unitNo, nameKo, nameEn, reactorType(`VO-01`), grossMWe, netMWe, supplier, constructionStart, commercialOperation, shutdownDate(빈 칸·"-"은 null), operatingStatus(`VO-02`), verifiedAt, aliases[{aliasKo, evidence}](옛 호기명). evidence.kind = `OPIS_LIST_ROW`(정본 CSV 행)·`REPORT_PAGE`·`PUBLIC_URL` | 앱 시작 | 10KB |
+| `principles.json` | 한수원 10원칙·40속성 + 게임 등급 | `ENT-07` principleCode(`VO-10`), principleNo, statementKo, labelEn(원문의 영문 원칙명 — 원문에 한국어 원칙명이 없어 nameKo는 두지 않음), attributeCodes[] / `ENT-18` attributeCode(`VO-11`), principleCode, labelKo(대괄호 뺀 속성명), statementKo, gameTier(`VO-14`). source = "사용자 제공 한수원 모델 (2026-12-16), INPO 12-012 기반" | 앱 시작 | 15KB |
 | `scenarios/index.json` | 시나리오 목록(가벼운 정보) | `ENT-10` 일부: scenarioId, incidentId, titleKo, difficulty, role(운전원/정비원), principleCodes[], estMinutes, courseIds[] | 앱 시작 | 10KB |
 | `scenarios/<scenarioId>.json` | 시나리오 본문 | `ENT-10` + 브리핑(`FR-02`), timeline[{cardId, textKo, evidence{page, quote}, glossaryIds[]}], decisionPoints[`ENT-11`{decisionPointId, promptKo, contextFacts[{textKo, evidence}], choices[`ENT-12`{choiceId, textKo, isFictional, attributeEffects[{attributeCode, delta}], practiceTags[](`VO-12`), feedbackKo}]}], breakpoint{validCardIds[], validPrincipleCodes[], validAttributeCodes[], explanationKo, evidence[]}(`FR-05`), reveal{summaryKo[{textKo, evidence}], causeCategory, tripType, grade, sourceRef}(`FR-06`), links[`ENT-08`{principleCode, attributeCode, rationaleKo, evidence}], lessonIds[], reviewSummary{selfCheckedAt, crossCheckedAt} | 플레이 시작 시 | 파일당 50KB |
 | `lessons.json` | 교훈 카드 전체(도감 실루엣용) | `ENT-09` lessonId, scenarioId, incidentId, principleCodes[], attributeCodes[], titleKo, textKo, evidenceRefs[{page, quote}] | 도감 진입 시 | 60KB gzip |
@@ -165,6 +166,7 @@ opis-edu-game/
 ### 5.1 실행 환경
 - Python 3.11 이상, 의존성: `pyyaml`, `jsonschema`, `pypdf`, `pytest`, `pytest-cov`. 선택: `google-genai`(Gemini 초안, `requirements-draft.txt`).
 - PDF 텍스트 추출 [기본값 적용, 변경 가능]: 1순위 poppler `pdftotext -layout`(시스템 도구, subprocess 호출), 2순위 `pypdf`. 사용자 PC에 둘 다 있음을 확인했다(2026-12-16, `/opt/homebrew/bin/pdftotext`, pypdf 6.7.5). 기존 opis-assets 코드가 쓰는 PyMuPDF는 AGPL 라이선스라 공개 저장소 의존성에서 뺀다.
+- 하위 명령(작업 5·6): `build`(CP-03 → CP-02 → CP-01, 출력 `public/data/principles.json`·`plants.json`, 사건 초안 `.cache/incidents.draft.json`, 분포 `.cache/reports/normalize.json`), `inventory`(CSV ↔ 보고서 대조, `data-src/opis/INVENTORY.md`·`SHA256SUMS`·`.cache/reports/inventory.json`, 보고서 링크 필요), `checksums --verify`, `verify`(작업 12 전에는 종료 코드 3). 종료 코드: 0 성공, 1 검사 실패, 2 입력 없음(원인·해결 안내 출력). `contentVersion`은 실행 날짜가 아닌 고정값(`scripts/preprocess/paths.py`)이라 같은 입력이면 같은 바이트가 나온다.
 - npm 연결: `npm run data:build` = `python3 -m scripts.preprocess.cli build`, `npm run data:verify` = `python3 -m scripts.preprocess.cli verify`, `npm run test:py` = `python3 -m pytest scripts --cov=scripts --cov-fail-under=90`. Python 테스트는 `npm test`(Vitest)와 따로 돈다.
 - AI Studio·Cloud Run에서는 Python을 실행하지 않는다. 결과 JSON만 커밋돼 있으면 된다.
 
@@ -448,3 +450,4 @@ opis-edu-game/
 | v0.2 | 2026-12-16 | 제외 목록 4건(2016-07-25 유지), 9.1·9.2절 ElevenLabs Pay as you go 이용 조건·후보 수·매니페스트 예시 갱신 |
 | v0.4 | 2026-12-16 | 작업 1 Import 결과(12.3절, Force push 전), `frame-ancestors` 지정 안 함 결정(11절). 작업 2 테스트 도구 구성(10절), 작업 3 서버 모듈 구성·`index.html` no-cache·`dist/` 키 검사 방식(8·10절), 3절 `server/`·`scripts/check-dist-secrets.ts`·`tests/fixtures/` 반영 |
 | v0.3 | 2026-12-16 | AI Studio 플랫폼 조사 반영: 2절 출처 URL 수정·Force push [가정] 표시, 3절 파일 수 예산, 8절 `PORT`·빌드 스크립트 Python 금지·`metadata.json`, 12.2절 Import 전 관문·바이너리 비교, 12.4절 신설, 13절 `data-src/` 위치 재검토. 교차검토 반영: 선행 문서 버전(도메인 v0.7, PRD v0.6), 14장에 `FR-09`, 글꼴 3종, 소리 이용 조건 근거에 PRD `AI-13` 추가: `data-src/` 위치 결정(PRD `PQ-11`) — 3절·12.2절·12.4절·13절. |
+| v0.5 | 2026-12-16 | 작업 5~9 구현 반영. **스키마**: `shared/schemas/*.schema.json`은 JSON Schema draft-07(ajv 기본·Python `jsonschema` 공통), 공유 정의는 파일마다 `definitions`에 복제(교차 파일 `$ref` 없음). ajv는 `strict` 모드에서 `strictRequired`만 끔(plants 근거 kind별 if/then 필수 필드 때문). 표본은 `tests/fixtures/schema-samples.json` 하나를 pytest·Vitest가 함께 씀. TS 타입 일치는 `shared/types/fieldSpecs.ts`의 `FieldSpec<T>`(tsc가 타입 키를 강제) + `tests/contract/types.test.ts`(스키마 properties·required와 비교). `tests/contract/publicData.test.ts`는 아직 만들 작업이 남은 파일을 작업 번호와 함께 "없음"으로 보고한다. **4.2절 차이**(필드 추가·이름 확정): principles의 원칙은 `nameKo` 대신 `labelEn`(도메인 `ENT-07` 표기, 원문에 한국어 원칙명 없음)과 `attributeCodes[]`; incidents에 `sourceDocumentFormat`, status 값 `CONFIRMED`/`UNDER_INVESTIGATION`, 출력 수치 null 허용; plants에 `source`, 호기 `aliases[]`(옛 호기명), 선택 필드를 null로 표기; scenario의 `difficulty`는 정수 1~3, `briefing`은 호기·일시·당시 상태·원자로 출력·계통만(원인·정지 유형·등급 없음, `FR-02`) [기본값 적용, 변경 가능]. **사건 목록 위치**: 사망사고 제외(작업 11)·릴리스(작업 13) 전에는 `public/data/incidents.json`을 만들지 않고 `.cache/incidents.draft.json`에만 쓴다(`BR-12`). **인벤토리**: 파일 396개 모두 매칭, 이름 줄인 2개는 `data-src/README.md` 표로, 1개는 CSV 제목의 `'C'` 기호가 파일 이름에서 빠져 `QUOTE_STRIPPED` 규칙으로 맞춤(검토 권장), 같은 파일을 두 사건이 쓰는 경우 3건. `SHA256SUMS`에는 CSV도 포함. **별칭 근거**: 정본 CSV 행(시설=현재 호기, 제목=옛 명칭)을 `OPIS_LIST_ROW` 근거로 쓰고 빌드가 CSV로 다시 확인(`BR-08`, 명칭 변경 공식 공고 URL은 미첨부 — `OQ-07`). **크기**: `plants.json` 22.5KB(gzip 2.7KB)로 4.2절 예산 10KB를 넘음(비압축 기준이면 초과) — 작업 47에서 예산 기준(gzip 여부) 확인 필요. 3절 트리에 `paths.py`·`schemas.py`·`opiscsv.py`·`inventory.py`, `SHA256SUMS`·`INVENTORY.md` 추가 |

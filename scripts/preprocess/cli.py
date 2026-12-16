@@ -40,6 +40,8 @@ def build_inputs(paths: Paths) -> list[tuple[Path, str]]:
         (paths.incidents_csv, "정본 사건 목록 CSV(472행)를 data-src/opis/ 에 둡니다(data-src/README.md)."),
         (paths.plants_csv, "도메인 문서 부록 A 를 옮긴 호기 CSV 를 data-src/opis/ 에 둡니다(작업 8)."),
         (paths.aliases_yaml, "별칭표 content/aliases.yaml 을 만듭니다(근거 필수, BR-08)."),
+        (paths.principles_ref, "사용자 제공 한수원 10원칙·40속성 원문을 docs/ref-khnp-safety-culture-model.md 에 둡니다."),
+        (paths.game_tiers_yaml, "속성 등급표 content/game-tiers.yaml 을 만듭니다(도메인 3.5절)."),
     ]
 
 
@@ -48,14 +50,17 @@ class BuildError(RuntimeError):
 
 
 def run_build(paths: Paths) -> dict:
-    """CP-02 → CP-01 순서로 실행하고 산출물을 쓴다. 결과 요약을 돌려준다."""
+    """CP-03, CP-02 → CP-01 순서로 실행하고 산출물을 쓴다. 결과 요약을 돌려준다."""
     from scripts.preprocess import normalize as nz
     from scripts.preprocess import plants as pl
+    from scripts.preprocess import principles as pr
     from scripts.preprocess import schemas
     from scripts.preprocess.jsonio import write_json
     from scripts.preprocess.opiscsv import CsvFormatError, read_master_rows
 
     try:
+        principles_doc = pr.build_principles(paths.principles_ref, paths.game_tiers_yaml)
+        schemas.validate("principles", principles_doc)
         master = read_master_rows(paths.incidents_csv)
         registry = pl.load_registry(paths.plants_csv, paths.aliases_yaml, master)
         incidents = nz.normalize_rows(master, registry.resolver())
@@ -63,15 +68,17 @@ def run_build(paths: Paths) -> dict:
         incidents_doc = nz.incidents_document(incidents)
         schemas.validate("plants", plants_doc)
         schemas.validate("incidents", incidents_doc)
-    except (CsvFormatError, pl.PlantsError, nz.NormalizeError, schemas.SchemaValidationError) as exc:
+    except (CsvFormatError, pr.PrinciplesError, pl.PlantsError, nz.NormalizeError, schemas.SchemaValidationError) as exc:
         raise BuildError(str(exc)) from exc
 
+    schemas.write_valid_json(paths.public_data / "principles.json", "principles", principles_doc)
     schemas.write_valid_json(paths.public_data / "plants.json", "plants", plants_doc)
     # 사건 목록은 초안이다. 사망사고 제외(작업 11)·릴리스 빌드(작업 13) 전에는 public/data 에 쓰지 않는다(BR-12).
     schemas.write_valid_json(paths.incidents_draft, "incidents", incidents_doc)
     summary = nz.normalize_summary(incidents)
     summary["plants"] = {"sites": len(registry.sites), "units": len(registry.units),
                          "aliases": sum(len(x["aliases"]) for x in [*registry.sites, *registry.units])}
+    summary["principles"] = {"principles": len(principles_doc["principles"]), "attributes": len(principles_doc["attributes"])}
     write_json(paths.cache_reports / "normalize.json", summary)
     return summary
 
@@ -83,6 +90,8 @@ def cmd_build(paths: Paths, args: argparse.Namespace) -> int:
     except BuildError as exc:
         print(f"data:build 실패\n{exc}", file=sys.stderr)
         return EXIT_FAILED
+    pr_ = summary["principles"]
+    print(f"CP-03 원칙·속성: 원칙 {pr_['principles']}, 속성 {pr_['attributes']} → {paths.rel(paths.public_data / 'principles.json')}")
     p = summary["plants"]
     print(f"CP-02 호기: 발전소 {p['sites']}, 호기 {p['units']}, 별칭 {p['aliases']} → {paths.rel(paths.public_data / 'plants.json')}")
     print(

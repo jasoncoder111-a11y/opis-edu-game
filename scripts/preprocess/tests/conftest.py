@@ -24,3 +24,14 @@ def write_csv(path: Path, rows: list[list[str]], header: list[str] | None = None
 def row(seq, facility, dt, title, status="완료", cause="기계 결함", state="가동", power="100 %", gen="1000 MWe",
         side="2차", trip="자동", grade="0"):
     return [str(seq), facility, dt, state, title, power, gen, side, cause, trip, grade, status]
+
+
+def copy_principle_inputs(root: Path) -> None:
+    """원칙·속성 입력(ref 원문, 등급표)은 정적 문서라 실제 파일을 가짜 저장소로 복사해 쓴다."""
+    import shutil
+
+    from scripts.preprocess.paths import REPO_ROOT
+
+    for rel in ["docs/ref-khnp-safety-culture-model.md", "content/game-tiers.yaml"]:
+        (root / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(REPO_ROOT / rel, root / rel)

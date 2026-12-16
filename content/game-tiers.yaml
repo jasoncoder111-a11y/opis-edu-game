@@ -1,0 +1,49 @@
+# 속성 게임 적용 등급(도메인 3.5절, VO-14, BR-39)
+#
+# - 값은 도메인 문서 3.5절 표를 그대로 옮겼다: 핵심(A)=CORE, 보조(B)=SUPPORTING, 조직·배경(C)=ORGANIZATIONAL
+# - 등급은 설계 제안이다 [가정, 기본값 적용 — 도메인 OQ-15, PRD PQ-09]. 바꾸려면 도메인 문서를 먼저 고친다
+#   (scripts/preprocess/tests/test_principles.py 가 이 파일과 도메인 3.5절 표를 전수 비교한다)
+# - 40개 속성 모두 등급이 있어야 data:build 가 통과한다
+# - ORGANIZATIONAL 속성은 MVP 숙련도 점수 대상이 아니다(BR-39)
+
+tiers:
+  PA1: CORE  # [규정]
+  PA2: CORE  # [업무 책임의식]
+  PA3: CORE  # [팀워크]
+  QA1: SUPPORTING  # [원자력의 특수성]
+  QA2: CORE  # [불확실성 확인]
+  QA3: CORE  # [가정상황 확인]
+  QA4: CORE  # [자만 방지]
+  CO1: CORE  # [업무 소통]
+  CO2: ORGANIZATIONAL  # [의사결정 근거]
+  CO3: CORE  # [투명한 정보 공유]
+  CO4: ORGANIZATIONAL  # [방침]
+  LA1: ORGANIZATIONAL  # [자원]
+  LA2: ORGANIZATIONAL  # [현장 순시]
+  LA3: ORGANIZATIONAL  # [인센티브, 보상 및 징벌]
+  LA4: ORGANIZATIONAL  # [전략적 안전방침]
+  LA5: ORGANIZATIONAL  # [변화 관리]
+  LA6: ORGANIZATIONAL  # [역할, 책임 및 권한]
+  LA7: ORGANIZATIONAL  # [지속적 진단]
+  LA8: ORGANIZATIONAL  # [리더의 솔선수범]
+  DM1: SUPPORTING  # [일관적 프로세스]
+  DM2: CORE  # [보수적 성향]
+  DM3: SUPPORTING  # [의사결정 책임]
+  WE1: ORGANIZATIONAL  # [분명한 존중]
+  WE2: SUPPORTING  # [의견 존중]
+  WE3: ORGANIZATIONAL  # [높은 신뢰]
+  WE4: ORGANIZATIONAL  # [갈등 해소]
+  CL1: SUPPORTING  # [운전 경험]
+  CL2: ORGANIZATIONAL  # [자체 진단]
+  CL3: ORGANIZATIONAL  # [벤치마킹]
+  CL4: SUPPORTING  # [교육 훈련]
+  PI1: SUPPORTING  # [문제 파악]
+  PI2: SUPPORTING  # [문제 평가]
+  PI3: SUPPORTING  # [문제 해결]
+  PI4: ORGANIZATIONAL  # [경향 분석]
+  RC1: ORGANIZATIONAL  # [안전중시 업무환경 정책]
+  RC2: ORGANIZATIONAL  # [안전건의 프로세스]
+  WP1: CORE  # [작업 관리]
+  WP2: CORE  # [설계 여유도]
+  WP3: CORE  # [문서화]
+  WP4: CORE  # [절차 준수]

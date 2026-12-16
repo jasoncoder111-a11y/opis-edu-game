@@ -26,7 +26,6 @@ const EXPECTED: Record<string, string> = {
 const NOT_YET_BUILT: Record<string, string> = {
   "data/manifest.json": "작업 13(CP-09 릴리스 빌드)",
   "data/incidents.json": "작업 13(CP-09 릴리스 빌드 — 사망사고 제외 작업 11 반영 뒤). 초안은 scripts/preprocess/.cache/incidents.draft.json",
-  "data/principles.json": "작업 9(CP-03)",
   "data/scenarios/index.json": "작업 13·18(첫 릴리스)",
   "data/lessons.json": "작업 13·18(첫 릴리스)",
   "data/glossary.json": "작업 13·18(첫 릴리스)",

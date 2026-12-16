@@ -1,0 +1,409 @@
+{
+  "attributes": [
+    {
+      "attributeCode": "PA1",
+      "gameTier": "CORE",
+      "labelKo": "규정",
+      "principleCode": "PA",
+      "statementKo": "모든 종사자는 원자력안전 규정 및 절차의 중요성을 인식하고 준수한다."
+    },
+    {
+      "attributeCode": "PA2",
+      "gameTier": "CORE",
+      "labelKo": "업무 책임의식",
+      "principleCode": "PA",
+      "statementKo": "모든 종사자는 원자력안전을 위한 본인의 업무에 대해 책임을 이해하고 실천한다."
+    },
+    {
+      "attributeCode": "PA3",
+      "gameTier": "CORE",
+      "labelKo": "팀워크",
+      "principleCode": "PA",
+      "statementKo": "모든 종사자는 원자력안전이 유지될 수 있도록 본인의 업무에 대해 조직 안팎으로 소통하고 협력한다."
+    },
+    {
+      "attributeCode": "QA1",
+      "gameTier": "SUPPORTING",
+      "labelKo": "원자력의 특수성",
+      "principleCode": "QA",
+      "statementKo": "모든 종사자는 복잡한 원자력기술이 예상치 못한 사건을 발생시킬 수 있음을 인식한다."
+    },
+    {
+      "attributeCode": "QA2",
+      "gameTier": "CORE",
+      "labelKo": "불확실성 확인",
+      "principleCode": "QA",
+      "statementKo": "모든 종사자는 불확실할 경우 작업을 중단하고 작업 재개 전 리스크를 평가하고 관리한다."
+    },
+    {
+      "attributeCode": "QA3",
+      "gameTier": "CORE",
+      "labelKo": "가정상황 확인",
+      "principleCode": "QA",
+      "statementKo": "모든 종사자는 어떤 사안이 정확하지 않다고 판단될 경우 의문을 제기하고 반대의견을 제시한다."
+    },
+    {
+      "attributeCode": "QA4",
+      "gameTier": "CORE",
+      "labelKo": "자만 방지",
+      "principleCode": "QA",
+      "statementKo": "모든 종사자는 발생 가능한 실수, 잠재적인 문제 및 리스크를 인지하고 대비한다."
+    },
+    {
+      "attributeCode": "CO1",
+      "gameTier": "CORE",
+      "labelKo": "업무 소통",
+      "principleCode": "CO",
+      "statementKo": "모든 종사자는 모든 업무 활동에서 원자력안전을 염두에 두고 소통한다."
+    },
+    {
+      "attributeCode": "CO2",
+      "gameTier": "ORGANIZATIONAL",
+      "labelKo": "의사결정 근거",
+      "principleCode": "CO",
+      "statementKo": "리더는 운영 및 조직의 의사결정 근거에 대해 시의 적절하게 소통한다."
+    },
+    {
+      "attributeCode": "CO3",
+      "gameTier": "CORE",
+      "labelKo": "투명한 정보 공유",
+      "principleCode": "CO",
+      "statementKo": "모든 종사자는 수직•수평 관계에 있는 직원 및 조직과 투명하고 솔직하게 정보를 공유하고 소통한다."
+    },
+    {
+      "attributeCode": "CO4",
+      "gameTier": "ORGANIZATIONAL",
+      "labelKo": "방침",
+      "principleCode": "CO",
+      "statementKo": "리더는 원자력안전 최우선 방침을 수시로 전파하고 강조한다."
+    },
+    {
+      "attributeCode": "LA1",
+      "gameTier": "ORGANIZATIONAL",
+      "labelKo": "자원",
+      "principleCode": "LA",
+      "statementKo": "리더는 인력, 설비 및 예산 등의 자원이 원자력안전을 위해 이용 가능하도록 지원한다."
+    },
+    {
+      "attributeCode": "LA2",
+      "gameTier": "ORGANIZATIONAL",
+      "labelKo": "현장 순시",
+      "principleCode": "LA",
+      "statementKo": "리더는 자주 현장을 방문하여 관찰, 코칭하고 규정과 방침을 준수하도록 강조한다."
+    },
+    {
+      "attributeCode": "LA3",
+      "gameTier": "ORGANIZATIONAL",
+      "labelKo": "인센티브, 보상 및 징벌",
+      "principleCode": "LA",
+      "statementKo": "리더는 보상과 징벌이 원자력안전 정책에 부합되도록 하며 원자력안전을 최우선시 하는 행위와 성과를 강조한다."
+    },
+    {
+      "attributeCode": "LA4",
+      "gameTier": "ORGANIZATIONAL",
+      "labelKo": "전략적 안전방침",
+      "principleCode": "LA",
+      "statementKo": "리더는 의사결정 시 원자력안전을 최우선으로 고려한다."
+    },
+    {
+      "attributeCode": "LA5",
+      "gameTier": "ORGANIZATIONAL",
+      "labelKo": "변화 관리",
+      "principleCode": "LA",
+      "statementKo": "리더는 원자력안전 최우선 방침이 유지되도록 변화를 체계적으로 평가하고 관리한다."
+    },
+    {
+      "attributeCode": "LA6",
+      "gameTier": "ORGANIZATIONAL",
+      "labelKo": "역할, 책임 및 권한",
+      "principleCode": "LA",
+      "statementKo": "리더는 원자력안전을 보장하기 위하여 역할, 책임 및 권한을 명확히 규정한다."
+    },
+    {
+      "attributeCode": "LA7",
+      "gameTier": "ORGANIZATIONAL",
+      "labelKo": "지속적 진단",
+      "principleCode": "LA",
+      "statementKo": "리더는 다양한 모니터링 기법을 활용하여 원자력 안전을 지속적으로 진단한다."
+    },
+    {
+      "attributeCode": "LA8",
+      "gameTier": "ORGANIZATIONAL",
+      "labelKo": "리더의 솔선수범",
+      "principleCode": "LA",
+      "statementKo": "리더는 원자력안전에 대한 본보기가 되도록 행동하고 실천한다."
+    },
+    {
+      "attributeCode": "DM1",
+      "gameTier": "SUPPORTING",
+      "labelKo": "일관적 프로세스",
+      "principleCode": "DM",
+      "statementKo": "모든 종사자는 의사결정 시 일관적이고 체계적인 방법을 사용한다."
+    },
+    {
+      "attributeCode": "DM2",
+      "gameTier": "CORE",
+      "labelKo": "보수적 성향",
+      "principleCode": "DM",
+      "statementKo": "모든 종사자는 의사결정 시 원자력안전을 고려하여 보수적이고 신중함을 견지한다."
+    },
+    {
+      "attributeCode": "DM3",
+      "gameTier": "SUPPORTING",
+      "labelKo": "의사결정 책임",
+      "principleCode": "DM",
+      "statementKo": "원자력안전에 대한 의사결정 시 개개인의 책임을 명확히 한다."
+    },
+    {
+      "attributeCode": "WE1",
+      "gameTier": "ORGANIZATIONAL",
+      "labelKo": "분명한 존중",
+      "principleCode": "WE",
+      "statementKo": "모든 종사자는 상호간 존엄과 존중으로 대한다."
+    },
+    {
+      "attributeCode": "WE2",
+      "gameTier": "SUPPORTING",
+      "labelKo": "의견 존중",
+      "principleCode": "WE",
+      "statementKo": "모든 종사자가 원자력안전에 대한 의문을 제기하고 다른 의견을 제안할 수 있도록 격려하고 존중한다."
+    },
+    {
+      "attributeCode": "WE3",
+      "gameTier": "ORGANIZATIONAL",
+      "labelKo": "높은 신뢰",
+      "principleCode": "WE",
+      "statementKo": "신뢰가 직원들 상호간 및 조직 전반에 형성되어 있다."
+    },
+    {
+      "attributeCode": "WE4",
+      "gameTier": "ORGANIZATIONAL",
+      "labelKo": "갈등 해소",
+      "principleCode": "WE",
+      "statementKo": "공정하고 객관적인 방법을 통해 갈등을 해결한다."
+    },
+    {
+      "attributeCode": "CL1",
+      "gameTier": "SUPPORTING",
+      "labelKo": "운전 경험",
+      "principleCode": "CL",
+      "statementKo": "운전경험은 체계적이고 효과적으로 수집하고 분석하며 그 결과는 시의 적절하게 조치한다."
+    },
+    {
+      "attributeCode": "CL2",
+      "gameTier": "ORGANIZATIONAL",
+      "labelKo": "자체 진단",
+      "principleCode": "CL",
+      "statementKo": "프로그램, 관행 및 성과에 대해 비판적이고 객관적인 평가를 정기적으로 수행한다."
+    },
+    {
+      "attributeCode": "CL3",
+      "gameTier": "ORGANIZATIONAL",
+      "labelKo": "벤치마킹",
+      "principleCode": "CL",
+      "statementKo": "지식, 기술 및 안전성능을 지속적으로 향상시키기 위해 벤치마킹한다."
+    },
+    {
+      "attributeCode": "CL4",
+      "gameTier": "SUPPORTING",
+      "labelKo": "교육 훈련",
+      "principleCode": "CL",
+      "statementKo": "높은 수준의 교육훈련을 통해 전문 인력을 양성하고 엄격한 원자력안전 기준을 강조한다."
+    },
+    {
+      "attributeCode": "PI1",
+      "gameTier": "SUPPORTING",
+      "labelKo": "문제 파악",
+      "principleCode": "PI",
+      "statementKo": "원자력안전에 대한 문제점 도출이 용이하도록 운영개선프로그램(CAP)을 운영한다."
+    },
+    {
+      "attributeCode": "PI2",
+      "gameTier": "SUPPORTING",
+      "labelKo": "문제 평가",
+      "principleCode": "PI",
+      "statementKo": "문제에 대한 원인분석 및 시정조치를 원자력안전의 중요도에 맞게 철저히 평가한다."
+    },
+    {
+      "attributeCode": "PI3",
+      "gameTier": "SUPPORTING",
+      "labelKo": "문제 해결",
+      "principleCode": "PI",
+      "statementKo": "원자력안전에 대한 문제를 중요도에 따라 시의 적절하고 효과적으로 조치한다."
+    },
+    {
+      "attributeCode": "PI4",
+      "gameTier": "ORGANIZATIONAL",
+      "labelKo": "경향 분석",
+      "principleCode": "PI",
+      "statementKo": "운영개선프로그램 등에서 수집한 정보를 종합하여 주기적으로 경향을 분석한다."
+    },
+    {
+      "attributeCode": "RC1",
+      "gameTier": "ORGANIZATIONAL",
+      "labelKo": "안전중시 업무환경 정책",
+      "principleCode": "RC",
+      "statementKo": "원자력안전에 관한 우려사항을 제기 할 수 있도록 개인의 권리와 의무를 보장하는 정책을 시행한다."
+    },
+    {
+      "attributeCode": "RC2",
+      "gameTier": "ORGANIZATIONAL",
+      "labelKo": "안전건의 프로세스",
+      "principleCode": "RC",
+      "statementKo": "원자력안전에 관한 우려사항을 자유롭게 제기하고 처리할 수 있는 독립적인 프로세스를 운영한다."
+    },
+    {
+      "attributeCode": "WP1",
+      "gameTier": "CORE",
+      "labelKo": "작업 관리",
+      "principleCode": "WP",
+      "statementKo": "원자력안전을 최우선적으로 고려하여 작업계획을 수립하고 시행하는 프로세스를 운영한다."
+    },
+    {
+      "attributeCode": "WP2",
+      "gameTier": "CORE",
+      "labelKo": "설계 여유도",
+      "principleCode": "WP",
+      "statementKo": "설계 여유도 내에서 설비를 운영하고 변경 시에는 체계적이고 엄격한 프로세스를 적용한다. 특히, 핵분열물질 방어, 심층 방어 및 안전설비 유지 등에 주의를 기울인다."
+    },
+    {
+      "attributeCode": "WP3",
+      "gameTier": "CORE",
+      "labelKo": "문서화",
+      "principleCode": "WP",
+      "statementKo": "문서 작성 및 관리는 완벽하고 정확하며 최신의 상태를 유지한다."
+    },
+    {
+      "attributeCode": "WP4",
+      "gameTier": "CORE",
+      "labelKo": "절차 준수",
+      "principleCode": "WP",
+      "statementKo": "모든 종사자는 프로세스, 절차 및 작업 지침을 준수한다."
+    }
+  ],
+  "contentVersion": "2026.12.16-1",
+  "principles": [
+    {
+      "attributeCodes": [
+        "PA1",
+        "PA2",
+        "PA3"
+      ],
+      "labelEn": "Personal Accountability",
+      "principleCode": "PA",
+      "principleNo": 1,
+      "statementKo": "모든 종사자는 원자력안전에 책임이 있다."
+    },
+    {
+      "attributeCodes": [
+        "QA1",
+        "QA2",
+        "QA3",
+        "QA4"
+      ],
+      "labelEn": "Questioning Attitude",
+      "principleCode": "QA",
+      "principleNo": 2,
+      "statementKo": "모든 종사자는 자만하지 않고 지속적으로 의문을 제기한다."
+    },
+    {
+      "attributeCodes": [
+        "CO1",
+        "CO2",
+        "CO3",
+        "CO4"
+      ],
+      "labelEn": "Safety Communication",
+      "principleCode": "CO",
+      "principleNo": 3,
+      "statementKo": "모든 종사자는 원자력안전에 중점을 두고 의사소통 한다."
+    },
+    {
+      "attributeCodes": [
+        "LA1",
+        "LA2",
+        "LA3",
+        "LA4",
+        "LA5",
+        "LA6",
+        "LA7",
+        "LA8"
+      ],
+      "labelEn": "Leadership Accountability",
+      "principleCode": "LA",
+      "principleNo": 4,
+      "statementKo": "리더는 원자력안전을 위한 의사결정과 행동으로 모범을 보인다."
+    },
+    {
+      "attributeCodes": [
+        "DM1",
+        "DM2",
+        "DM3"
+      ],
+      "labelEn": "Decision Making",
+      "principleCode": "DM",
+      "principleNo": 5,
+      "statementKo": "원자력안전에 관한 의사결정은 체계적이고 엄격해야 한다."
+    },
+    {
+      "attributeCodes": [
+        "WE1",
+        "WE2",
+        "WE3",
+        "WE4"
+      ],
+      "labelEn": "Respectful Work Environment",
+      "principleCode": "WE",
+      "principleNo": 6,
+      "statementKo": "신뢰와 존중의 업무환경을 조성한다."
+    },
+    {
+      "attributeCodes": [
+        "CL1",
+        "CL2",
+        "CL3",
+        "CL4"
+      ],
+      "labelEn": "Continuous Learning",
+      "principleCode": "CL",
+      "principleNo": 7,
+      "statementKo": "지속적으로 학습할 수 있는 분위기를 조성한다."
+    },
+    {
+      "attributeCodes": [
+        "PI1",
+        "PI2",
+        "PI3",
+        "PI4"
+      ],
+      "labelEn": "Problem Identification and Resolution",
+      "principleCode": "PI",
+      "principleNo": 8,
+      "statementKo": "원자력안전에 영향을 줄 수 있는 문제를 즉시 확인하고 조치한다."
+    },
+    {
+      "attributeCodes": [
+        "RC1",
+        "RC2"
+      ],
+      "labelEn": "Environment for Raising Concerns",
+      "principleCode": "RC",
+      "principleNo": 9,
+      "statementKo": "원자력안전에 관한 우려사항을 자유롭게 제기할 수 있는 안전중시 업무환경을 조성한다."
+    },
+    {
+      "attributeCodes": [
+        "WP1",
+        "WP2",
+        "WP3",
+        "WP4"
+      ],
+      "labelEn": "Work Processes",
+      "principleCode": "WP",
+      "principleNo": 10,
+      "statementKo": "원자력안전 유지를 위한 작업 활동을 계획하고 관리하는 프로세스를 운영한다."
+    }
+  ],
+  "schemaVersion": 1,
+  "source": "사용자 제공 한수원 모델 (2026-12-16), INPO 12-012 기반"
+}
