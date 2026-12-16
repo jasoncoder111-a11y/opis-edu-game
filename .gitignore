@@ -1,0 +1,16 @@
+node_modules/
+build/
+dist/
+coverage/
+playwright-report/
+test-results/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# 전처리 중간 산출물 (최종 정적 JSON은 public/data/에 둔다)
+scripts/preprocess/.cache/
+
+# 원본 OPIS 자료의 커밋 여부는 사용자 결정 전까지 보류 — 결정 후 아래 줄을 조정한다
+# data-src/
