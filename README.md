@@ -23,7 +23,7 @@
 | [docs/4-style-guide.md](docs/4-style-guide.md) | 스타일 가이드 「기록철」: 색·글꼴·컴포넌트·사운드 |
 | [docs/5-plan.md](docs/5-plan.md) | 작업 계획: 작업 번호와 완료 조건 |
 | [CLAUDE.md](CLAUDE.md) | Claude Code 개발 규칙 |
-| [data-src/README.md](data-src/README.md) | 원천 자료(OPIS CSV·보고서) 출처 |
+| [data-src/README.md](data-src/README.md) | 원천 자료 출처. 보고서 PDF는 별도 저장소 [opis-edu-data](https://github.com/jasoncoder111-a11y/opis-edu-data) (개발 완료 후 원복) |
 
 ## 실행 (앱 골격이 생긴 뒤)
 

@@ -38,7 +38,7 @@
 - **설명**: AI Studio Build 호환 최소 골격(`package.json`, `server.ts`, `vite.config.ts`(`DISABLE_HMR`), `index.html`, `src/main.tsx`, `src/App.tsx`, `src/index.css`, `metadata.json`, `tsconfig.json`, Vitest 테스트 1개)을 만들고, 사용자가 GitHub push → AI Studio Import → Force push를 한 뒤 `git pull`로 무엇이 바뀌었는지 확인한다. `.claude/`, `docs/`, `content/`, `data-src/`(PDF 약 358MiB), `scripts/`가 살아남는지가 핵심이다. AI Studio 가져오기는 파일 1,000개 제한(알파벳 순서 뒤쪽이 빠짐)과 push 때 바이너리 손상 보고가 있으므로(`docs/3-architecture.md` 12.4절) Import 전 관문을 먼저 통과한다.
 
 **완료 조건**
-- [ ] [사용자] Import 전에 `data-src/` 위치(현재 커밋 유지 / 별도 공개 저장소)를 확인했다(`docs/3-architecture.md` 12.4절, 13절)
+- [x] [사용자] Import 전에 `data-src/` 위치를 확인했다(사용자 결정(2026-12-16): PDF·HWP는 별도 저장소 `opis-edu-data`, 개발 완료 후 원복. PRD `PQ-11`)
 - [ ] Import 전 추적 파일 수(`git ls-files | wc -l`, 1,000 미만)와 바이너리 blob 해시 목록(`*.pdf`·`*.hwp`·`*.mp3`·`*.woff2`·`*.png`)을 12.3절에 기록했다
 - [ ] 골격에서 `npm install`, `npm run dev`(http://localhost:3000, 0.0.0.0), `npm run build`, `npm run start`, `npm test`, `npm run lint`가 모두 성공한다
 - [ ] 화면에 "opis-edu-game 골격" 문구가 보이고, 이를 확인하는 Vitest 테스트가 통과한다
@@ -47,7 +47,7 @@
 - [ ] Force push 후 바이너리 blob 해시가 Import 전과 같은지 확인했다(달라지면 손상으로 보고하고 되돌림)
 - [ ] `package.json`의 `build`·`start`·`postinstall`·`prepare`가 Python·`data-src/`에 의존하지 않고, 서버가 `PORT` 환경 변수(없으면 3000)를 따르는지(또는 AI Studio가 바꾼 형태)를 기록했다
 - [ ] `git pull` 후 `git diff --stat <기준>..HEAD` 결과와 파일별 변경(삭제·수정된 경로, `package.json` 스크립트·의존성, `metadata.json`, `vite.config.ts`, `server.ts`, `.gitignore`, `.env.example`)을 12.3절에 기록했다
-- [ ] `.claude/`, `docs/`(1~5, ref 파일), `data-src/`(파일 396개), `content/`·`scripts/`(있다면)가 그대로 있는지 확인해 기록했다. 사라졌다면 복구 방안을 보고하고 멈췄다
+- [ ] `.claude/`, `docs/`(1~5, ref 파일), `data-src/`(CSV·README), `content/`·`scripts/`(있다면)가 그대로 있는지 확인해 기록했다. 사라졌다면 복구 방안을 보고하고 멈췄다
 - [ ] AI Studio 미리보기(iframe)에서 화면이 뜨는지, 보안 헤더 결정(`frame-ancestors`)에 필요한 사실을 기록했다
 - [ ] 실제 구조가 문서와 다르면 `CLAUDE.md` 2장·6장과 `docs/3-architecture.md` 2·3·12절을 실제 구조에 맞게 고쳤다
 
@@ -115,7 +115,7 @@
 - **레이어**: 데이터 전처리
 - **근거**: 도메인 `DS-03`, `DS-04`, `BR-35`, `BR-37`, `BR-41`, `data-src/README.md`
 - **의존**: 5
-- **설명**: `data-src/opis/`의 CSV 472행과 보고서 파일 396개를 대조해 인벤토리를 만든다(사건별 파일 목록, 원문 없는 사건, 사건에 안 맞는 파일). 체크섬 파일도 만든다.
+- **설명**: `data-src/opis/`의 CSV 472행과 보고서 파일 396개(별도 저장소 `opis-edu-data`를 `data-src/opis/reports/`에 링크, `data-src/README.md`)를 대조해 인벤토리를 만든다(사건별 파일 목록, 원문 없는 사건, 사건에 안 맞는 파일). 체크섬 파일도 만든다.
 
 **완료 조건**
 - [ ] `data-src/opis/SHA256SUMS`가 생성되고, 검증 명령이 모두 OK다
@@ -745,4 +745,4 @@
 | v0.1 | 2026-12-16 | 최초 작성: 작업 51개(MS-0 1~4, MS-1 5~15, MS-2 16~18, MS-3 19~31, MS-4 32~49, MS-5 50~51), 소리 작업 37~40 포함 |
 | v0.2 | 2026-12-16 | 작업 11 제외 목록 4건, 2016-07-25 유지 확인 추가; 작업 39 의존·완료 조건에 Pay as you go 이용 조건·크레딧 예산 반영 |
 | v0.3 | 2026-12-16 | 작업 39의 사용자 확인 항목 완료(개인·비수익·개인 이메일) |
-| v0.4 | 2026-12-16 | 작업 1 완료 조건 추가(번호 변경 없음): Import 전 `data-src/` 위치 확인, 파일 수·바이너리 해시 기록, Force push 전 파일 수 확인, push 후 바이너리 비교, 빌드 스크립트 Python 비의존·`PORT`. 근거: AI Studio 파일 1,000개 제한·바이너리 손상 보고(`docs/3-architecture.md` 12.4절). 교차검토 반영: 선행 문서 버전(도메인 v0.7, PRD v0.6, 스타일 v0.3), 작업 1·13·20·22 근거에 새 ID(`RSK-13`, `PQ-11`, `ST-`, `ROL-`, `FR-09`), 작업 4 글꼴 3종·AI 느낌 점검표 |
+| v0.4 | 2026-12-16 | 작업 1 완료 조건 추가(번호 변경 없음): Import 전 `data-src/` 위치 확인, 파일 수·바이너리 해시 기록, Force push 전 파일 수 확인, push 후 바이너리 비교, 빌드 스크립트 Python 비의존·`PORT`. 근거: AI Studio 파일 1,000개 제한·바이너리 손상 보고(`docs/3-architecture.md` 12.4절). 교차검토 반영: 선행 문서 버전(도메인 v0.7, PRD v0.6, 스타일 v0.3), 작업 1·13·20·22 근거에 새 ID(`RSK-13`, `PQ-11`, `ST-`, `ROL-`, `FR-09`), 작업 4 글꼴 3종·AI 느낌 점검표 추가: 작업 1의 `data-src/` 위치 확인 완료(PRD `PQ-11`), 작업 6 설명에 별도 저장소 링크. |

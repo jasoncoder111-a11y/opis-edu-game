@@ -8,9 +8,24 @@
 |---|---|
 | 사건 목록·보고서 출처 | KINS 원자력안전정보공개센터(OPIS) 원전 사고·고장 현황 — https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do |
 | 원전 기본정보 출처 | OPIS 원전운전현황 — https://opis.kins.re.kr/operation/SearchNationNuclearOperationPresent.do (값은 `docs/1-domain-definition.md` 부록 A에 정리, 2026-12-16 확인) |
-| 성격 | 공개 문서. 사용자 결정(2026-12-16)으로 공개 저장소에 커밋한다(도메인 `BR-41`) |
+| 성격 | 공개 문서(도메인 `BR-41`). 정본 CSV는 이 저장소에 커밋. **보고서 PDF·HWP 396개는 개발 기간 동안 별도 저장소 [opis-edu-data](https://github.com/jasoncoder111-a11y/opis-edu-data)에 보관**하고 개발 완료 후 이 폴더로 원복한다(사용자 결정 2026-12-16, PRD `PQ-11`) |
 | 내려받은 날짜 | 확인된 기록 없음. 사용자 PC의 파일 수정일이 모두 2026-10-24이므로 그 무렵 내려받은 것으로 **추정**한다 |
 | 저장소로 복사한 날짜 | 2026-12-16 (사용자 PC `opis-assets/data`에서 그대로 복사, 바이트 합계 일치 확인) |
+
+## 보고서 원문 연결 (로컬)
+
+AI Studio Build 가져오기의 파일 수 제한과 바이너리 손상 보고 때문에 보고서는 별도 저장소에 있다(`docs/3-architecture.md` 12.4절). 전처리를 돌릴 PC에서 한 번만 연결한다. 경로는 아래 구성과 같아지고 `.gitignore`에 들어 있어 다시 커밋되지 않는다.
+
+```bash
+# 앱 저장소 루트에서
+git clone https://github.com/jasoncoder111-a11y/opis-edu-data ../opis-edu-data
+ln -s ../../../opis-edu-data/opis/reports data-src/opis/reports
+ls data-src/opis/reports   # 원인 폴더 6개가 보이면 성공
+```
+
+Windows는 `mklink /D data-src\opis\reports ..\..\..\opis-edu-data\opis\reports`(관리자 권한)나 같은 위치로 복사해도 된다.
+
+**원복(개발 완료 후)**: 링크를 지우고 `opis-edu-data/opis/reports`를 이 경로로 복사해 커밋한 뒤 `.gitignore`의 `data-src/opis/reports` 줄을 지운다. 그 전에 추적 파일 합계가 1,000개 미만인지 확인한다.
 
 ## 구성
 
@@ -19,7 +34,7 @@ data-src/
 ├── README.md
 └── opis/
     ├── opis_30yrs_list.csv        # 정본 사건 목록(도메인 DS-03, BR-35): 472행, 1996-01-23 ~ 2025-09-19
-    └── reports/                   # 사건 보고서 원문(도메인 DS-04). OPIS 원인 분류별 6개 폴더
+    └── reports/                   # 사건 보고서 원문(도메인 DS-04). 별도 저장소 링크(커밋 안 함). OPIS 원인 분류별 6개 폴더
         ├── 계측 결함/   (PDF 87)
         ├── 기계 결함/   (PDF 90)
         ├── 기타/        (PDF 4, HWP 2)

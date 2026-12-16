@@ -32,7 +32,7 @@ disable-model-invocation: true
    - 원격(AI Studio) 커밋에 `.env`, `.claude/settings.local.json`처럼 `.gitignore` 대상 파일이 들어왔는지 확인한다(AI Studio 내보내기가 `.gitignore`를 무시했다는 보고가 있다).
 4. **데이터 원칙 확인**
    - 앱 런타임 코드가 PDF 파싱이나 OPIS 사이트 요청을 하지 않고 `public/data/` 정적 JSON과 `public/audio/` 파일을 쓰는지
-   - `data-src/opis/`(CSV·PDF·HWP, 공개 문서 — 커밋 허용, 도메인 `BR-41`)가 `.gitignore`에 막히지 않았는지, 반대로 DB·캐시(`scripts/preprocess/.cache/`, `scripts/audio/.raw/`)·키 파일이 추적되지 않는지
+   - `data-src/opis/opis_30yrs_list.csv`가 커밋돼 있고 `data-src/opis/reports/`(별도 저장소 링크, 도메인 `BR-41`·PRD `PQ-11`)는 커밋되지 않았는지, 반대로 DB·캐시(`scripts/preprocess/.cache/`, `scripts/audio/.raw/`)·키 파일이 추적되지 않는지
    - 100MB를 넘는 파일이 없는지(`git ls-files -z | xargs -0 du -m` 등으로 확인)
    - `public/audio/manifest.json`의 모든 항목이 승인 기록(`content/audio/reviews.yaml`)과 맞는지
 

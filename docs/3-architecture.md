@@ -98,7 +98,7 @@ opis-edu-game/
 │   ├── aliases.yaml              # 발전소 명칭 별칭 + 근거(BR-08)
 │   ├── game-tiers.yaml           # 속성 게임 적용 등급(VO-14)
 │   ├── glossary.yaml · courses.yaml
-├── data-src/                     # 원천 자료 (커밋, BR-41) — data-src/README.md
+├── data-src/                     # 정본 CSV(커밋). opis/reports/는 opis-edu-data 저장소 로컬 링크(커밋 안 함, BR-41·PQ-11) — data-src/README.md
 │   └── opis/opis_30yrs_list.csv · opis/plants_opis_2026-12-16.csv(작업 8) · opis/reports/<원인 폴더 6개>/*.pdf|*.hwp
 ├── scripts/
 │   ├── __init__.py
@@ -119,7 +119,7 @@ opis-edu-game/
 - Python 의존성 파일은 **루트가 아니라** `scripts/preprocess/requirements.txt`, `scripts/audio/requirements.txt`에 둔다. 루트에 `requirements.txt`·`pyproject.toml`이 있으면 빌드 도구가 앱을 Python 앱으로 오인할 수 있기 때문이다 [가정, 예방 조치].
 - `data-src/opis/plants_opis_2026-12-16.csv`는 도메인 부록 A 표(OPIS 원전운전현황 확인값)를 그대로 옮긴 것이며 값을 바꾸지 않는다(`FM-20`~`FM-27`).
 - 쪽별 텍스트 캐시(`scripts/preprocess/.cache/`)와 소리 원본(`scripts/audio/.raw/`)은 커밋하지 않는다 [기본값 적용, 변경 가능].
-- **파일 수 예산**: AI Studio 가져오기는 파일 1,000개까지만 받는다는 보고가 있다(12.4절). 지금 추적 파일 420개 중 398개가 `data-src/`다. 알파벳 순서상 `data-src/`가 `src/`·`server.ts`·`vite.config.ts`보다 앞이므로, 1,000개를 넘으면 앱 코드가 먼저 빠진다. `data-src/` 위치는 작업 1 전에 사용자 확인을 받는다(13절) [검증 필요].
+- **파일 수 예산**: AI Studio 가져오기는 파일 1,000개까지만 받는다는 보고가 있다(12.4절). 원천 PDF·HWP 396개를 별도 저장소 `opis-edu-data`로 옮겨(PRD `PQ-11`, 2026-12-16) 추적 파일은 24개다. 알파벳 순서상 `data-src/`가 `src/`·`server.ts`·`vite.config.ts`보다 앞이므로, 개발 완료 후 원복할 때 합계가 1,000개를 넘지 않는지 다시 확인한다.
 
 ---
 
@@ -360,7 +360,7 @@ opis-edu-game/
 3. (사용자) 커밋·push → AI Studio 첫 화면 `+` → **Import from GitHub** → 저장소 선택 → 미리보기에서 화면 확인 → **AI Studio 코드 탭 파일 수·`src/`·`server.ts`·`data-src/` 존재 확인(다르면 Force push 하지 않고 멈춤)** → **Sync to GitHub** → **Force push**.
 4. Claude Code가 `git pull` 후 `git diff --stat <기준>..HEAD`와 파일별 diff로 확인: 지워지거나 바뀐 경로, `package.json` 스크립트·의존성 변화, `metadata.json`·`vite.config.ts`·`server.ts` 변화, `.gitignore`·`.env.example` 변화, 대용량 `data-src/` 처리 여부, 0단계 바이너리 blob 해시와 비교(하나라도 바뀌면 손상으로 보고 되돌림), `.gitignore`에 있는 파일이 커밋됐는지.
 5. 결과를 이 절(12.3)과 `CLAUDE.md` 2장·6장에 기록한다.
-6. 실패 시 대응: `data-src/` 때문에 Import가 실패하거나 지나치게 느리면, PDF를 별도 공개 저장소로 옮기는 안을 사용자에게 제안한다(Git LFS는 쓰지 않음). AI Studio가 `.claude/`·`docs/`를 지우면 Force push 전에 멈추고 보고한다.
+6. 실패 시 대응: Import가 실패하거나 지나치게 느리면 원인 파일을 기록해 보고한다(원천 PDF는 이미 별도 저장소, Git LFS는 쓰지 않음). AI Studio가 `.claude/`·`docs/`를 지우면 Force push 전에 멈추고 보고한다.
 
 ### 12.3 확인 결과 기록
 | 날짜 | 기준 커밋 | 결과 | 문서 반영 |
@@ -379,7 +379,7 @@ opis-edu-game/
 | Cloud Run | "standard apps running in a Cloud Run container", Starter 등급은 결제 계정 없이 풀스택 앱 2개까지. 빌드·시작 명령·포트 계약은 문서 없음 | [검증] ai.google.dev/gemini-api/docs/aistudio-deploying |
 | 비밀 | `GEMINI_API_KEY`는 서버 런타임에 주입, 클라이언트 코드에 포함 안 됨, Settings > Secrets에서 관리. ZIP으로 내려받아 다른 곳에 배포하면 직접 설정 | [검증] aistudio-build-mode 문서 |
 
-- 대응 기본안 [기본값 적용, 변경 가능 — 사용자 결정 필요]: 원천 PDF·HWP(396개)를 별도 공개 저장소(예: `opis-edu-game-data`)로 옮기고 앱 저장소에는 `data-src/README.md`·정본 CSV만 둔다. 전처리는 로컬 경로(환경 변수)로 원천 저장소를 읽는다. 이 안은 도메인 `BR-41`과 `CLAUDE.md` 4장의 "커밋" 결정을 바꾸므로 사용자 확인 후 도메인 문서와 함께 고친다.
+- **대응(결정됨 2026-12-16, PRD `PQ-11`)**: 원천 PDF·HWP(396개)를 별도 저장소 `jasoncoder111-a11y/opis-edu-data`로 옮겼다. 앱 저장소에는 `data-src/README.md`·정본 CSV만 둔다. 로컬에서는 그 저장소를 앱 저장소 옆에 내려받고 `data-src/opis/reports/`에 심볼릭 링크로 연결하므로 전처리 경로는 바뀌지 않는다. 개발 완료 후 앱 저장소로 원복한다(도메인 `BR-41`).
 
 ---
 
@@ -403,7 +403,7 @@ opis-edu-game/
 | 소리 생성 | Python `scripts/audio/`, ElevenLabs 로컬 전용 | [기본값 적용, 변경 가능] |
 | 소리 재생 | Web Audio 자체 래퍼 | [기본값 적용, 변경 가능] |
 | 소리 기본값 | 전체 켬, 효과음 60%, 배경음악 30%, 첫 동작 전 무음 | [기본값 적용, 변경 가능] |
-| `data-src/` 위치 | 현재 앱 저장소에 커밋(`BR-41`). AI Studio 1,000개 제한·바이너리 손상 보고로 별도 공개 저장소 이전 검토(12.4절) | [사용자 결정 필요] 작업 1 전 |
+| `data-src/` 위치 | 정본 CSV만 앱 저장소. PDF·HWP는 별도 저장소 `opis-edu-data`, 로컬 링크, 개발 완료 후 원복(12.4절) | [결정 2026-12-16] PRD `PQ-11` |
 | 2016-07-25 한울5 | 부상만 있는 사건으로 유지(제외 안 함). 원문 없음 → 시나리오 불가, 카드·아카이브만(`BR-37`) | [결정] 사용자 확인(2026-12-16), 보고서 PDF 없음, `OQ-14` |
 
 ---
@@ -436,4 +436,4 @@ opis-edu-game/
 |---|---|---|
 | v0.1 | 2026-12-16 | 최초 작성: 단일 패키지 구조, 정적 JSON 스키마, Python 전처리·근거 검증, 기기 내 저장, 라우팅·PWA 결정, 서버·보안, 소리 생성(ElevenLabs, 로컬 전용)·재생, 테스트 전략, AI Studio 골격 Import 검증 |
 | v0.2 | 2026-12-16 | 제외 목록 4건(2016-07-25 유지), 9.1·9.2절 ElevenLabs Pay as you go 이용 조건·후보 수·매니페스트 예시 갱신 |
-| v0.3 | 2026-12-16 | AI Studio 플랫폼 조사 반영: 2절 출처 URL 수정·Force push [가정] 표시, 3절 파일 수 예산, 8절 `PORT`·빌드 스크립트 Python 금지·`metadata.json`, 12.2절 Import 전 관문·바이너리 비교, 12.4절 신설, 13절 `data-src/` 위치 재검토. 교차검토 반영: 선행 문서 버전(도메인 v0.7, PRD v0.6), 14장에 `FR-09`, 글꼴 3종, 소리 이용 조건 근거에 PRD `AI-13` |
+| v0.3 | 2026-12-16 | AI Studio 플랫폼 조사 반영: 2절 출처 URL 수정·Force push [가정] 표시, 3절 파일 수 예산, 8절 `PORT`·빌드 스크립트 Python 금지·`metadata.json`, 12.2절 Import 전 관문·바이너리 비교, 12.4절 신설, 13절 `data-src/` 위치 재검토. 교차검토 반영: 선행 문서 버전(도메인 v0.7, PRD v0.6), 14장에 `FR-09`, 글꼴 3종, 소리 이용 조건 근거에 PRD `AI-13` 추가: `data-src/` 위치 결정(PRD `PQ-11`) — 3절·12.2절·12.4절·13절. |

@@ -57,7 +57,7 @@ opis-edu-game/
 │   ├── reviews/          # 검수 기록(ReviewRecord)
 │   ├── audio/            # cues.yaml(오디오 큐·프롬프트), reviews.yaml(소리 검수)
 │   └── exclusions.yaml, aliases.yaml, game-tiers.yaml, glossary.yaml, courses.yaml
-├── data-src/             # 원천 자료: opis/opis_30yrs_list.csv, opis/reports/<원인 폴더>/ (공개 문서, 커밋)
+├── data-src/             # 원천 자료: opis/opis_30yrs_list.csv(커밋). opis/reports/는 별도 저장소 opis-edu-data를 로컬에 연결(커밋 안 함)
 ├── scripts/
 │   ├── preprocess/       # Python 전처리 CP-01~CP-09 (로컬 전용) + tests/
 │   ├── audio/            # Python 소리 생성 CP-10, ElevenLabs (로컬 전용) + tests/
@@ -105,7 +105,7 @@ npm run audio:build    # python3 -m scripts.audio.cli build → public/audio/ (�
 - **파일 1,000개 제한**: GitHub 가져오기·Pull은 파일 1,000개까지만 받고, 넘는 파일은 **알파벳 순서 뒤쪽부터 빠지거나 "삭제됨"으로 표시**된다는 보고가 있다(Google 포럼, 2026-10~11). `data-src/`(파일 398개)는 `src/`·`server.ts`·`vite.config.ts`보다 앞 순서라 **앱 코드가 먼저 잘린다**. 추적 파일 수를 항상 확인한다(`git ls-files | wc -l`, 800개 넘으면 경고).
 - **잘린 상태에서 Force push 금지**: AI Studio의 파일 수가 GitHub와 다르면 Sync/Force push를 하지 않는다. 빠진 파일이 GitHub에서 지워질 수 있다.
 - **바이너리 손상 보고**: AI Studio → GitHub push 때 PNG·PDF·WebM·ZIP 같은 바이너리가 깨졌다는 보고가 2026년 내내 있다(일부는 수정됐다는 답변, 공식 확인 없음). AI Studio가 만든 커밋이 `*.pdf`·`*.hwp`·`*.mp3`·`*.woff2`·이미지를 바꾸면 손상으로 보고 되돌린다.
-- **`data-src/` 위치는 재검토 대상**: 위 두 제약 때문에 원천 PDF를 앱 저장소에 두는 결정(`BR-41`)은 작업 1 전에 사용자가 다시 확인해야 한다(대안: 별도 공개 저장소). 결정 전까지는 Import를 하지 않는다.
+- **원천 PDF·HWP는 별도 저장소(결정됨 2026-12-16)**: 위 두 제약 때문에 보고서 396개를 [`opis-edu-data`](https://github.com/jasoncoder111-a11y/opis-edu-data)로 옮겼다. 앱 저장소에는 CSV와 `data-src/README.md`만 남는다. **개발이 끝나면 앱 저장소 `data-src/opis/reports/`로 원복한다**(사용자 결정). 원복 전에는 파일 수 제한과 바이너리 손상 위험을 다시 확인한다.
 
 ## 3. 환경 변수와 비밀 정보
 
@@ -124,11 +124,11 @@ npm run audio:build    # python3 -m scripts.audio.cli build → public/audio/ (�
 - 런타임에 PDF를 파싱하거나 OPIS 사이트를 크롤링하지 않는다. 앱은 정적 JSON을 읽는다.
 - JSON 스키마는 도메인 정의서의 엔티티·용어와 맞추고, 생성 스크립트와 함께 스키마 검증 테스트를 둔다.
 - 교육 콘텐츠는 원자료에 근거해야 한다. 원자료에 없는 사실, 수치, 원인 판단을 만들어 넣지 않고, 각 항목에 출처(원문 파일/사건 식별자)를 남긴다.
-- **원천 자료 커밋(결정됨 2026-12-16)**: OPIS 보고서 PDF·HWP와 정본 CSV는 공개 문서이므로 `data-src/opis/`에 커밋한다(도메인 `BR-41`, `data-src/README.md`). 쪽별 텍스트 캐시(`scripts/preprocess/.cache/`)와 소리 원본(`scripts/audio/.raw/`)은 커밋하지 않는다. DB·키 파일은 넣지 않는다. **[재검토 필요 2026-12-16]** AI Studio 파일 1,000개 제한·바이너리 손상 보고 때문에 이 위치는 작업 1 전에 사용자 확인을 받는다(2장 "AI Studio 가져오기 제약").
+- **원천 자료 위치(결정됨 2026-12-16)**: 정본 CSV는 `data-src/opis/`에 커밋한다. 보고서 PDF·HWP는 개발 기간 동안 별도 저장소 [`opis-edu-data`](https://github.com/jasoncoder111-a11y/opis-edu-data)에 두고, 로컬에서 `data-src/opis/reports/`에 심볼릭 링크로 연결한다(`data-src/README.md`, 이 경로는 `.gitignore`). 개발 완료 후 원복한다(도메인 `BR-41`). 쪽별 텍스트 캐시(`scripts/preprocess/.cache/`)와 소리 원본(`scripts/audio/.raw/`)은 커밋하지 않는다. DB·키 파일은 넣지 않는다.
 - **전처리는 Python**(`scripts/preprocess/`, 도메인 `OQ-12`). 앱 런타임은 Node 그대로이며 AI Studio·Cloud Run에서는 Python을 실행하지 않는다.
 - **시나리오 소스는 `content/scenarios/`**, 검수 기록은 `content/reviews/`에 둔다.
 - **`principles.json`의 정본은 `docs/ref-khnp-safety-culture-model.md`**(사용자 제공 한수원 10원칙·40속성). 문구를 바꾸지 않고 글자 단위 일치 테스트를 둔다(`BR-38`).
-- **사망사고 사건은 게임 데이터에서 완전히 제외**한다(`BR-12`, 확정 목록은 도메인 `OQ-14`). 원본 파일은 `data-src/`에 그대로 둔다.
+- **사망사고 사건은 게임 데이터에서 완전히 제외**한다(`BR-12`, 확정 목록은 도메인 `OQ-14`). 원본 파일은 원천 자료 저장소에 그대로 둔다.
 - **콘텐츠 승인 흐름(결정됨, `BR-40`)**: Claude Code가 작성하고 근거 검증(CP-07)·자체점검 후 `AUTHOR_SELF_CHECK` 기록 → 기획 어시스턴트가 독립 교차검증해 `CROSS_CHECK_APPROVER` 기록 → 이견은 사용자(`OWNER_FINAL`)가 결정. 자체점검만 통과한 콘텐츠는 릴리스하지 않는다. 소리 자산은 여기에 **사용자 청취 검수**가 필수다(`BR-44`).
 - **소리**: ElevenLabs로 로컬에서 미리 생성해 `public/audio/`에 커밋한다. 차분한 톤, 경보음·사이렌 모방 금지, 소리만으로 정보 전달 금지(`BR-42`, `BR-43`, `docs/4-style-guide.md` 11절).
 
