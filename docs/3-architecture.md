@@ -3,8 +3,8 @@
 | 항목 | 값 |
 |---|---|
 | 문서 ID | DOC-3 (`docs/3-architecture.md`) |
-| 버전 / 상태 | v0.2 · 2016-07-25 유지 결정·ElevenLabs PAYG 확인 반영(2026-12-16) |
-| 선행 문서 | `docs/1-domain-definition.md` v0.5(이하 "도메인"), `docs/2-prd.md` v0.4(이하 "PRD"), `CLAUDE.md` |
+| 버전 / 상태 | v0.3 · AI Studio 가져오기 제약(파일 1,000개·바이너리 손상) 반영(2026-12-16) |
+| 선행 문서 | `docs/1-domain-definition.md` v0.7(이하 "도메인"), `docs/2-prd.md` v0.6(이하 "PRD"), `CLAUDE.md` |
 | 후속 문서 | `docs/4-style-guide.md`, `docs/5-plan.md` |
 | 독자 | Claude Code(`/develop-feature`), 기획 검토자(사용자), 교차검증 담당(기획 어시스턴트) |
 
@@ -58,7 +58,7 @@ flowchart LR
 ~~~
 
 - 서버의 역할(MVP): 빌드 결과 `dist/` 정적 서빙, SPA fallback, 보안 헤더(11절), `GET /api/health`. 그 외 API 없음. `server/`에는 서버 보조 모듈(보안 헤더, 캐시 정책)만 둔다. Gemini 설명 API(`FR-26`)는 Later.
-- AI Studio Build 관련 사실 [검증: https://aistudio.google.com/docs/aistudio-build-mode, 2026-12-16 확인]: React 클라이언트 + Node.js 서버 런타임, npm 패키지, Settings의 Secrets(서버 측), Cloud Run 배포, 첫 화면의 Import from GitHub. 첫 동기화는 Force push가 필요하다(`CLAUDE.md` 6장).
+- AI Studio Build 관련 사실 [검증: https://ai.google.dev/gemini-api/docs/aistudio-build-mode (2026-10-26 갱신본), 2026-12-16 확인]: React 클라이언트 + Node.js 서버 런타임, npm 패키지, Settings의 Secrets(서버 측, `GEMINI_API_KEY` 자동 설정), Cloud Run 배포, Build 모드 프롬프트 입력창 `+`(Add files) 메뉴의 Import from GitHub, Settings의 GitHub 탭에서 양방향 동기화·충돌 해결. 첫 동기화의 Force push는 공식 문서에 없고 실사용 관찰이다 [가정](`CLAUDE.md` 6장). 파일 수·바이너리 제약은 12.4절.
 - AI Studio가 관리하는 형태(`metadata.json`, `vite.config.ts`의 `DISABLE_HMR` 처리, `server.ts`의 포트·정적 서빙)는 바꾸지 않는다. 첫 Import 뒤 실제 형태를 확인해 이 문서를 고친다(12절, `docs/5-plan.md` 작업 1).
 
 ---
@@ -88,7 +88,7 @@ opis-edu-game/
 ├── public/
 │   ├── data/                     # CP-09 산출 정적 JSON (커밋)
 │   ├── audio/                    # CP-10 산출: sfx/*.mp3, bgm/*.mp3, manifest.json, NOTICE.md (커밋)
-│   └── fonts/                    # Pretendard(자체 호스팅, OFL)
+│   └── fonts/                    # Pretendard·마루 부리·IBM Plex Mono(자체 호스팅, OFL)
 ├── content/                      # 사람이 검수하는 콘텐츠 소스 (커밋)
 │   ├── scenarios/<scenarioId>.yaml
 │   ├── reviews/<scenarioId>.review.yaml   # ReviewRecord(ENT-13) 목록
@@ -119,6 +119,7 @@ opis-edu-game/
 - Python 의존성 파일은 **루트가 아니라** `scripts/preprocess/requirements.txt`, `scripts/audio/requirements.txt`에 둔다. 루트에 `requirements.txt`·`pyproject.toml`이 있으면 빌드 도구가 앱을 Python 앱으로 오인할 수 있기 때문이다 [가정, 예방 조치].
 - `data-src/opis/plants_opis_2026-12-16.csv`는 도메인 부록 A 표(OPIS 원전운전현황 확인값)를 그대로 옮긴 것이며 값을 바꾸지 않는다(`FM-20`~`FM-27`).
 - 쪽별 텍스트 캐시(`scripts/preprocess/.cache/`)와 소리 원본(`scripts/audio/.raw/`)은 커밋하지 않는다 [기본값 적용, 변경 가능].
+- **파일 수 예산**: AI Studio 가져오기는 파일 1,000개까지만 받는다는 보고가 있다(12.4절). 지금 추적 파일 420개 중 398개가 `data-src/`다. 알파벳 순서상 `data-src/`가 `src/`·`server.ts`·`vite.config.ts`보다 앞이므로, 1,000개를 넘으면 앱 코드가 먼저 빠진다. `data-src/` 위치는 작업 1 전에 사용자 확인을 받는다(13절) [검증 필요].
 
 ---
 
@@ -254,7 +255,9 @@ opis-edu-game/
 ---
 
 ## 8. 서버(`server.ts`)
-- 개발: `tsx server.ts` — Vite 미들웨어 모드. 프로덕션: `vite build` 후 `dist/` 정적 서빙 + SPA fallback. 포트 3000, 0.0.0.0(`NFR-13`).
+- 개발: `tsx server.ts` — Vite 미들웨어 모드. 프로덕션: `vite build` 후 `dist/` 정적 서빙 + SPA fallback. 포트 3000, 0.0.0.0(`NFR-13`). `process.env.PORT`가 있으면 그 값을 쓴다(Cloud Run 컨테이너 계약) — AI Studio가 고정값 형태로 바꾸면 그 형태를 유지하고 작업 1에서 기록한다.
+- 정적 서빙 루트는 `dist/`만이다. 저장소 루트·`data-src/`·`content/`·`scripts/`를 서빙하지 않는다. `build`·`start`·`postinstall`·`prepare`는 Python을 호출하지 않고 `data-src/`를 읽지 않는다(AI Studio·Cloud Run 빌드 환경에 Python 보장 없음 [가정]).
+- `metadata.json`: `name`, `description`, `requestFramePermissions`(빈 배열 — 카메라·마이크 등 Navigator 권한 불필요, 오디오 재생은 권한 대상 아님). 공식 문서가 밝힌 필드는 `requestFramePermissions`뿐이며 나머지는 AI Studio가 만든 형태를 따른다.
 - 캐시: `/assets/*`(해시 파일명) `max-age=31536000, immutable`; `/data/*`, `/audio/manifest.json` `no-cache`(ETag 재검증); `/audio/**/*.mp3` `max-age=604800`.
 - `GET /api/health` → `{ok: true, contentVersion}`. 그 밖의 `/api/*`는 404 JSON.
 - 테스트: supertest로 헬스, SPA fallback, 캐시 헤더, 보안 헤더(11절), 404를 검증(80%).
@@ -271,14 +274,14 @@ opis-edu-game/
 | 단계 | 내용 |
 |---|---|
 | 1. 큐 정의 | `content/audio/cues.yaml`: cueId(`VO-17`), kind(`VO-16`), triggerKo, visualPairKo, prompt, api(`sfx`/`music`), params, target{durationMs, loop, lufs, truePeak, maxBytes}. 금지어 검사(`AI-11`, 스타일 가이드 11.5절) |
-| 2. 생성(generate) | 효과음: `POST https://api.elevenlabs.io/v1/sound-generation?output_format=mp3_44100_128`, 본문 `{text, model_id: "eleven_text_to_sound_v3", duration_seconds, prompt_influence, loop}`. 배경음악: `POST https://api.elevenlabs.io/v1/music`, 본문 `{prompt, music_length_ms, model_id: "music_v2_5", force_instrumental: true}`. 응답은 오디오 바이트. 큐마다 효과음 후보 3개, 배경음악 후보 2개를 만들어(크레딧 예산, 도메인 `OQ-16`) `scripts/audio/.raw/<cueId>/<n>.mp3` + 요청 기록 JSON(응답 헤더 `song-id`·`character-cost` 포함) 저장 [검증: https://elevenlabs.io/docs/api-reference/text-to-sound-effects/convert, https://elevenlabs.io/docs/api-reference/music/compose, 2026-12-16] |
+| 2. 생성(generate) | 효과음: `POST https://api.elevenlabs.io/v1/sound-generation?output_format=mp3_44100_128`, 본문 `{text, model_id: "eleven_text_to_sound_v3", duration_seconds, prompt_influence, loop}`. 배경음악: `POST https://api.elevenlabs.io/v1/music`, 본문 `{prompt, music_length_ms, model_id: "music_v2_5", force_instrumental: true}`. 응답은 오디오 바이트. 큐마다 효과음 후보 3개, 배경음악 후보 2개를 만들어(크레딧 예산, 도메인 `OQ-16`, PRD 8.4절·`AI-13`) `scripts/audio/.raw/<cueId>/<n>.mp3` + 요청 기록 JSON(응답 헤더 `song-id`·`character-cost` 포함) 저장 [검증: https://elevenlabs.io/docs/api-reference/text-to-sound-effects/convert, https://elevenlabs.io/docs/api-reference/music/compose, 2026-12-16] |
 | 3. 후처리(process) | ffmpeg: 앞뒤 무음 자르기, 페이드(효과음 끝 20~50ms, 배경음악 루프 이음새 교차 페이드), EBU R128 라우드니스 정규화(효과음 -18 LUFS·-3 dBTP, 배경음악 -24 LUFS·-2 dBTP), 인코딩(효과음 MP3 모노 44.1kHz 96kbps, 배경음악 MP3 스테레오 44.1kHz 128kbps) |
 | 4. 자동 점검(check) | 길이, 용량(`NFR-16`), 라우드니스·true peak 허용 범위 ±1.5 LU(`NFR-18`), 클리핑, 300ms 넘는 무음, 루프 이음새 진폭 차이. 결과는 `AUTHOR_SELF_CHECK` 기록에 첨부 |
 | 5. 검수 | `content/audio/reviews.yaml`에 큐별 후보 선택과 기록: ① `AUTHOR_SELF_CHECK`(Claude Code, 자동 점검·프롬프트 규칙) → ② `CROSS_CHECK_APPROVER`(기획 어시스턴트, 프롬프트·매니페스트·라이선스 메모·`BR-42` 검토) → ③ `OWNER_FINAL` **사용자 청취 검수**(톤, 불쾌감, 경보음 유사성, 루프 자연스러움). ③ 없이 공개 불가(`BR-44`) |
 | 6. 공개(publish) | 승인된 후보만 `public/audio/sfx/<cueId>.mp3`, `public/audio/bgm/<cueId>.mp3`로 복사하고 `public/audio/manifest.json` 생성. `public/audio/NOTICE.md`(생성 출처 "elevenlabs.io"·"Eleven Music", 비상업 이용, 재사용 허락 없음) 유지(`BR-46`) |
 
 - 2026-12-16 공식 문서 확인 사항: 효과음 길이 0.5~30초(API 참조), `loop` 옵션, `prompt_influence` 기본 0.3; `eleven_text_to_sound_v2`는 2027-03-01 제거 예정이라 v3를 쓴다(https://elevenlabs.io/docs/capabilities/sound-effects). 음악은 3초~10분(API 참조, 기능 문서는 최대 5분), `prompt`와 `seed`는 함께 쓸 수 없고, `music_v1`은 2027-01-31 제거 예정이라 `music_v2_5`를 쓴다(https://elevenlabs.io/docs/capabilities/music). Music API는 유료 플랜 전용이지만 Pay as you go를 켜면 무료 등급에서도 쓸 수 있다(https://elevenlabs.io/docs/overview/administration/pay-as-you-go FAQ, 2026-12-16 확인). 모델 ID는 실행 시점에 다시 확인한다(`AI-12`).
-- 이용 조건 [검증: https://help.elevenlabs.io/hc/en-us/articles/13313564601361, https://elevenlabs.io/music-terms (2026-10-09 갱신)]: 유료 플랜 생성물은 상업적 이용 가능, 무료 플랜은 불가·출처 표기 필요. Music Terms는 Starter~Pro를 "개인 사용 전용"으로 두고, 수익화된 공개 게임("Studio Game")과 음원 라이브러리 배포를 제한한다. 사용자 계정은 Pay as you go이며 기본 플랜은 무료 등급으로 판단된다(PAYG는 별도 플랜이 아님). 무료 등급 생성물은 비상업적 이용만 가능하고 출처 표기가 필요하다. 수익화하지 않는 공개 교육 게임(`ASM-08`)이면 출처 표기 조건으로 쓸 수 있다고 판단했다(도메인 `OQ-16`).
+- 이용 조건 [검증: https://help.elevenlabs.io/hc/en-us/articles/13313564601361, https://elevenlabs.io/music-terms (2026-10-09 갱신)]: 유료 플랜 생성물은 상업적 이용 가능, 무료 플랜은 불가·출처 표기 필요. Music Terms는 Starter~Pro를 "개인 사용 전용"으로 두고, 수익화된 공개 게임("Studio Game")과 음원 라이브러리 배포를 제한한다. 사용자 계정은 Pay as you go이며 기본 플랜은 무료 등급으로 판단된다(PAYG는 별도 플랜이 아님). 무료 등급 생성물은 비상업적 이용만 가능하고 출처 표기가 필요하다. 수익화하지 않는 공개 교육 게임(`ASM-08`)이면 출처 표기 조건으로 쓸 수 있다고 판단했다(도메인 `OQ-16`, PRD 8.4절·`AI-13`).
 
 ### 9.2 오디오 매니페스트 (`public/audio/manifest.json`, 스키마 `shared/schemas/audio-manifest.schema.json`)
 ~~~json
@@ -351,10 +354,11 @@ opis-edu-game/
 
 ### 12.2 첫 "골격 Import" 검증 (`docs/5-plan.md` 작업 1)
 목적: AI Studio가 가져오기·첫 Force push 때 저장소를 어떻게 바꾸는지, 그리고 `.claude/`·`docs/`·`content/`·`data-src/`(약 358MiB PDF 포함)·`scripts/`가 살아남는지 확인한다.
+0. **Import 전 관문(12.4절)**: (a) 사용자가 `data-src/` 위치를 확인한다(현재 커밋 유지 / 별도 공개 저장소). (b) `git ls-files | wc -l`이 1,000 미만(권장 800 미만)인지 기록한다. (c) 바이너리 기준 목록 `git ls-files -s -- '*.pdf' '*.hwp' '*.mp3' '*.woff2' '*.png'`(blob 해시)를 저장해 둔다.
 1. Claude Code가 최소 골격을 만든다: `package.json`(dev/build/start/lint/test 스크립트), `server.ts`(포트 3000, 0.0.0.0, Vite 미들웨어·정적 서빙), `vite.config.ts`(React+Tailwind, `DISABLE_HMR`), `index.html`, `src/main.tsx`·`src/App.tsx`(문구 "opis-edu-game 골격"), `metadata.json`, 테스트 1개.
 2. 로컬에서 `npm run dev`·`npm run build`·`npm test` 통과 확인. Import 전 기준 커밋 해시를 기록한다.
-3. (사용자) 커밋·push → AI Studio 첫 화면 `+` → **Import from GitHub** → 저장소 선택 → 미리보기에서 화면 확인 → **Sync to GitHub** → **Force push**.
-4. Claude Code가 `git pull` 후 `git diff --stat <기준>..HEAD`와 파일별 diff로 확인: 지워지거나 바뀐 경로, `package.json` 스크립트·의존성 변화, `metadata.json`·`vite.config.ts`·`server.ts` 변화, `.gitignore`·`.env.example` 변화, 대용량 `data-src/` 처리 여부.
+3. (사용자) 커밋·push → AI Studio 첫 화면 `+` → **Import from GitHub** → 저장소 선택 → 미리보기에서 화면 확인 → **AI Studio 코드 탭 파일 수·`src/`·`server.ts`·`data-src/` 존재 확인(다르면 Force push 하지 않고 멈춤)** → **Sync to GitHub** → **Force push**.
+4. Claude Code가 `git pull` 후 `git diff --stat <기준>..HEAD`와 파일별 diff로 확인: 지워지거나 바뀐 경로, `package.json` 스크립트·의존성 변화, `metadata.json`·`vite.config.ts`·`server.ts` 변화, `.gitignore`·`.env.example` 변화, 대용량 `data-src/` 처리 여부, 0단계 바이너리 blob 해시와 비교(하나라도 바뀌면 손상으로 보고 되돌림), `.gitignore`에 있는 파일이 커밋됐는지.
 5. 결과를 이 절(12.3)과 `CLAUDE.md` 2장·6장에 기록한다.
 6. 실패 시 대응: `data-src/` 때문에 Import가 실패하거나 지나치게 느리면, PDF를 별도 공개 저장소로 옮기는 안을 사용자에게 제안한다(Git LFS는 쓰지 않음). AI Studio가 `.claude/`·`docs/`를 지우면 Force push 전에 멈추고 보고한다.
 
@@ -362,6 +366,20 @@ opis-edu-game/
 | 날짜 | 기준 커밋 | 결과 | 문서 반영 |
 |---|---|---|---|
 | (작업 1에서 작성) | | | |
+
+### 12.4 AI Studio 플랫폼 제약 (2026-12-16 조사)
+| 항목 | 내용 | 상태·출처 |
+|---|---|---|
+| 파일 수 | GitHub 가져오기·Pull은 1,000개까지. 넘는 파일은 알파벳 순서 뒤쪽부터 빠지거나 "삭제됨" 표시. 유료 요금제도 같음. Pull 반복으로 나머지를 받으라는 안내 | [검증: Google 포럼 답변, 공식 문서 없음] discuss.ai.google.dev/t/197040, /t/190554 |
+| 파일 크기 | 개별·총 용량 제한은 문서 없음. 358MiB `data-src/`가 가져오기·미리보기·Cloud Run 소스 업로드에 미치는 영향 불명 | [미검증] |
+| 바이너리 | AI Studio → GitHub push 때 PNG·JPEG·PDF·WebM·ZIP 손상 보고(2026-01~08). 5월에 한 스레드는 해결 답변, 다른 스레드는 공식 답 없음 | [검증: 사용자 보고] discuss.ai.google.dev/t/143388, /t/117942 |
+| `.gitignore` | AI Studio 내보내기가 `.gitignore`를 무시했다는 사용자 보고 1건 | [미검증] /t/117942 |
+| 의존성 | Build 모드는 `package.json`으로 의존성을 풀고 lockfile 전용 설치를 강제하지 않는다. 가져오면 미리보기 빌드가 자동 시작된다 | [포럼 답변, 비공식] /t/191696 |
+| Node 버전 | 문서 없음 | [미검증] — `package.json` `engines.node`로 명시 권장 |
+| Cloud Run | "standard apps running in a Cloud Run container", Starter 등급은 결제 계정 없이 풀스택 앱 2개까지. 빌드·시작 명령·포트 계약은 문서 없음 | [검증] ai.google.dev/gemini-api/docs/aistudio-deploying |
+| 비밀 | `GEMINI_API_KEY`는 서버 런타임에 주입, 클라이언트 코드에 포함 안 됨, Settings > Secrets에서 관리. ZIP으로 내려받아 다른 곳에 배포하면 직접 설정 | [검증] aistudio-build-mode 문서 |
+
+- 대응 기본안 [기본값 적용, 변경 가능 — 사용자 결정 필요]: 원천 PDF·HWP(396개)를 별도 공개 저장소(예: `opis-edu-game-data`)로 옮기고 앱 저장소에는 `data-src/README.md`·정본 CSV만 둔다. 전처리는 로컬 경로(환경 변수)로 원천 저장소를 읽는다. 이 안은 도메인 `BR-41`과 `CLAUDE.md` 4장의 "커밋" 결정을 바꾸므로 사용자 확인 후 도메인 문서와 함께 고친다.
 
 ---
 
@@ -385,6 +403,7 @@ opis-edu-game/
 | 소리 생성 | Python `scripts/audio/`, ElevenLabs 로컬 전용 | [기본값 적용, 변경 가능] |
 | 소리 재생 | Web Audio 자체 래퍼 | [기본값 적용, 변경 가능] |
 | 소리 기본값 | 전체 켬, 효과음 60%, 배경음악 30%, 첫 동작 전 무음 | [기본값 적용, 변경 가능] |
+| `data-src/` 위치 | 현재 앱 저장소에 커밋(`BR-41`). AI Studio 1,000개 제한·바이너리 손상 보고로 별도 공개 저장소 이전 검토(12.4절) | [사용자 결정 필요] 작업 1 전 |
 | 2016-07-25 한울5 | 부상만 있는 사건으로 유지(제외 안 함). 원문 없음 → 시나리오 불가, 카드·아카이브만(`BR-37`) | [결정] 사용자 확인(2026-12-16), 보고서 PDF 없음, `OQ-14` |
 
 ---
@@ -394,7 +413,7 @@ opis-edu-game/
 | 요구사항 | 주 모듈 |
 |---|---|
 | `FR-01` 홈·오늘의 OE | `src/features/home`, `src/game/dailyPick.ts` |
-| `FR-02`~`FR-07` 플레이 루프 | `src/features/play/*`, `src/game/scenarioMachine.ts`, `scoring.ts`, `breakpointJudge.ts`, `mastery.ts` |
+| `FR-02`~`FR-07`, `FR-09` 플레이 루프·이어하기 | `src/features/play/*`, `src/game/scenarioMachine.ts`, `scoring.ts`, `breakpointJudge.ts`, `mastery.ts` |
 | `FR-17`·`FR-18` 도감·레이더 | `src/features/collection`, `src/components/RadarChart` |
 | `FR-19` 아카이브 | `src/features/archive` |
 | `FR-20` 코스 | `src/features/courses`, `src/game/courseUnlock.ts` |
@@ -417,3 +436,4 @@ opis-edu-game/
 |---|---|---|
 | v0.1 | 2026-12-16 | 최초 작성: 단일 패키지 구조, 정적 JSON 스키마, Python 전처리·근거 검증, 기기 내 저장, 라우팅·PWA 결정, 서버·보안, 소리 생성(ElevenLabs, 로컬 전용)·재생, 테스트 전략, AI Studio 골격 Import 검증 |
 | v0.2 | 2026-12-16 | 제외 목록 4건(2016-07-25 유지), 9.1·9.2절 ElevenLabs Pay as you go 이용 조건·후보 수·매니페스트 예시 갱신 |
+| v0.3 | 2026-12-16 | AI Studio 플랫폼 조사 반영: 2절 출처 URL 수정·Force push [가정] 표시, 3절 파일 수 예산, 8절 `PORT`·빌드 스크립트 Python 금지·`metadata.json`, 12.2절 Import 전 관문·바이너리 비교, 12.4절 신설, 13절 `data-src/` 위치 재검토. 교차검토 반영: 선행 문서 버전(도메인 v0.7, PRD v0.6), 14장에 `FR-09`, 글꼴 3종, 소리 이용 조건 근거에 PRD `AI-13` |

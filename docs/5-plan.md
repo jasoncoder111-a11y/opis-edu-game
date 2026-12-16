@@ -3,8 +3,8 @@
 | 항목 | 값 |
 |---|---|
 | 문서 ID | DOC-5 (`docs/5-plan.md`) |
-| 버전 / 상태 | v0.3 · ElevenLabs 이용 조건 확정(2026-12-16) |
-| 선행 문서 | 도메인 v0.5, PRD v0.4, `docs/3-architecture.md` v0.2, `docs/4-style-guide.md` v0.2, `CLAUDE.md` |
+| 버전 / 상태 | v0.4 · 작업 1에 AI Studio 가져오기 제약 관문 추가(2026-12-16) |
+| 선행 문서 | 도메인 v0.7, PRD v0.6, `docs/3-architecture.md` v0.3, `docs/4-style-guide.md` v0.3, `CLAUDE.md` |
 | 실행 방법 | Claude Code에서 `/develop-feature <작업 번호>` (예: `/develop-feature 7`) |
 
 ## 이 문서 읽는 법 (`/develop-feature` 계약)
@@ -33,15 +33,19 @@
 
 ### 작업 1. AI Studio 골격 Import 검증
 - **레이어**: 인프라(루트 단일 패키지) + 문서
-- **근거**: `NFR-13`, `MS-0`, `RSK-05`, 도메인 `OQ-01`, `OQ-09`, `docs/3-architecture.md` 12.2절, `CLAUDE.md` 2장·6장
+- **근거**: `NFR-13`, `MS-0`, `RSK-05`, `RSK-13`, `PQ-11`, 도메인 `OQ-01`, `OQ-09`, `BR-41`, `docs/3-architecture.md` 12.2절, `CLAUDE.md` 2장·6장
 - **의존**: 없음
-- **설명**: AI Studio Build 호환 최소 골격(`package.json`, `server.ts`, `vite.config.ts`(`DISABLE_HMR`), `index.html`, `src/main.tsx`, `src/App.tsx`, `src/index.css`, `metadata.json`, `tsconfig.json`, Vitest 테스트 1개)을 만들고, 사용자가 GitHub push → AI Studio Import → Force push를 한 뒤 `git pull`로 무엇이 바뀌었는지 확인한다. `.claude/`, `docs/`, `content/`, `data-src/`(PDF 약 358MiB), `scripts/`가 살아남는지가 핵심이다.
+- **설명**: AI Studio Build 호환 최소 골격(`package.json`, `server.ts`, `vite.config.ts`(`DISABLE_HMR`), `index.html`, `src/main.tsx`, `src/App.tsx`, `src/index.css`, `metadata.json`, `tsconfig.json`, Vitest 테스트 1개)을 만들고, 사용자가 GitHub push → AI Studio Import → Force push를 한 뒤 `git pull`로 무엇이 바뀌었는지 확인한다. `.claude/`, `docs/`, `content/`, `data-src/`(PDF 약 358MiB), `scripts/`가 살아남는지가 핵심이다. AI Studio 가져오기는 파일 1,000개 제한(알파벳 순서 뒤쪽이 빠짐)과 push 때 바이너리 손상 보고가 있으므로(`docs/3-architecture.md` 12.4절) Import 전 관문을 먼저 통과한다.
 
 **완료 조건**
+- [ ] [사용자] Import 전에 `data-src/` 위치(현재 커밋 유지 / 별도 공개 저장소)를 확인했다(`docs/3-architecture.md` 12.4절, 13절)
+- [ ] Import 전 추적 파일 수(`git ls-files | wc -l`, 1,000 미만)와 바이너리 blob 해시 목록(`*.pdf`·`*.hwp`·`*.mp3`·`*.woff2`·`*.png`)을 12.3절에 기록했다
 - [ ] 골격에서 `npm install`, `npm run dev`(http://localhost:3000, 0.0.0.0), `npm run build`, `npm run start`, `npm test`, `npm run lint`가 모두 성공한다
 - [ ] 화면에 "opis-edu-game 골격" 문구가 보이고, 이를 확인하는 Vitest 테스트가 통과한다
 - [ ] Import 전 기준 커밋 해시를 `docs/3-architecture.md` 12.3절 표에 기록했다
-- [ ] [사용자] GitHub push → AI Studio 첫 화면 + → Import from GitHub → 미리보기에서 골격 화면 확인 → Sync to GitHub → Force push를 마쳤다
+- [ ] [사용자] GitHub push → AI Studio 첫 화면 + → Import from GitHub → 미리보기에서 골격 화면 확인 → AI Studio 파일 수가 GitHub와 같고 `src/`·`server.ts`·`data-src/`가 있는지 확인(다르면 Force push 하지 않고 멈춤) → Sync to GitHub → Force push를 마쳤다
+- [ ] Force push 후 바이너리 blob 해시가 Import 전과 같은지 확인했다(달라지면 손상으로 보고하고 되돌림)
+- [ ] `package.json`의 `build`·`start`·`postinstall`·`prepare`가 Python·`data-src/`에 의존하지 않고, 서버가 `PORT` 환경 변수(없으면 3000)를 따르는지(또는 AI Studio가 바꾼 형태)를 기록했다
 - [ ] `git pull` 후 `git diff --stat <기준>..HEAD` 결과와 파일별 변경(삭제·수정된 경로, `package.json` 스크립트·의존성, `metadata.json`, `vite.config.ts`, `server.ts`, `.gitignore`, `.env.example`)을 12.3절에 기록했다
 - [ ] `.claude/`, `docs/`(1~5, ref 파일), `data-src/`(파일 396개), `content/`·`scripts/`(있다면)가 그대로 있는지 확인해 기록했다. 사라졌다면 복구 방안을 보고하고 멈췄다
 - [ ] AI Studio 미리보기(iframe)에서 화면이 뜨는지, 보안 헤더 결정(`frame-ancestors`)에 필요한 사실을 기록했다
@@ -82,7 +86,8 @@
 
 **완료 조건**
 - [ ] 13절 토큰이 그대로 정의돼 있고, 임의 색(`bg-[#`)을 쓰지 않는지 검사하는 테스트 또는 lint 규칙이 있다
-- [ ] Pretendard woff2가 `public/fonts/`에서 로드되고(외부 CDN 없음), OFL 라이선스 파일이 함께 있다
+- [ ] Pretendard(본문)·마루 부리 SemiBold(제목)·IBM Plex Mono(메타) woff2가 `public/fonts/`에서 로드되고(외부 CDN 없음), 각 글꼴의 OFL 라이선스 파일이 함께 있다(`docs/4-style-guide.md` 3절)
+- [ ] `docs/4-style-guide.md` 14절 "AI 느낌 점검표"를 앱 셸 화면에 적용해 해당 항목이 없음을 확인했다
 - [ ] 7.1절의 모든 경로가 빈 화면(제목 `h1` 포함)으로 연결되고, 하단 탭 4개(홈·도감·아카이브·설정)가 360px에서, 왼쪽 레일이 1024px 이상에서 보인다(RTL + Playwright)
 - [ ] 포커스 링(3px, 2px 간격), `lang="ko"`, 랜드마크(header·nav·main), 안전 영역 패딩이 적용됐다
 - [ ] `prefers-reduced-motion`에서 전환이 꺼지는 것을 테스트했다
@@ -201,7 +206,7 @@
 
 ### 작업 13. 검수 게이트 (CP-08)와 릴리스 빌드 (CP-09)
 - **레이어**: 데이터 전처리
-- **근거**: `CP-08`, `CP-09`, `FR-33`, 도메인 `ENT-09`, `ENT-10`, `ENT-13`, `ENT-17`, `VO-08`, `VO-09`, `VO-15`, `BR-31`, `BR-33`, `BR-40`
+- **근거**: `CP-08`, `CP-09`, `FR-33`, 도메인 `ENT-09`, `ENT-10`, `ENT-13`, `ENT-17`, `VO-08`, `VO-09`, `VO-15`, `BR-31`, `BR-33`, `BR-40`, `ST-01`~`ST-09`, `ROL-01`~`ROL-05`
 - **의존**: 12
 - **설명**: `content/reviews/*.review.yaml`을 읽어 승인 여부를 판정하고, 승인 항목만으로 `public/data/` 9개 파일을 만든다. `content/glossary.yaml`·`content/courses.yaml` 형식도 정한다.
 
@@ -303,7 +308,7 @@
 
 ### 작업 20. 시나리오 상태기계 (`src/game/scenarioMachine`)
 - **레이어**: 게임 로직
-- **근거**: `FR-02`~`FR-07`, 도메인 `ENT-10`~`ENT-12`, `ENT-15`, `docs/3-architecture.md` 6.1절
+- **근거**: `FR-02`~`FR-07`, `FR-09`, 도메인 `ENT-10`~`ENT-12`, `ENT-15`, `ST-10`~`ST-16`, `docs/3-architecture.md` 6.1절
 - **의존**: 5
 - **설명**: 순수 함수 `reduce(state, event)`: BRIEFING → TIMELINE → DECISION(n) → BREAKPOINT → REVEAL → RESULT. 이벤트: START, NEXT_CARD, PREV_CARD, CHOOSE, CONFIRM, SELECT_BREAKPOINT, REVEAL, FINISH, EXIT. 세션 기록(`ENT-15`)을 만든다.
 
@@ -331,7 +336,7 @@
 
 ### 작업 22. 기기 내 저장 (`src/lib/storage`)
 - **레이어**: 공용 로직
-- **근거**: `FR-30`, `FR-31`, `RSK-06`, 도메인 `BR-36`, `ENT-14`~`ENT-16`, `docs/3-architecture.md` 6.2절, 11절
+- **근거**: `FR-09`, `FR-30`, `FR-31`, `RSK-06`, 도메인 `BR-36`, `ENT-14`~`ENT-16`, `docs/3-architecture.md` 6.2절, 11절
 - **의존**: 21
 - **설명**: localStorage 단일 키 저장, 스키마 버전·마이그레이션, 손상 복구, 내보내기·가져오기 함수(UI는 작업 36).
 
@@ -561,9 +566,9 @@
 
 ### 작업 39. 오디오 큐 생성과 청취 검수
 - **레이어**: 콘텐츠(소리)
-- **근거**: `FR-40`, `FR-41`, `NFR-16`, `NFR-18`, `NFR-19`, 도메인 `BR-42`, `BR-44`, `BR-46`, `OQ-16`, `PQ-10`, `docs/4-style-guide.md` 11.3절·11.6절
+- **근거**: `FR-40`, `FR-41`, `NFR-16`, `NFR-18`, `NFR-19`, 도메인 `BR-42`, `BR-44`, `BR-46`, `OQ-16`, PRD `AI-13`, `PQ-10`, `docs/4-style-guide.md` 11.3절·11.6절
 - **의존**: 38
-- **설명**: 효과음 7개·배경음악 3곡의 프롬프트를 `content/audio/cues.yaml`에 쓰고(11.3절 예시에서 시작), 큐마다 효과음 후보 3개, 배경음악 후보 2개(크레딧 예산, 도메인 `OQ-16`)를 생성·후처리·점검한다. 기획 어시스턴트 교차검증과 사용자 청취 검수를 거쳐 공개한다.
+- **설명**: 효과음 7개·배경음악 3곡의 프롬프트를 `content/audio/cues.yaml`에 쓰고(11.3절 예시에서 시작), 큐마다 효과음 후보 3개, 배경음악 후보 2개(크레딧 예산, 도메인 `OQ-16`, PRD 8.4절·`AI-13`)를 생성·후처리·점검한다. 기획 어시스턴트 교차검증과 사용자 청취 검수를 거쳐 공개한다.
 
 **완료 조건**
 - [ ] 매니페스트 `plan`(Pay as you go, 기본 무료 등급)과 `licenseNote`(비상업 이용, 출처 표기 필요)가 기록됐고, `public/audio/NOTICE.md`와 정보 화면에 출처("elevenlabs.io", "Eleven Music")가 있다(`OQ-16`)
@@ -740,3 +745,4 @@
 | v0.1 | 2026-12-16 | 최초 작성: 작업 51개(MS-0 1~4, MS-1 5~15, MS-2 16~18, MS-3 19~31, MS-4 32~49, MS-5 50~51), 소리 작업 37~40 포함 |
 | v0.2 | 2026-12-16 | 작업 11 제외 목록 4건, 2016-07-25 유지 확인 추가; 작업 39 의존·완료 조건에 Pay as you go 이용 조건·크레딧 예산 반영 |
 | v0.3 | 2026-12-16 | 작업 39의 사용자 확인 항목 완료(개인·비수익·개인 이메일) |
+| v0.4 | 2026-12-16 | 작업 1 완료 조건 추가(번호 변경 없음): Import 전 `data-src/` 위치 확인, 파일 수·바이너리 해시 기록, Force push 전 파일 수 확인, push 후 바이너리 비교, 빌드 스크립트 Python 비의존·`PORT`. 근거: AI Studio 파일 1,000개 제한·바이너리 손상 보고(`docs/3-architecture.md` 12.4절). 교차검토 반영: 선행 문서 버전(도메인 v0.7, PRD v0.6, 스타일 v0.3), 작업 1·13·20·22 근거에 새 ID(`RSK-13`, `PQ-11`, `ST-`, `ROL-`, `FR-09`), 작업 4 글꼴 3종·AI 느낌 점검표 |

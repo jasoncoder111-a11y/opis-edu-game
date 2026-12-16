@@ -6,6 +6,11 @@ playwright-report/
 test-results/
 .DS_Store
 *.log
+*.tsbuildinfo
+.vite/
+
+# Claude Code 개인 설정(공개 저장소에 올리지 않는다)
+.claude/settings.local.json
 .env*
 !.env.example
 

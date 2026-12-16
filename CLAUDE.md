@@ -76,7 +76,8 @@ opis-edu-game/
 - 서버: **Node.js + Express**를 `server.ts`에서 실행한다.
   - 개발: `tsx server.ts` — Vite를 미들웨어 모드로 붙여 SPA를 서빙
   - 프로덕션: `vite build` 후 `dist/`를 정적 서빙하고 SPA fallback 제공
-  - 포트는 **3000**, 호스트는 **0.0.0.0**
+  - 포트는 **3000**, 호스트는 **0.0.0.0**. `process.env.PORT`가 있으면 그 값을 쓰고 없으면 3000을 쓴다(Cloud Run은 `PORT`를 주입한다). AI Studio가 가져온 뒤 다른 형태로 바꾸면 그 형태를 따른다(작업 1에서 확인)
+  - `build`·`start`·`postinstall`·`prepare` 스크립트는 **Python을 호출하지 않고 `data-src/`를 읽지 않는다**. AI Studio 미리보기·Cloud Run 빌드 환경에는 Python이 있다는 보장이 없다 [미검증]. `data:*`·`audio:*`·`test:py`는 로컬에서만 실행한다
 - Gemini가 필요하면 `@google/genai`를 **서버 코드에서만** 호출하고, 클라이언트는 `/api/...`를 통해서만 사용한다.
 - 패키지 매니저는 npm을 기본으로 한다(lockfile 하나 유지).
 
@@ -99,6 +100,13 @@ npm run audio:build    # python3 -m scripts.audio.cli build → public/audio/ (�
 
 실제 스크립트 이름은 `package.json`을 기준으로 하며, AI Studio가 가져온 뒤 스크립트를 바꿨다면 그 버전을 따른다.
 
+### AI Studio 가져오기 제약 (2026-12-16 확인, 근거: `docs/3-architecture.md` 12.4절)
+
+- **파일 1,000개 제한**: GitHub 가져오기·Pull은 파일 1,000개까지만 받고, 넘는 파일은 **알파벳 순서 뒤쪽부터 빠지거나 "삭제됨"으로 표시**된다는 보고가 있다(Google 포럼, 2026-10~11). `data-src/`(파일 398개)는 `src/`·`server.ts`·`vite.config.ts`보다 앞 순서라 **앱 코드가 먼저 잘린다**. 추적 파일 수를 항상 확인한다(`git ls-files | wc -l`, 800개 넘으면 경고).
+- **잘린 상태에서 Force push 금지**: AI Studio의 파일 수가 GitHub와 다르면 Sync/Force push를 하지 않는다. 빠진 파일이 GitHub에서 지워질 수 있다.
+- **바이너리 손상 보고**: AI Studio → GitHub push 때 PNG·PDF·WebM·ZIP 같은 바이너리가 깨졌다는 보고가 2026년 내내 있다(일부는 수정됐다는 답변, 공식 확인 없음). AI Studio가 만든 커밋이 `*.pdf`·`*.hwp`·`*.mp3`·`*.woff2`·이미지를 바꾸면 손상으로 보고 되돌린다.
+- **`data-src/` 위치는 재검토 대상**: 위 두 제약 때문에 원천 PDF를 앱 저장소에 두는 결정(`BR-41`)은 작업 1 전에 사용자가 다시 확인해야 한다(대안: 별도 공개 저장소). 결정 전까지는 Import를 하지 않는다.
+
 ## 3. 환경 변수와 비밀 정보
 
 - AI Studio는 `GEMINI_API_KEY`를 서버 측 비밀로 자동 주입한다. 서버 코드에서 `process.env.GEMINI_API_KEY`로 읽는다.
@@ -116,7 +124,7 @@ npm run audio:build    # python3 -m scripts.audio.cli build → public/audio/ (�
 - 런타임에 PDF를 파싱하거나 OPIS 사이트를 크롤링하지 않는다. 앱은 정적 JSON을 읽는다.
 - JSON 스키마는 도메인 정의서의 엔티티·용어와 맞추고, 생성 스크립트와 함께 스키마 검증 테스트를 둔다.
 - 교육 콘텐츠는 원자료에 근거해야 한다. 원자료에 없는 사실, 수치, 원인 판단을 만들어 넣지 않고, 각 항목에 출처(원문 파일/사건 식별자)를 남긴다.
-- **원천 자료 커밋(결정됨 2026-12-16)**: OPIS 보고서 PDF·HWP와 정본 CSV는 공개 문서이므로 `data-src/opis/`에 커밋한다(도메인 `BR-41`, `data-src/README.md`). 쪽별 텍스트 캐시(`scripts/preprocess/.cache/`)와 소리 원본(`scripts/audio/.raw/`)은 커밋하지 않는다. DB·키 파일은 넣지 않는다.
+- **원천 자료 커밋(결정됨 2026-12-16)**: OPIS 보고서 PDF·HWP와 정본 CSV는 공개 문서이므로 `data-src/opis/`에 커밋한다(도메인 `BR-41`, `data-src/README.md`). 쪽별 텍스트 캐시(`scripts/preprocess/.cache/`)와 소리 원본(`scripts/audio/.raw/`)은 커밋하지 않는다. DB·키 파일은 넣지 않는다. **[재검토 필요 2026-12-16]** AI Studio 파일 1,000개 제한·바이너리 손상 보고 때문에 이 위치는 작업 1 전에 사용자 확인을 받는다(2장 "AI Studio 가져오기 제약").
 - **전처리는 Python**(`scripts/preprocess/`, 도메인 `OQ-12`). 앱 런타임은 Node 그대로이며 AI Studio·Cloud Run에서는 Python을 실행하지 않는다.
 - **시나리오 소스는 `content/scenarios/`**, 검수 기록은 `content/reviews/`에 둔다.
 - **`principles.json`의 정본은 `docs/ref-khnp-safety-culture-model.md`**(사용자 제공 한수원 10원칙·40속성). 문구를 바꾸지 않고 글자 단위 일치 테스트를 둔다(`BR-38`).
@@ -135,10 +143,11 @@ npm run audio:build    # python3 -m scripts.audio.cli build → public/audio/ (�
 
 1. 로컬에서 작업하고 GitHub에 push한다.
 2. AI Studio Build **첫 화면**의 프롬프트 입력창 **+** 메뉴 → **Import from GitHub** → 저장소 선택. (개발 중 앱 안의 + 메뉴는 파일 첨부용이다.)
-3. 가져오기가 끝나면 배너의 **Sync to GitHub** → 처음 한 번은 **Force push**를 선택한다. AI Studio가 런타임에 맞게 코드를 바꿀 수 있기 때문이다.
+3. 가져오기가 끝나면 배너의 **Sync to GitHub** → 처음 한 번은 **Force push**를 선택한다. AI Studio가 런타임에 맞게 코드를 바꿀 수 있기 때문이다. (Force push 단계는 공식 문서에 없고 실사용 관찰에 근거한다 [미검증].) **Force push 전에 AI Studio 코드 탭의 파일 수가 GitHub 저장소와 같은지, `src/`·`server.ts`·`data-src/`가 모두 있는지 확인**하고, 다르면 멈추고 보고한다(2장 "AI Studio 가져오기 제약").
 4. **첫 Force push 이후 로컬에서 `git pull`로 AI Studio가 바꾼 구조를 받아 확인하고**, 이 문서의 구조 설명과 다르면 실제 구조에 맞춰 이 문서를 갱신한 뒤 작업을 이어간다.
 5. 이후 로컬 작업을 시작하기 전에는 **항상 `git pull`부터** 한다. AI Studio에서 수정한 내용이 GitHub에 push되어 있을 수 있다.
 6. AI Studio에서 작업하기 전에도 GitHub의 최신 커밋을 **Pull Changes**로 가져온다.
+   - AI Studio Pull도 1,000개 제한을 받는다. 일부만 받아졌다는 표시가 나오면 Pull을 반복하라는 Google 안내가 있다(2026-11).
 7. 충돌이 나면 AI Studio의 충돌 해결 화면에서 파일별 diff를 보고 선택하거나, 로컬에서 해결한 뒤 push한다.
 8. AI Studio가 관리하는 파일(`metadata.json`, `vite.config.ts`의 `DISABLE_HMR` 처리, `server.ts`의 포트/정적 서빙 구조 등)은 이유 없이 지우거나 바꾸지 않는다.
 9. Force push, 히스토리 재작성, 원격 삭제는 사용자가 명시적으로 요청할 때만 한다.
