@@ -104,12 +104,12 @@
 - **설명**: `scripts/__init__.py`, `scripts/preprocess/` 패키지(`cli.py` 하위 명령 `build`·`verify`), `requirements.txt`, 그리고 4.2절 9개 파일 + 오디오 매니페스트의 JSON Schema(`shared/schemas/*.schema.json`)를 만든다. TS 쪽 타입(`shared/types`)과 ajv 계약 테스트 틀도 만든다.
 
 **완료 조건**
-- [ ] `shared/schemas/`에 manifest, incidents, plants, principles, scenarios-index, scenario, lessons, glossary, courses, audio-manifest 스키마가 있고 각각 유효·무효 표본으로 pytest와 Vitest 양쪽에서 검증된다
-- [ ] `shared/types/`의 TS 타입이 스키마와 일치하는지 확인하는 테스트가 있다(필드 누락 시 실패)
-- [ ] `npm run data:build`가 `python3 -m scripts.preprocess.cli build`를 실행하고, 입력이 없으면 원인을 알리는 메시지로 끝난다
-- [ ] `tests/contract/`가 `public/data/`의 모든 JSON을 스키마로 검증한다(파일이 없으면 건너뛰지 않고 "없음"을 보고)
-- [ ] 루트에 Python 설정 파일(`requirements.txt`, `pyproject.toml`)이 없다
-- [ ] Python 커버리지 90% 이상
+- [x] `shared/schemas/`에 manifest, incidents, plants, principles, scenarios-index, scenario, lessons, glossary, courses, audio-manifest 스키마가 있고 각각 유효·무효 표본으로 pytest와 Vitest 양쪽에서 검증된다
+- [x] `shared/types/`의 TS 타입이 스키마와 일치하는지 확인하는 테스트가 있다(필드 누락 시 실패)
+- [x] `npm run data:build`가 `python3 -m scripts.preprocess.cli build`를 실행하고, 입력이 없으면 원인을 알리는 메시지로 끝난다
+- [x] `tests/contract/`가 `public/data/`의 모든 JSON을 스키마로 검증한다(파일이 없으면 건너뛰지 않고 "없음"을 보고)
+- [x] 루트에 Python 설정 파일(`requirements.txt`, `pyproject.toml`)이 없다
+- [x] Python 커버리지 90% 이상
 
 ### 작업 6. 원천 자료 인벤토리
 - **레이어**: 데이터 전처리
