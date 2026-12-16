@@ -12,6 +12,13 @@
     "start": "NODE_ENV=production node dist/server.js",
     "lint": "tsc --noEmit",
     "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "test:py": "python3 -m pytest scripts --cov=scripts --cov-fail-under=90",
+    "check:dist": "tsx scripts/check-dist-secrets.ts dist",
+    "data:build": "node -e \"console.log('data:build — 작업 5에서 구현(python3 -m scripts.preprocess.cli build)')\"",
+    "data:verify": "node -e \"console.log('data:verify — 작업 12에서 구현(CP-07 근거 검증)')\"",
+    "audio:build": "node -e \"console.log('audio:build — 작업 38에서 구현(python3 -m scripts.audio.cli build)')\"",
     "clean": "rm -rf dist"
   },
   "dependencies": {
@@ -20,6 +27,8 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
@@ -29,6 +38,7 @@
     "@types/react-dom": "^19.3.0",
     "@types/supertest": "^7.2.1",
     "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "esbuild": "^0.28.2",
     "jsdom": "^31.3.0",
     "supertest": "^7.3.2",
