@@ -101,6 +101,38 @@ def cmd_build(paths: Paths, args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def cmd_extract(paths: Paths, args: argparse.Namespace) -> int:
+    from scripts.preprocess import extract as exm
+    from scripts.preprocess import inventory as inv
+    from scripts.preprocess.jsonio import write_json
+    from scripts.preprocess.pipeline import PipelineError, load_base
+
+    require_inputs(
+        paths,
+        build_inputs(paths)
+        + [(paths.reports_dir, "보고서 저장소 opis-edu-data 를 data-src/opis/reports 에 링크합니다(data-src/README.md).")],
+    )
+    try:
+        base = load_base(paths)
+        result = inv.build_inventory(base.rows, inv.list_report_files(paths.reports_dir), inv.load_shortened_names(paths.data_src_readme))
+        docs = exm.collect_documents(result.matches, base.row_ids)
+        report = exm.run_extract(paths, docs, args.tool, args.jobs)
+    except (PipelineError, exm.ExtractToolError) as exc:
+        print(f"extract 실패\n{exc}", file=sys.stderr)
+        return EXIT_FAILED
+    write_json(paths.extract_report, report)
+    paths.extraction_md.write_text(exm.extraction_markdown(report), encoding="utf-8", newline="\n")
+    c = report["counts"]
+    q = c["byQuality"]
+    print(
+        f"CP-05 추출({report['tool']['selected']}): PDF {c['pdfFiles']}개 {c['pages']}쪽 — OK {q['OK']}, LOW_TEXT {q['LOW_TEXT']}, "
+        f"GARBLED {q['GARBLED']}, SCANNED {q['SCANNED']}, FAILED {q['FAILED']}; HWP 추출 안 함 {c['hwpSkipped']}"
+    )
+    print(f"  텍스트를 쓸 수 있는 사건 {c['incidentsTextUsable']}/{c['incidentsWithDocuments']}")
+    print(f"  → {paths.rel(paths.pages_dir)}/, {paths.rel(paths.extract_report)}, {paths.rel(paths.extraction_md)}")
+    return EXIT_OK
+
+
 def cmd_inventory(paths: Paths, args: argparse.Namespace) -> int:
     from scripts.preprocess import inventory as inv
     from scripts.preprocess.jsonio import write_json
@@ -154,6 +186,9 @@ def make_parser() -> argparse.ArgumentParser:
     parser.add_argument("--root", type=Path, default=None, help="저장소 루트(기본: 이 파일 기준)")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("build", help="정적 JSON 만들기(CP-01~CP-03)")
+    ext = sub.add_parser("extract", help="보고서 PDF 쪽별 텍스트 추출과 품질 리포트(CP-05, 작업 10)")
+    ext.add_argument("--tool", choices=["auto", "pdftotext", "pypdf"], default="auto", help="추출 도구(기본: pdftotext, 없으면 pypdf)")
+    ext.add_argument("--jobs", type=int, default=4, help="동시에 처리할 파일 수")
     sub.add_parser("verify", help="시나리오 근거 검증(CP-07, 작업 12)")
     sub.add_parser("inventory", help="CSV ↔ 보고서 파일 인벤토리와 SHA256SUMS 만들기(작업 6)")
     ck = sub.add_parser("checksums", help="data-src/opis/SHA256SUMS 검증")
@@ -163,6 +198,7 @@ def make_parser() -> argparse.ArgumentParser:
 
 COMMANDS = {
     "build": cmd_build,
+    "extract": cmd_extract,
     "verify": cmd_verify,
     "inventory": cmd_inventory,
     "checksums": cmd_checksums,

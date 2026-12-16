@@ -75,6 +75,34 @@ class Paths:
         return self.root / "docs" / "1-domain-definition.md"
 
     @property
+    def exclusions_yaml(self) -> Path:
+        return self.content_dir / "exclusions.yaml"
+
+    @property
+    def scenarios_dir(self) -> Path:
+        return self.content_dir / "scenarios"
+
+    @property
+    def reviews_dir(self) -> Path:
+        return self.content_dir / "reviews"
+
+    @property
+    def glossary_yaml(self) -> Path:
+        return self.content_dir / "glossary.yaml"
+
+    @property
+    def courses_yaml(self) -> Path:
+        return self.content_dir / "courses.yaml"
+
+    @property
+    def extraction_md(self) -> Path:
+        return self.opis_dir / "EXTRACTION.md"
+
+    @property
+    def fatality_scan_md(self) -> Path:
+        return self.opis_dir / "FATALITY_SCAN.md"
+
+    @property
     def data_src_readme(self) -> Path:
         return self.root / "data-src" / "README.md"
 
@@ -98,6 +126,22 @@ class Paths:
     @property
     def incidents_draft(self) -> Path:
         return self.cache_dir / "incidents.draft.json"
+
+    @property
+    def pages_dir(self) -> Path:
+        return self.cache_dir / "pages"
+
+    @property
+    def extract_report(self) -> Path:
+        return self.cache_reports / "extract.json"
+
+    @property
+    def fatality_report(self) -> Path:
+        return self.cache_reports / "fatality-scan.json"
+
+    @property
+    def release_staging(self) -> Path:
+        return self.cache_dir / "release"
 
     def rel(self, path: Path) -> str:
         """저장소 기준 상대 경로(POSIX 표기)."""
