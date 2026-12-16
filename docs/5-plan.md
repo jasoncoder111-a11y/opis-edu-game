@@ -39,9 +39,9 @@
 
 **완료 조건**
 - [x] [사용자] Import 전에 `data-src/` 위치를 확인했다(사용자 결정(2026-12-16): PDF·HWP는 별도 저장소 `opis-edu-data`, 개발 완료 후 원복. PRD `PQ-11`)
-- [ ] Import 전 추적 파일 수(`git ls-files | wc -l`, 1,000 미만)와 바이너리 blob 해시 목록(`*.pdf`·`*.hwp`·`*.mp3`·`*.woff2`·`*.png`)을 12.3절에 기록했다
-- [ ] 골격에서 `npm install`, `npm run dev`(http://localhost:3000, 0.0.0.0), `npm run build`, `npm run start`, `npm test`, `npm run lint`가 모두 성공한다
-- [ ] 화면에 "opis-edu-game 골격" 문구가 보이고, 이를 확인하는 Vitest 테스트가 통과한다
+- [x] Import 전 추적 파일 수(`git ls-files | wc -l`, 1,000 미만)와 바이너리 blob 해시 목록(`*.pdf`·`*.hwp`·`*.mp3`·`*.woff2`·`*.png`)을 12.3절에 기록했다(2026-12-16: 40개, 바이너리 0개)
+- [x] 골격에서 `npm install`, `npm run dev`(http://localhost:3000, 0.0.0.0), `npm run build`, `npm run start`, `npm test`, `npm run lint`가 모두 성공한다
+- [x] 화면에 "opis-edu-game 골격" 문구가 보이고, 이를 확인하는 Vitest 테스트가 통과한다
 - [ ] Import 전 기준 커밋 해시를 `docs/3-architecture.md` 12.3절 표에 기록했다
 - [ ] [사용자] GitHub push → AI Studio 첫 화면 + → Import from GitHub → 미리보기에서 골격 화면 확인 → AI Studio 파일 수가 GitHub와 같고 `src/`·`server.ts`·`data-src/`가 있는지 확인(다르면 Force push 하지 않고 멈춤) → Sync to GitHub → Force push를 마쳤다
 - [ ] Force push 후 바이너리 blob 해시가 Import 전과 같은지 확인했다(달라지면 손상으로 보고하고 되돌림)

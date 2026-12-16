@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+/* docs/4-style-guide.md 13절의 일부. 글꼴 파일과 나머지 토큰은 작업 4에서 넣는다 */
+@theme {
+  --color-bg: #F2EFE8;
+  --color-surface: #FBFAF6;
+  --color-text: #1A1D21;
+  --color-text-secondary: #43474D;
+  --color-text-muted: #5A5E64;
+  --color-primary: #2A3D9C;
+  --color-border-strong: #7A766D;
+
+  --font-sans: Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  --font-serif: "MaruBuri", "Noto Serif KR", "AppleMyungjo", "Batang", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --text-meta: 0.8125rem;
+  --text-small: 0.875rem;
+  --text-body: 1rem;
+  --text-display: 1.875rem;
+}
+
+html { background: var(--color-bg); font-family: var(--font-sans); }

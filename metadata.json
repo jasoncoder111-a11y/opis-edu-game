@@ -1,0 +1,5 @@
+{
+  "name": "opis-edu-game",
+  "description": "국내 원전 사고·고장 기록(KINS OPIS)으로 원자력안전문화를 연습하는 교육용 웹 게임",
+  "requestFramePermissions": []
+}
