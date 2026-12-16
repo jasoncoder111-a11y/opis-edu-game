@@ -7,7 +7,7 @@ import sys
 import pytest
 
 from scripts.preprocess import cli
-from scripts.preprocess.paths import REPO_ROOT
+from scripts.preprocess.paths import REPO_ROOT, Paths
 
 
 def test_build_without_input_exits_with_reason(tmp_path, capsys):
@@ -65,7 +65,14 @@ def test_requirements_list_runtime_dependencies():
 
 
 def test_build_with_input_succeeds(tmp_path, capsys):
-    csv_path = tmp_path / "data-src/opis/opis_30yrs_list.csv"
-    csv_path.parent.mkdir(parents=True)
-    csv_path.write_text("x\n", encoding="utf-8")
+    from scripts.preprocess.opiscsv import EXPECTED_HEADER
+    from scripts.preprocess.plants import PLANTS_HEADER, write_plants_csv
+
+    from .conftest import write_csv
+
+    p = Paths(tmp_path)
+    write_csv(p.incidents_csv, [], header=EXPECTED_HEADER)
+    write_plants_csv(p.plants_csv, PLANTS_HEADER, [["Fixture-1", "가상1호기", "PWR", "1", "1", "", "2000-01-01", "", "-", "운영"]])
+    p.aliases_yaml.parent.mkdir(parents=True)
+    p.aliases_yaml.write_text("aliases: []\n", encoding="utf-8")
     assert cli.main(["--root", str(tmp_path), "build"]) == cli.EXIT_OK

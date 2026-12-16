@@ -38,12 +38,57 @@ def require_inputs(paths: Paths, required: Sequence[tuple[Path, str]]) -> None:
 def build_inputs(paths: Paths) -> list[tuple[Path, str]]:
     return [
         (paths.incidents_csv, "정본 사건 목록 CSV(472행)를 data-src/opis/ 에 둡니다(data-src/README.md)."),
+        (paths.plants_csv, "도메인 문서 부록 A 를 옮긴 호기 CSV 를 data-src/opis/ 에 둡니다(작업 8)."),
+        (paths.aliases_yaml, "별칭표 content/aliases.yaml 을 만듭니다(근거 필수, BR-08)."),
     ]
+
+
+class BuildError(RuntimeError):
+    """단계 검사 실패(허용값 밖, 매칭 실패, 근거 없음, 스키마 위반)."""
+
+
+def run_build(paths: Paths) -> dict:
+    """CP-02 → CP-01 순서로 실행하고 산출물을 쓴다. 결과 요약을 돌려준다."""
+    from scripts.preprocess import normalize as nz
+    from scripts.preprocess import plants as pl
+    from scripts.preprocess import schemas
+    from scripts.preprocess.jsonio import write_json
+    from scripts.preprocess.opiscsv import CsvFormatError, read_master_rows
+
+    try:
+        master = read_master_rows(paths.incidents_csv)
+        registry = pl.load_registry(paths.plants_csv, paths.aliases_yaml, master)
+        incidents = nz.normalize_rows(master, registry.resolver())
+        plants_doc = registry.document()
+        incidents_doc = nz.incidents_document(incidents)
+        schemas.validate("plants", plants_doc)
+        schemas.validate("incidents", incidents_doc)
+    except (CsvFormatError, pl.PlantsError, nz.NormalizeError, schemas.SchemaValidationError) as exc:
+        raise BuildError(str(exc)) from exc
+
+    schemas.write_valid_json(paths.public_data / "plants.json", "plants", plants_doc)
+    # 사건 목록은 초안이다. 사망사고 제외(작업 11)·릴리스 빌드(작업 13) 전에는 public/data 에 쓰지 않는다(BR-12).
+    schemas.write_valid_json(paths.incidents_draft, "incidents", incidents_doc)
+    summary = nz.normalize_summary(incidents)
+    summary["plants"] = {"sites": len(registry.sites), "units": len(registry.units),
+                         "aliases": sum(len(x["aliases"]) for x in [*registry.sites, *registry.units])}
+    write_json(paths.cache_reports / "normalize.json", summary)
+    return summary
 
 
 def cmd_build(paths: Paths, args: argparse.Namespace) -> int:
     require_inputs(paths, build_inputs(paths))
-    print("data:build 입력 확인 완료")
+    try:
+        summary = run_build(paths)
+    except BuildError as exc:
+        print(f"data:build 실패\n{exc}", file=sys.stderr)
+        return EXIT_FAILED
+    p = summary["plants"]
+    print(f"CP-02 호기: 발전소 {p['sites']}, 호기 {p['units']}, 별칭 {p['aliases']} → {paths.rel(paths.public_data / 'plants.json')}")
+    print(
+        f"CP-01 사건: {summary['incidents']}건(복수 호기 {summary['isMultiUnit']}, 원문 있음 {summary['hasSourceDocument']}, "
+        f"조사중 {summary['status'].get('UNDER_INVESTIGATION', 0)}) → {paths.rel(paths.incidents_draft)}(초안)"
+    )
     return EXIT_OK
 
 

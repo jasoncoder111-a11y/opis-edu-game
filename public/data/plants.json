@@ -1,0 +1,781 @@
+{
+  "contentVersion": "2026.12.16-1",
+  "schemaVersion": 1,
+  "sites": [
+    {
+      "aliases": [],
+      "nameEn": "Kori",
+      "nameKo": "고리",
+      "siteId": "kori"
+    },
+    {
+      "aliases": [],
+      "nameEn": "Shin-Kori",
+      "nameKo": "신고리",
+      "siteId": "shin-kori"
+    },
+    {
+      "aliases": [],
+      "nameEn": "Saeul",
+      "nameKo": "새울",
+      "siteId": "saeul"
+    },
+    {
+      "aliases": [
+        {
+          "aliasKo": "영광",
+          "evidence": {
+            "eventDate": "1996-01-23",
+            "facilityLabel": "한빛1호기",
+            "kind": "OPIS_LIST_ROW",
+            "title": "영광 1호기 원자로보호계통에 대한 가동중시험 중 터빈정지 오신호에 의한 원자로 정지",
+            "url": "https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do"
+          }
+        }
+      ],
+      "nameEn": "Hanbit",
+      "nameKo": "한빛",
+      "siteId": "hanbit"
+    },
+    {
+      "aliases": [
+        {
+          "aliasKo": "울진",
+          "evidence": {
+            "eventDate": "1996-02-02",
+            "facilityLabel": "한울1호기",
+            "kind": "OPIS_LIST_ROW",
+            "title": "울진 1호기 주급수제어계통 카드이상으로 주급수 유량 증가에 의한 원자로 정지",
+            "url": "https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do"
+          }
+        }
+      ],
+      "nameEn": "Hanul",
+      "nameKo": "한울",
+      "siteId": "hanul"
+    },
+    {
+      "aliases": [],
+      "nameEn": "Shin-Hanul",
+      "nameKo": "신한울",
+      "siteId": "shin-hanul"
+    },
+    {
+      "aliases": [],
+      "nameEn": "Wolsong",
+      "nameKo": "월성",
+      "siteId": "wolsong"
+    },
+    {
+      "aliases": [],
+      "nameEn": "Shin-Wolsong",
+      "nameKo": "신월성",
+      "siteId": "shin-wolsong"
+    }
+  ],
+  "source": {
+    "label": "KINS OPIS 원전운전현황(도메인 부록 A)",
+    "url": "https://opis.kins.re.kr/operation/SearchNationNuclearOperationPresent.do",
+    "verifiedAt": "2026-12-16"
+  },
+  "units": [
+    {
+      "aliases": [],
+      "commercialOperation": "1978-04-29",
+      "constructionStart": "1972-04-27",
+      "grossMWe": 608,
+      "nameEn": "Kori-1",
+      "nameKo": "고리1호기",
+      "netMWe": 576,
+      "operatingStatus": "정지",
+      "reactorType": "PWR",
+      "shutdownDate": "2017-06-18",
+      "siteId": "kori",
+      "supplier": "West",
+      "unitId": "kori-1",
+      "unitNo": 1,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [],
+      "commercialOperation": "1983-07-25",
+      "constructionStart": "1977-12-04",
+      "grossMWe": 676,
+      "nameEn": "Kori-2",
+      "nameKo": "고리2호기",
+      "netMWe": 640,
+      "operatingStatus": "운영",
+      "reactorType": "PWR",
+      "shutdownDate": null,
+      "siteId": "kori",
+      "supplier": "WH",
+      "unitId": "kori-2",
+      "unitNo": 2,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [],
+      "commercialOperation": "1985-09-30",
+      "constructionStart": "1979-10-01",
+      "grossMWe": 1042,
+      "nameEn": "Kori-3",
+      "nameKo": "고리3호기",
+      "netMWe": 1011,
+      "operatingStatus": "운영",
+      "reactorType": "PWR",
+      "shutdownDate": null,
+      "siteId": "kori",
+      "supplier": "WH",
+      "unitId": "kori-3",
+      "unitNo": 3,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [],
+      "commercialOperation": "1986-04-29",
+      "constructionStart": "1980-04-01",
+      "grossMWe": 1041,
+      "nameEn": "Kori-4",
+      "nameKo": "고리4호기",
+      "netMWe": 1010,
+      "operatingStatus": "운영",
+      "reactorType": "PWR",
+      "shutdownDate": null,
+      "siteId": "kori",
+      "supplier": "West",
+      "unitId": "kori-4",
+      "unitNo": 4,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [],
+      "commercialOperation": "2011-02-28",
+      "constructionStart": "2006-06-16",
+      "grossMWe": 1049,
+      "nameEn": "Shin-Kori-1",
+      "nameKo": "신고리1호기",
+      "netMWe": 999,
+      "operatingStatus": "운영",
+      "reactorType": "PWR",
+      "shutdownDate": null,
+      "siteId": "shin-kori",
+      "supplier": "DOOSAN",
+      "unitId": "shin-kori-1",
+      "unitNo": 1,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [],
+      "commercialOperation": "2012-07-20",
+      "constructionStart": "2007-06-05",
+      "grossMWe": 1046,
+      "nameEn": "Shin-Kori-2",
+      "nameKo": "신고리2호기",
+      "netMWe": 998,
+      "operatingStatus": "운영",
+      "reactorType": "PWR",
+      "shutdownDate": null,
+      "siteId": "shin-kori",
+      "supplier": "DOOSAN",
+      "unitId": "shin-kori-2",
+      "unitNo": 2,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [
+        {
+          "aliasKo": "신고리3호기",
+          "evidence": {
+            "eventDate": "2016-01-24",
+            "facilityLabel": "새울1호기",
+            "kind": "OPIS_LIST_ROW",
+            "title": "신고리 3호기 가압기 안전방출밸브 정비를 위한 원자로 수동정지",
+            "url": "https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do"
+          }
+        }
+      ],
+      "commercialOperation": "2016-12-20",
+      "constructionStart": "2008-10-16",
+      "grossMWe": 1400,
+      "nameEn": "Saeul-1",
+      "nameKo": "새울1호기",
+      "netMWe": 1340,
+      "operatingStatus": "운영",
+      "reactorType": "PWR",
+      "shutdownDate": null,
+      "siteId": "saeul",
+      "supplier": "DOOSAN",
+      "unitId": "saeul-1",
+      "unitNo": 1,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [
+        {
+          "aliasKo": "신고리4호기",
+          "evidence": {
+            "eventDate": "2021-05-29",
+            "facilityLabel": "새울2호기",
+            "kind": "OPIS_LIST_ROW",
+            "title": "신고리 4호기 발전기 여자기 관련 설비 화재 및 정비를 위한 원자로 수동정지",
+            "url": "https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do"
+          }
+        }
+      ],
+      "commercialOperation": "2019-08-29",
+      "constructionStart": "2009-08-19",
+      "grossMWe": 1400,
+      "nameEn": "Saeul-2",
+      "nameKo": "새울2호기",
+      "netMWe": 1340,
+      "operatingStatus": "운영",
+      "reactorType": "PWR",
+      "shutdownDate": null,
+      "siteId": "saeul",
+      "supplier": "DOOSAN",
+      "unitId": "saeul-2",
+      "unitNo": 2,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [],
+      "commercialOperation": null,
+      "constructionStart": "2016-06-28",
+      "grossMWe": 1400,
+      "nameEn": "Saeul-3",
+      "nameKo": "새울3호기",
+      "netMWe": 1340,
+      "operatingStatus": "시운전",
+      "reactorType": "PWR",
+      "shutdownDate": null,
+      "siteId": "saeul",
+      "supplier": "DOOSAN",
+      "unitId": "saeul-3",
+      "unitNo": 3,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [],
+      "commercialOperation": null,
+      "constructionStart": "2016-06-28",
+      "grossMWe": 1400,
+      "nameEn": "Saeul-4",
+      "nameKo": "새울4호기",
+      "netMWe": 1340,
+      "operatingStatus": "건설",
+      "reactorType": "PWR",
+      "shutdownDate": null,
+      "siteId": "saeul",
+      "supplier": "DOOSAN",
+      "unitId": "saeul-4",
+      "unitNo": 4,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [
+        {
+          "aliasKo": "영광1호기",
+          "evidence": {
+            "eventDate": "1996-01-23",
+            "facilityLabel": "한빛1호기",
+            "kind": "OPIS_LIST_ROW",
+            "title": "영광 1호기 원자로보호계통에 대한 가동중시험 중 터빈정지 오신호에 의한 원자로 정지",
+            "url": "https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do"
+          }
+        }
+      ],
+      "commercialOperation": "1986-08-25",
+      "constructionStart": "1981-06-04",
+      "grossMWe": 1000,
+      "nameEn": "Hanbit-1",
+      "nameKo": "한빛1호기",
+      "netMWe": 961,
+      "operatingStatus": "운영",
+      "reactorType": "PWR",
+      "shutdownDate": null,
+      "siteId": "hanbit",
+      "supplier": "WH",
+      "unitId": "hanbit-1",
+      "unitNo": 1,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [
+        {
+          "aliasKo": "영광2호기",
+          "evidence": {
+            "eventDate": "1996-08-07",
+            "facilityLabel": "한빛2호기",
+            "kind": "OPIS_LIST_ROW",
+            "title": "영광 2호기 증기발생기 세관누설 보수를 위한 원자로 수동정지",
+            "url": "https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do"
+          }
+        }
+      ],
+      "commercialOperation": "1987-06-10",
+      "constructionStart": "1981-12-10",
+      "grossMWe": 993,
+      "nameEn": "Hanbit-2",
+      "nameKo": "한빛2호기",
+      "netMWe": 977,
+      "operatingStatus": "운영",
+      "reactorType": "PWR",
+      "shutdownDate": null,
+      "siteId": "hanbit",
+      "supplier": "WH",
+      "unitId": "hanbit-2",
+      "unitNo": 2,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [
+        {
+          "aliasKo": "영광3호기",
+          "evidence": {
+            "eventDate": "1996-02-13",
+            "facilityLabel": "한빛3호기",
+            "kind": "OPIS_LIST_ROW",
+            "title": "영광 3호기 정기점검 중 공학적안전설비 동작신호에 의한 원자로건물내로의 붕산수 누출",
+            "url": "https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do"
+          }
+        }
+      ],
+      "commercialOperation": "1995-03-31",
+      "constructionStart": "1989-12-23",
+      "grossMWe": 1050,
+      "nameEn": "Hanbit-3",
+      "nameKo": "한빛3호기",
+      "netMWe": 1000,
+      "operatingStatus": "운영",
+      "reactorType": "PWR",
+      "shutdownDate": null,
+      "siteId": "hanbit",
+      "supplier": "CE",
+      "unitId": "hanbit-3",
+      "unitNo": 3,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [
+        {
+          "aliasKo": "영광4호기",
+          "evidence": {
+            "eventDate": "1996-05-15",
+            "facilityLabel": "한빛4호기",
+            "kind": "OPIS_LIST_ROW",
+            "title": "영광 4호기 소내 전원공급계통 정비작업중 주급수가 상실되어 증기발생기 저-저신호에 의한 원자로 정지",
+            "url": "https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do"
+          }
+        }
+      ],
+      "commercialOperation": "1996-01-01",
+      "constructionStart": "1990-05-26",
+      "grossMWe": 1049,
+      "nameEn": "Hanbit-4",
+      "nameKo": "한빛4호기",
+      "netMWe": 998,
+      "operatingStatus": "운영",
+      "reactorType": "PWR",
+      "shutdownDate": null,
+      "siteId": "hanbit",
+      "supplier": "CE",
+      "unitId": "hanbit-4",
+      "unitNo": 4,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [
+        {
+          "aliasKo": "영광5호기",
+          "evidence": {
+            "eventDate": "2001-12-31",
+            "facilityLabel": "한빛5호기",
+            "kind": "OPIS_LIST_ROW",
+            "title": "영광 5호기 송전계통 낙뢰에 의한 원자로 정지 (시운전)",
+            "url": "https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do"
+          }
+        }
+      ],
+      "commercialOperation": "2002-05-21",
+      "constructionStart": "1997-06-29",
+      "grossMWe": 1053,
+      "nameEn": "Hanbit-5",
+      "nameKo": "한빛5호기",
+      "netMWe": 994,
+      "operatingStatus": "운영",
+      "reactorType": "PWR",
+      "shutdownDate": null,
+      "siteId": "hanbit",
+      "supplier": "DOOSAN",
+      "unitId": "hanbit-5",
+      "unitNo": 5,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [
+        {
+          "aliasKo": "영광6호기",
+          "evidence": {
+            "eventDate": "2002-10-01",
+            "facilityLabel": "한빛6호기",
+            "kind": "OPIS_LIST_ROW",
+            "title": "영광 6호기 터빈 고 진동에 의한 원자로 정지 (시운전)",
+            "url": "https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do"
+          }
+        }
+      ],
+      "commercialOperation": "2002-12-24",
+      "constructionStart": "1997-11-20",
+      "grossMWe": 1052,
+      "nameEn": "Hanbit-6",
+      "nameKo": "한빛6호기",
+      "netMWe": 993,
+      "operatingStatus": "운영",
+      "reactorType": "PWR",
+      "shutdownDate": null,
+      "siteId": "hanbit",
+      "supplier": "DOOSAN",
+      "unitId": "hanbit-6",
+      "unitNo": 6,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [
+        {
+          "aliasKo": "울진1호기",
+          "evidence": {
+            "eventDate": "1996-02-02",
+            "facilityLabel": "한울1호기",
+            "kind": "OPIS_LIST_ROW",
+            "title": "울진 1호기 주급수제어계통 카드이상으로 주급수 유량 증가에 의한 원자로 정지",
+            "url": "https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do"
+          }
+        }
+      ],
+      "commercialOperation": "1988-09-10",
+      "constructionStart": "1983-01-26",
+      "grossMWe": 1003,
+      "nameEn": "Hanul-1",
+      "nameKo": "한울1호기",
+      "netMWe": 963,
+      "operatingStatus": "운영",
+      "reactorType": "PWR",
+      "shutdownDate": null,
+      "siteId": "hanul",
+      "supplier": "Fram",
+      "unitId": "hanul-1",
+      "unitNo": 1,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [
+        {
+          "aliasKo": "울진2호기",
+          "evidence": {
+            "eventDate": "1996-09-14",
+            "facilityLabel": "한울2호기",
+            "kind": "OPIS_LIST_ROW",
+            "title": "울진 2호기 취수구 해파리떼 유입에 의한 원자로 정지",
+            "url": "https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do"
+          }
+        }
+      ],
+      "commercialOperation": "1989-09-30",
+      "constructionStart": "1983-07-05",
+      "grossMWe": 1008,
+      "nameEn": "Hanul-2",
+      "nameKo": "한울2호기",
+      "netMWe": 965,
+      "operatingStatus": "운영",
+      "reactorType": "PWR",
+      "shutdownDate": null,
+      "siteId": "hanul",
+      "supplier": "Fram",
+      "unitId": "hanul-2",
+      "unitNo": 2,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [
+        {
+          "aliasKo": "울진3호기",
+          "evidence": {
+            "eventDate": "1998-01-04",
+            "facilityLabel": "한울3호기",
+            "kind": "OPIS_LIST_ROW",
+            "title": "울진 3호기 주급수펌프 정지로 인한 원자로 정지 (시운전)",
+            "url": "https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do"
+          }
+        }
+      ],
+      "commercialOperation": "1998-08-11",
+      "constructionStart": "1993-07-21",
+      "grossMWe": 1050,
+      "nameEn": "Hanul-3",
+      "nameKo": "한울3호기",
+      "netMWe": 997,
+      "operatingStatus": "운영",
+      "reactorType": "PWR",
+      "shutdownDate": null,
+      "siteId": "hanul",
+      "supplier": "CE",
+      "unitId": "hanul-3",
+      "unitNo": 3,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [
+        {
+          "aliasKo": "울진4호기",
+          "evidence": {
+            "eventDate": "1999-12-03",
+            "facilityLabel": "한울4호기",
+            "kind": "OPIS_LIST_ROW",
+            "title": "울진 4호기 증기발생기 주급수제어밸브 고장으로 인한 원자로 정지 (시운전)",
+            "url": "https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do"
+          }
+        }
+      ],
+      "commercialOperation": "1999-12-31",
+      "constructionStart": "1993-11-01",
+      "grossMWe": 1053,
+      "nameEn": "Hanul-4",
+      "nameKo": "한울4호기",
+      "netMWe": 999,
+      "operatingStatus": "운영",
+      "reactorType": "PWR",
+      "shutdownDate": null,
+      "siteId": "hanul",
+      "supplier": "CE",
+      "unitId": "hanul-4",
+      "unitNo": 4,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [
+        {
+          "aliasKo": "울진5호기",
+          "evidence": {
+            "eventDate": "2004-01-04",
+            "facilityLabel": "한울5호기",
+            "kind": "OPIS_LIST_ROW",
+            "title": "울진 5호기 주급수 출구밸브 비정상 닫힘에 의한 원자로 정지 (시운전)",
+            "url": "https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do"
+          }
+        }
+      ],
+      "commercialOperation": "2004-07-29",
+      "constructionStart": "1999-10-01",
+      "grossMWe": 1051,
+      "nameEn": "Hanul-5",
+      "nameKo": "한울5호기",
+      "netMWe": 998,
+      "operatingStatus": "운영",
+      "reactorType": "PWR",
+      "shutdownDate": null,
+      "siteId": "hanul",
+      "supplier": "CE",
+      "unitId": "hanul-5",
+      "unitNo": 5,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [
+        {
+          "aliasKo": "울진6호기",
+          "evidence": {
+            "eventDate": "2005-06-29",
+            "facilityLabel": "한울6호기",
+            "kind": "OPIS_LIST_ROW",
+            "title": "울진 6호기 발전소보호계통 시험 중 인적 실수로 인한 고-대수 출력 준위 원자로보호 신호에 의한 원자로정지",
+            "url": "https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do"
+          }
+        }
+      ],
+      "commercialOperation": "2005-04-22",
+      "constructionStart": "2000-09-29",
+      "grossMWe": 1051,
+      "nameEn": "Hanul-6",
+      "nameKo": "한울6호기",
+      "netMWe": 997,
+      "operatingStatus": "운영",
+      "reactorType": "PWR",
+      "shutdownDate": null,
+      "siteId": "hanul",
+      "supplier": "DOOSAN",
+      "unitId": "hanul-6",
+      "unitNo": 6,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [],
+      "commercialOperation": "2022-12-07",
+      "constructionStart": "2012-07-10",
+      "grossMWe": 1400,
+      "nameEn": "Shin-Hanul-1",
+      "nameKo": "신한울1호기",
+      "netMWe": 1340,
+      "operatingStatus": "운영",
+      "reactorType": "PWR",
+      "shutdownDate": null,
+      "siteId": "shin-hanul",
+      "supplier": "DOOSAN",
+      "unitId": "shin-hanul-1",
+      "unitNo": 1,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [],
+      "commercialOperation": "2024-04-05",
+      "constructionStart": "2013-06-19",
+      "grossMWe": 1455,
+      "nameEn": "Shin-Hanul-2",
+      "nameKo": "신한울2호기",
+      "netMWe": 1400,
+      "operatingStatus": "운영",
+      "reactorType": "PWR",
+      "shutdownDate": null,
+      "siteId": "shin-hanul",
+      "supplier": "DOOSAN",
+      "unitId": "shin-hanul-2",
+      "unitNo": 2,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [],
+      "commercialOperation": null,
+      "constructionStart": "2024-09-13",
+      "grossMWe": 1400,
+      "nameEn": "Shin-Hanul-3",
+      "nameKo": "신한울3호기",
+      "netMWe": null,
+      "operatingStatus": "건설",
+      "reactorType": "PWR",
+      "shutdownDate": null,
+      "siteId": "shin-hanul",
+      "supplier": null,
+      "unitId": "shin-hanul-3",
+      "unitNo": 3,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [],
+      "commercialOperation": null,
+      "constructionStart": "2024-09-13",
+      "grossMWe": 1400,
+      "nameEn": "Shin-Hanul-4",
+      "nameKo": "신한울4호기",
+      "netMWe": null,
+      "operatingStatus": "건설",
+      "reactorType": "PWR",
+      "shutdownDate": null,
+      "siteId": "shin-hanul",
+      "supplier": null,
+      "unitId": "shin-hanul-4",
+      "unitNo": 4,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [],
+      "commercialOperation": "1983-04-22",
+      "constructionStart": "1977-10-30",
+      "grossMWe": 685,
+      "nameEn": "Wolsong-1",
+      "nameKo": "월성1호기",
+      "netMWe": 657,
+      "operatingStatus": "정지",
+      "reactorType": "PHWR",
+      "shutdownDate": "2019-12-24",
+      "siteId": "wolsong",
+      "supplier": "AECL",
+      "unitId": "wolsong-1",
+      "unitNo": 1,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [],
+      "commercialOperation": "1997-07-01",
+      "constructionStart": "1992-06-22",
+      "grossMWe": 675,
+      "nameEn": "Wolsong-2",
+      "nameKo": "월성2호기",
+      "netMWe": 650,
+      "operatingStatus": "운영",
+      "reactorType": "PHWR",
+      "shutdownDate": null,
+      "siteId": "wolsong",
+      "supplier": "AECL;KHIC;KAERI",
+      "unitId": "wolsong-2",
+      "unitNo": 2,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [],
+      "commercialOperation": "1998-07-01",
+      "constructionStart": "1994-03-17",
+      "grossMWe": 688,
+      "nameEn": "Wolsong-3",
+      "nameKo": "월성3호기",
+      "netMWe": 665,
+      "operatingStatus": "운영",
+      "reactorType": "PHWR",
+      "shutdownDate": null,
+      "siteId": "wolsong",
+      "supplier": "AECL;Hanjung",
+      "unitId": "wolsong-3",
+      "unitNo": 3,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [],
+      "commercialOperation": "1999-10-01",
+      "constructionStart": "1994-07-22",
+      "grossMWe": 691,
+      "nameEn": "Wolsong-4",
+      "nameKo": "월성4호기",
+      "netMWe": 669,
+      "operatingStatus": "운영",
+      "reactorType": "PHWR",
+      "shutdownDate": null,
+      "siteId": "wolsong",
+      "supplier": "AECL;Hanjung",
+      "unitId": "wolsong-4",
+      "unitNo": 4,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [],
+      "commercialOperation": "2012-07-31",
+      "constructionStart": "2007-11-20",
+      "grossMWe": 1045,
+      "nameEn": "Shin-Wolsong-1",
+      "nameKo": "신월성1호기",
+      "netMWe": 1000,
+      "operatingStatus": "운영",
+      "reactorType": "PWR",
+      "shutdownDate": null,
+      "siteId": "shin-wolsong",
+      "supplier": "DOOSAN",
+      "unitId": "shin-wolsong-1",
+      "unitNo": 1,
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "aliases": [],
+      "commercialOperation": "2015-07-24",
+      "constructionStart": "2008-09-23",
+      "grossMWe": 1000,
+      "nameEn": "Shin-Wolsong-2",
+      "nameKo": "신월성2호기",
+      "netMWe": 960,
+      "operatingStatus": "운영",
+      "reactorType": "PWR",
+      "shutdownDate": null,
+      "siteId": "shin-wolsong",
+      "supplier": "DOOSAN",
+      "unitId": "shin-wolsong-2",
+      "unitNo": 2,
+      "verifiedAt": "2026-12-16"
+    }
+  ]
+}
