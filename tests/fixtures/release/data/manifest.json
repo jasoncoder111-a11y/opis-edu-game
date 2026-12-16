@@ -1,0 +1,68 @@
+{
+  "builtAt": "2099-01-12T10:00+09:00",
+  "contentVersion": "2026.12.16-1",
+  "counts": {
+    "glossary": 2,
+    "incidents": 4,
+    "lessons": 1,
+    "scenarios": 1
+  },
+  "excludedIncidentIds": [
+    "INC-20990202-1000-fixture-2"
+  ],
+  "files": [
+    {
+      "bytes": 329,
+      "path": "courses.json",
+      "sha256": "371444b86898bee6c7d69abca42f113e7b6d840aea66bc1dad82d9182888205b"
+    },
+    {
+      "bytes": 585,
+      "path": "glossary.json",
+      "sha256": "d468c4f97f3b4ac65456631ed4998b974cfea83c2513897a666ddacf0e705381"
+    },
+    {
+      "bytes": 3731,
+      "path": "incidents.json",
+      "sha256": "16a6b88e69a43dc19dd623d097c43741b5c406611d678a39a90464c77131b97c"
+    },
+    {
+      "bytes": 642,
+      "path": "lessons.json",
+      "sha256": "9deba014028c917003b53348d152620d98d92485bef8771ad5028a0749239e27"
+    },
+    {
+      "bytes": 1306,
+      "path": "plants.json",
+      "sha256": "f42de514ca734ae1d49f02f6dd4fabf43ef86ee95efa455ef42efb8458c588a0"
+    },
+    {
+      "bytes": 14205,
+      "path": "principles.json",
+      "sha256": "04f65b03343e3f6ffa61e56f9b5d8d97a89f9f36272557ea3b35ff8bf8471ffb"
+    },
+    {
+      "bytes": 4775,
+      "path": "scenarios/SCN-20990101-0900-fixture-1.json",
+      "sha256": "463a014ae61b76f17a975539b8d7d0b24ae567e21c54e2bf3a943970ca23a39b"
+    },
+    {
+      "bytes": 439,
+      "path": "scenarios/index.json",
+      "sha256": "a1bffffc298bd30f10654ecefb7a9e88f0779d962575f92387928b47dbbfeb84"
+    }
+  ],
+  "masterSetId": "opis_30yrs_list.csv",
+  "schemaVersion": 1,
+  "sourceSnapshotDate": "2026-12-16",
+  "sources": [
+    {
+      "label": "KINS OPIS 사건·고장 현황",
+      "url": "https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do"
+    },
+    {
+      "label": "KINS OPIS 원전운전현황",
+      "url": "https://opis.kins.re.kr/operation/SearchNationNuclearOperationPresent.do"
+    }
+  ]
+}

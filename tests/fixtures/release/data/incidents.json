@@ -1,0 +1,111 @@
+{
+  "contentVersion": "2026.12.16-1",
+  "incidents": [
+    {
+      "causeCategory": "MECHANICAL",
+      "eventDateTime": "2099-01-01T09:00+09:00",
+      "facilityLabel": "가상1호기",
+      "generatorOutputMWe": 1000,
+      "grade": "0",
+      "hasSourceDocument": true,
+      "incidentId": "INC-20990101-0900-fixture-1",
+      "isMultiUnit": false,
+      "plantStateAtEvent": "가동",
+      "reactorPowerPct": 83.2,
+      "scenarioId": "SCN-20990101-0900-fixture-1",
+      "sourceDocumentFormat": "pdf",
+      "sourceRef": {
+        "eventDate": "2099-01-01",
+        "facilityLabel": "가상1호기",
+        "listUrl": "https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do",
+        "title": "[테스트용 가상 사건] 가상 급수펌프 정지에 따른 원자로 정지"
+      },
+      "status": "CONFIRMED",
+      "systemSide": "2차",
+      "title": "[테스트용 가상 사건] 가상 급수펌프 정지에 따른 원자로 정지",
+      "tripType": "AUTO",
+      "unitIds": [
+        "fixture-1"
+      ]
+    },
+    {
+      "causeCategory": "UNDER_INVESTIGATION",
+      "eventDateTime": "2099-03-03T11:00+09:00",
+      "facilityLabel": "가상1호기",
+      "generatorOutputMWe": 1000,
+      "grade": "PENDING",
+      "hasSourceDocument": true,
+      "incidentId": "INC-20990303-1100-fixture-1",
+      "isMultiUnit": false,
+      "plantStateAtEvent": "가동",
+      "reactorPowerPct": 100,
+      "sourceDocumentFormat": "pdf",
+      "sourceRef": {
+        "eventDate": "2099-03-03",
+        "facilityLabel": "가상1호기",
+        "listUrl": "https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do",
+        "title": "(조사중) [테스트용 가상 사건] 가상 조사중 사건"
+      },
+      "status": "UNDER_INVESTIGATION",
+      "systemSide": "2차",
+      "title": "[테스트용 가상 사건] 가상 조사중 사건",
+      "tripType": "AUTO",
+      "unitIds": [
+        "fixture-1"
+      ]
+    },
+    {
+      "causeCategory": "MECHANICAL",
+      "eventDateTime": "2099-04-04T12:00+09:00",
+      "facilityLabel": "가상2호기",
+      "generatorOutputMWe": 1000,
+      "grade": "0",
+      "hasSourceDocument": false,
+      "incidentId": "INC-20990404-1200-fixture-2",
+      "isMultiUnit": false,
+      "plantStateAtEvent": "가동",
+      "reactorPowerPct": 100,
+      "sourceDocumentFormat": null,
+      "sourceRef": {
+        "eventDate": "2099-04-04",
+        "facilityLabel": "가상2호기",
+        "listUrl": "https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do",
+        "title": "[테스트용 가상 사건] 가상 원문 없는 사건"
+      },
+      "status": "CONFIRMED",
+      "systemSide": "2차",
+      "title": "[테스트용 가상 사건] 가상 원문 없는 사건",
+      "tripType": "AUTO",
+      "unitIds": [
+        "fixture-2"
+      ]
+    },
+    {
+      "causeCategory": "MECHANICAL",
+      "eventDateTime": "2099-05-05T13:00+09:00",
+      "facilityLabel": "가상1호기",
+      "generatorOutputMWe": 1000,
+      "grade": "0",
+      "hasSourceDocument": true,
+      "incidentId": "INC-20990505-1300-fixture-1",
+      "isMultiUnit": false,
+      "plantStateAtEvent": "가동",
+      "reactorPowerPct": 100,
+      "sourceDocumentFormat": "pdf",
+      "sourceRef": {
+        "eventDate": "2099-05-05",
+        "facilityLabel": "가상1호기",
+        "listUrl": "https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do",
+        "title": "[테스트용 가상 사건] 가상 스캔본 사건"
+      },
+      "status": "CONFIRMED",
+      "systemSide": "2차",
+      "title": "[테스트용 가상 사건] 가상 스캔본 사건",
+      "tripType": "AUTO",
+      "unitIds": [
+        "fixture-1"
+      ]
+    }
+  ],
+  "schemaVersion": 1
+}

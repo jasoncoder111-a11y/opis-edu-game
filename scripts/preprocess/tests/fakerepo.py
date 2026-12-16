@@ -141,3 +141,53 @@ def write_scenario_inputs(root, scenario_text: str | None = None) -> Paths:
     p.glossary_yaml.write_text(yaml.safe_dump(GLOSSARY, allow_unicode=True, sort_keys=False), encoding="utf-8")
     p.courses_yaml.write_text(yaml.safe_dump(COURSES, allow_unicode=True, sort_keys=False), encoding="utf-8")
     return p
+
+
+# ---- 검수 기록(작업 13) ----
+
+AUTHOR = "claude-code"
+CROSS_REVIEWER = "planning-assistant"
+OWNER_REVIEWER = "owner"
+
+
+def rec(rid, target_type, target_id, content_hash, role, decision="APPROVED", reviewer=None, at="2099-01-11",
+        gate=None, note="가상 검수 기록", **extra):
+    reviewer = reviewer or {"AUTHOR_SELF_CHECK": AUTHOR, "CROSS_CHECK_APPROVER": CROSS_REVIEWER, "OWNER_FINAL": OWNER_REVIEWER}[role]
+    gate = gate or {"SCENARIO": "G2_SCENARIO", "DATASET_RELEASE": "G3_RELEASE"}.get(target_type, "G1_SOURCE")
+    r = {"reviewId": rid, "targetType": target_type, "targetId": target_id, "gate": gate, "reviewerRole": role,
+         "reviewer": reviewer, "decision": decision, "note": note, "reviewedAt": at, "contentHash": content_hash}
+    r.update(extra)
+    return r
+
+
+def approvals(paths: Paths) -> list[dict]:
+    """가상 시나리오·용어·코스의 자체점검 + 교차검증 승인 기록(현재 내용 기준 contentHash)."""
+    from scripts.preprocess.release import item_hash
+    from scripts.preprocess.verify import content_hash
+
+    h = content_hash(paths.scenarios_dir / f"{SCN_ID}.yaml")
+    out = [
+        rec("REV-SCN-1", "SCENARIO", SCN_ID, h, "AUTHOR_SELF_CHECK", at="2099-01-10",
+            selfCheckReportRef=f"scripts/preprocess/.cache/reports/{SCN_ID}.verify.json"),
+        rec("REV-SCN-2", "SCENARIO", SCN_ID, h, "CROSS_CHECK_APPROVER", at="2099-01-11"),
+    ]
+    for n, term in enumerate(GLOSSARY["terms"], 1):
+        out += [rec(f"REV-TERM-{n}-1", "GLOSSARY_TERM", term["id"], item_hash(term), "AUTHOR_SELF_CHECK", at="2099-01-10"),
+                rec(f"REV-TERM-{n}-2", "GLOSSARY_TERM", term["id"], item_hash(term), "CROSS_CHECK_APPROVER")]
+    for n, course in enumerate(COURSES["courses"], 1):
+        out += [rec(f"REV-CRS-{n}-1", "COURSE", course["id"], item_hash(course), "AUTHOR_SELF_CHECK", at="2099-01-10"),
+                rec(f"REV-CRS-{n}-2", "COURSE", course["id"], item_hash(course), "CROSS_CHECK_APPROVER")]
+    return out
+
+
+def write_reviews(paths: Paths, records: list[dict], name: str = "fixture") -> None:
+    paths.reviews_dir.mkdir(parents=True, exist_ok=True)
+    (paths.reviews_dir / f"{name}.review.yaml").write_text(
+        yaml.safe_dump({"records": records}, allow_unicode=True, sort_keys=False), encoding="utf-8")
+
+
+def g3_record(candidate_hash: str, at: str = "2099-01-12T10:00+09:00", **kw) -> dict:
+    from scripts.preprocess.paths import CONTENT_VERSION
+
+    return rec("REV-REL-1", "DATASET_RELEASE", CONTENT_VERSION, candidate_hash, "CROSS_CHECK_APPROVER", at=at,
+               note="가상 릴리스 리포트 확인", **kw)

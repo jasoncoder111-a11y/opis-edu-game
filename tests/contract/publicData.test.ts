@@ -24,8 +24,8 @@ const EXPECTED: Record<string, string> = {
 
 /** 아직 생성 작업이 끝나지 않은 파일(docs/5-plan.md 작업 번호) */
 const NOT_YET_BUILT: Record<string, string> = {
-  "data/manifest.json": "작업 13(CP-09 릴리스 빌드)",
-  "data/incidents.json": "작업 13(CP-09 릴리스 빌드 — 사망사고 제외 작업 11 반영 뒤). 초안은 scripts/preprocess/.cache/incidents.draft.json",
+  "data/manifest.json": "릴리스 빌드(npm run data:release, 작업 13)가 G3_RELEASE 기록을 기다리는 중",
+  "data/incidents.json": "릴리스 빌드(npm run data:release, 작업 13)가 G3_RELEASE 기록을 기다리는 중. 초안은 scripts/preprocess/.cache/incidents.draft.json",
   "data/scenarios/index.json": "작업 13·18(첫 릴리스)",
   "data/lessons.json": "작업 13·18(첫 릴리스)",
   "data/glossary.json": "작업 13·18(첫 릴리스)",

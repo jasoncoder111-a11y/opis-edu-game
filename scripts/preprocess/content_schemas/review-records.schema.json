@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "content/reviews/*.review.yaml — 검수 기록 (ENT-13 ReviewRecord)",
+  "description": "docs/3-architecture.md 4.3절, 도메인 BR-40·ST-01~ST-09·VO-09·VO-15·VO-20. contentHash 는 검수한 내용의 sha256 이고 내용이 바뀌면 승인이 무효가 된다(ST-08). 반려·수정 요청은 note 필수(ST-04·ST-05).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["records"],
+  "properties": {
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["reviewId", "targetType", "targetId", "gate", "reviewerRole", "reviewer", "decision", "note", "reviewedAt", "contentHash"],
+        "properties": {
+          "reviewId": { "type": "string", "pattern": "^REV-[A-Za-z0-9-]+$" },
+          "targetType": { "type": "string", "enum": ["SCENARIO", "GLOSSARY_TERM", "COURSE", "DATASET_RELEASE"] },
+          "targetId": { "type": "string", "minLength": 1 },
+          "gate": { "type": "string", "enum": ["G1_SOURCE", "G2_SCENARIO", "G3_RELEASE"] },
+          "reviewerRole": { "type": "string", "enum": ["AUTHOR_SELF_CHECK", "CROSS_CHECK_APPROVER", "OWNER_FINAL"] },
+          "reviewer": { "type": "string", "minLength": 1 },
+          "decision": { "type": "string", "enum": ["APPROVED", "REJECTED", "CHANGES_REQUESTED"] },
+          "note": { "type": "string" },
+          "reviewedAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}\\+09:00)?$" },
+          "selfCheckReportRef": { "type": "string", "pattern": "^scripts/preprocess/\\.cache/reports/.+\\.verify\\.json$" },
+          "contentHash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    }
+  }
+}

@@ -28,6 +28,7 @@ import type {
   ManifestCounts,
   ManifestFileEntry,
   ManifestSource,
+  PrecursorBlock,
   PlantAlias,
   PlantsFile,
   PlantsSource,
@@ -120,7 +121,7 @@ export const FIELD_SPECS: FieldSpecEntry[] = [
   // scenario
   spec<Scenario>("scenario", "", "Scenario", {
     schemaVersion: R, contentVersion: R, scenarioId: R, incidentId: R, titleKo: R, difficulty: R, role: R, briefing: R,
-    timeline: R, decisionPoints: R, breakpoint: R, reveal: R, links: R, lessonIds: R, reviewSummary: R,
+    timeline: R, decisionPoints: R, breakpoint: R, reveal: R, links: R, lessonIds: R, reviewSummary: R, precursorBlocks: O,
   }),
   spec<Evidence>("scenario", "/definitions/evidence", "Evidence", evidenceFields),
   spec<Fact>("scenario", "/definitions/fact", "Fact", factFields),
@@ -151,6 +152,9 @@ export const FIELD_SPECS: FieldSpecEntry[] = [
     principleCode: R, attributeCode: R, rationaleKo: R, evidence: R,
   }),
   spec<ReviewSummary>("scenario", "/properties/reviewSummary", "ReviewSummary", { selfCheckedAt: R, crossCheckedAt: R }),
+  spec<PrecursorBlock>("scenario", "/properties/precursorBlocks/items", "PrecursorBlock", {
+    blockId: R, textKo: R, evidence: R, requiredCode: R, hp: R,
+  }),
 
   // lessons
   spec<LessonsFile>("lessons", "", "LessonsFile", { schemaVersion: R, contentVersion: R, lessons: R }),

@@ -1,0 +1,20 @@
+{
+  "contentVersion": "2026.12.16-1",
+  "scenarios": [
+    {
+      "courseIds": [
+        "CRS-01"
+      ],
+      "difficulty": 1,
+      "estMinutes": 5,
+      "incidentId": "INC-20990101-0900-fixture-1",
+      "principleCodes": [
+        "WP"
+      ],
+      "role": "operator",
+      "scenarioId": "SCN-20990101-0900-fixture-1",
+      "titleKo": "[테스트용 가상 사건] 가상 급수펌프 경보"
+    }
+  ],
+  "schemaVersion": 1
+}

@@ -1,0 +1,164 @@
+{
+  "breakpoint": {
+    "evidence": [
+      {
+        "page": 2,
+        "quote": "점검 절차서의 확인 단계를 생략하고 운전을 계속하였다"
+      }
+    ],
+    "explanationKo": "확인 단계를 생략한 것이 흐름을 바꾼 지점이다.",
+    "validAttributeCodes": [
+      "WP4"
+    ],
+    "validCardIds": [
+      "SCN-20990101-0900-fixture-1-T2"
+    ],
+    "validPrincipleCodes": [
+      "WP"
+    ]
+  },
+  "briefing": {
+    "eventDateTime": "2099-01-01T09:00+09:00",
+    "facilityLabel": "가상1호기",
+    "plantStateAtEvent": "가동",
+    "reactorPowerPct": 83.2,
+    "systemSide": "2차",
+    "unitIds": [
+      "fixture-1"
+    ]
+  },
+  "contentVersion": "2026.12.16-1",
+  "decisionPoints": [
+    {
+      "choices": [
+        {
+          "attributeEffects": [
+            {
+              "attributeCode": "WP4",
+              "delta": 2
+            }
+          ],
+          "choiceId": "SCN-20990101-0900-fixture-1-DP1-C1",
+          "feedbackKo": "절차서를 따르면 이상 징후를 놓치지 않는다.",
+          "isFictional": true,
+          "practiceTags": [
+            "PROCEDURE_USE"
+          ],
+          "textKo": "절차서에 따라 점검을 요청한다."
+        },
+        {
+          "attributeEffects": [
+            {
+              "attributeCode": "WP4",
+              "delta": -1
+            }
+          ],
+          "choiceId": "SCN-20990101-0900-fixture-1-DP1-C2",
+          "feedbackKo": "실제 기록에서는 이 선택 뒤 급수 유량이 줄었다.",
+          "isFictional": false,
+          "practiceTags": [],
+          "textKo": "확인 단계를 생략하고 운전을 계속한다."
+        }
+      ],
+      "contextFacts": [
+        {
+          "evidence": {
+            "page": 2,
+            "quote": "가상 급수펌프 A의 진동 경보를 확인하였으나"
+          },
+          "textKo": "경보는 가상 급수펌프 A에서 났다."
+        }
+      ],
+      "decisionPointId": "SCN-20990101-0900-fixture-1-DP1",
+      "promptKo": "진동 경보를 확인했다. 어떻게 할까?"
+    }
+  ],
+  "difficulty": 1,
+  "incidentId": "INC-20990101-0900-fixture-1",
+  "lessonIds": [
+    "LSN-20990101-0900-fixture-1-1"
+  ],
+  "links": [
+    {
+      "attributeCode": "WP4",
+      "evidence": {
+        "page": 2,
+        "quote": "점검 절차서의 확인 단계를 생략하고 운전을 계속하였다"
+      },
+      "principleCode": "WP",
+      "rationaleKo": "절차서의 확인 단계를 생략했다."
+    }
+  ],
+  "precursorBlocks": [
+    {
+      "blockId": "SCN-20990101-0900-fixture-1-B1",
+      "evidence": {
+        "page": 2,
+        "quote": "점검 절차서의 확인 단계를 생략하고 운전을 계속하였다"
+      },
+      "hp": 2,
+      "requiredCode": "WP4",
+      "textKo": "운전원은 진동 경보를 확인했지만 점검 절차서의 확인 단계를 생략했다."
+    },
+    {
+      "blockId": "SCN-20990101-0900-fixture-1-B2",
+      "evidence": {
+        "page": 2,
+        "quote": "급수 유량이 감소하여 원자로가 자동 정지하였다"
+      },
+      "hp": 1,
+      "requiredCode": "QA",
+      "textKo": "급수 유량이 줄어 원자로가 자동 정지했다."
+    }
+  ],
+  "reveal": {
+    "causeCategory": "MECHANICAL",
+    "grade": "0",
+    "sourceRef": {
+      "eventDate": "2099-01-01",
+      "facilityLabel": "가상1호기",
+      "listUrl": "https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do",
+      "title": "[테스트용 가상 사건] 가상 급수펌프 정지에 따른 원자로 정지"
+    },
+    "summaryKo": [
+      {
+        "evidence": {
+          "page": 2,
+          "quote": "급수 유량이 감소하여 원자로가 자동 정지하였다"
+        },
+        "textKo": "급수 유량이 감소해 원자로가 자동 정지했다."
+      }
+    ],
+    "tripType": "AUTO"
+  },
+  "reviewSummary": {
+    "crossCheckedAt": "2099-01-11",
+    "selfCheckedAt": "2099-01-10"
+  },
+  "role": "operator",
+  "scenarioId": "SCN-20990101-0900-fixture-1",
+  "schemaVersion": 1,
+  "timeline": [
+    {
+      "cardId": "SCN-20990101-0900-fixture-1-T1",
+      "evidence": {
+        "page": 2,
+        "quote": "가상 급수펌프 A의 진동 경보를 확인하였으나"
+      },
+      "glossaryIds": [],
+      "textKo": "가상 급수펌프 A의 진동 경보가 났다."
+    },
+    {
+      "cardId": "SCN-20990101-0900-fixture-1-T2",
+      "evidence": {
+        "page": 2,
+        "quote": "점검 절차서의 확인 단계를 생략하고 운전을 계속하였다"
+      },
+      "glossaryIds": [
+        "TERM-FIXTURE-1"
+      ],
+      "textKo": "점검 절차서의 확인 단계를 생략하고 운전을 계속했다."
+    }
+  ],
+  "titleKo": "[테스트용 가상 사건] 가상 급수펌프 경보"
+}

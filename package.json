@@ -18,6 +18,7 @@
     "check:dist": "tsx scripts/check-dist-secrets.ts dist",
     "data:build": "python3 -m scripts.preprocess.cli build",
     "data:verify": "python3 -m scripts.preprocess.cli verify",
+    "data:release": "python3 -m scripts.preprocess.cli release",
     "audio:build": "node -e \"console.log('audio:build — 작업 38에서 구현(python3 -m scripts.audio.cli build)')\"",
     "clean": "rm -rf dist"
   },

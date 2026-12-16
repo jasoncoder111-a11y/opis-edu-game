@@ -3,6 +3,7 @@
     python3 -m scripts.preprocess.cli build                 # npm run data:build (CP-01~CP-04)
     python3 -m scripts.preprocess.cli extract               # CP-05 쪽별 텍스트 추출(보고서 링크 필요)
     python3 -m scripts.preprocess.cli verify [scenarioId]   # npm run data:verify -- <scenarioId> (CP-07)
+    python3 -m scripts.preprocess.cli release               # npm run data:release (CP-08 검수 게이트 + CP-09 릴리스)
 
 앱 빌드(npm run build)·실행(npm start)은 이 모듈을 부르지 않는다. AI Studio·Cloud Run 에는 Python 이 없을 수 있다.
 """
@@ -183,6 +184,48 @@ def cmd_extract(paths: Paths, args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def cmd_release(paths: Paths, args: argparse.Namespace) -> int:
+    """CP-08 검수 게이트 + CP-09 릴리스 빌드. 승인 항목만 public/data 에 쓴다."""
+    from scripts.preprocess import exclusions as exm
+    from scripts.preprocess import release as rl
+    from scripts.preprocess import review as rv
+    from scripts.preprocess import schemas
+    from scripts.preprocess.pipeline import PipelineError
+
+    require_inputs(paths, build_inputs(paths))
+    out_dir = args.out.resolve() if args.out else None
+    try:
+        report = rl.run_release(paths, out_dir)
+    except rl.ReleaseError as exc:
+        _print_release(report=exc.report)
+        print(f"release 실패 — public/data 는 바꾸지 않았습니다\n{exc}", file=sys.stderr)
+        return EXIT_FAILED
+    except (PipelineError, exm.ExclusionError, rv.ReviewError, schemas.SchemaValidationError) as exc:
+        print(f"release 실패\n{exc}", file=sys.stderr)
+        return EXIT_FAILED
+    _print_release(report)
+    try:
+        target = paths.rel(out_dir or paths.public_data)
+    except ValueError:  # 저장소 밖 폴더 — 절대경로는 출력에 남기지 않는다(BR-32)
+        target = (out_dir or paths.public_data).name
+    print(f"CP-09 릴리스: {report['contentVersion']} (G3_RELEASE {report['g3Release']['reviewId']}) → {target}/")
+    return EXIT_OK
+
+
+def _print_release(report: dict | None) -> None:
+    if not report:
+        return
+    c = report["counts"]
+    print(f"CP-08 검수 게이트: 시나리오 {c['scenarios']}/{len(report['scenarios'])}, 교훈 {c['lessons']}, "
+          f"용어 {c['glossary']}/{len(report['glossary'])}, 사건 {c['incidents']}건(제외 {len(report['excludedIncidentIds'])}건)")
+    for kind in ("scenarios", "glossary", "courses"):
+        for e in report[kind]:
+            if not e["included"]:
+                key = e.get("scenarioId") or e.get("id")
+                print(f"  제외됨 {key}: {'; '.join(e['reasons'])}")
+    print(f"  후보 해시(G3_RELEASE contentHash): {report['candidateHash']}")
+
+
 def cmd_inventory(paths: Paths, args: argparse.Namespace) -> int:
     from scripts.preprocess import inventory as inv
     from scripts.preprocess.jsonio import write_json
@@ -270,6 +313,8 @@ def make_parser() -> argparse.ArgumentParser:
     ext.add_argument("--jobs", type=int, default=4, help="동시에 처리할 파일 수")
     ver = sub.add_parser("verify", help="시나리오 근거 검증(CP-07, 작업 12)")
     ver.add_argument("scenario_ids", nargs="*", metavar="scenarioId", help="검증할 시나리오 ID(없으면 전체)")
+    rel = sub.add_parser("release", help="검수 게이트와 릴리스 빌드(CP-08·CP-09, 작업 13): 승인 항목만 public/data 에")
+    rel.add_argument("--out", type=Path, default=None, help="출력 폴더(기본: public/data)")
     sub.add_parser("inventory", help="CSV ↔ 보고서 파일 인벤토리와 SHA256SUMS 만들기(작업 6)")
     ck = sub.add_parser("checksums", help="data-src/opis/SHA256SUMS 검증")
     ck.add_argument("--verify", action="store_true", default=True, help="검증(기본 동작)")
@@ -279,6 +324,7 @@ def make_parser() -> argparse.ArgumentParser:
 COMMANDS = {
     "build": cmd_build,
     "extract": cmd_extract,
+    "release": cmd_release,
     "verify": cmd_verify,
     "inventory": cmd_inventory,
     "checksums": cmd_checksums,

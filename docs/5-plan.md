@@ -187,7 +187,7 @@
 - [x] `content/exclusions.yaml`에 4건(2014-01-06, 2014-09-27, 2017-08-31, 2007-03-31)이 사유 `FATALITY`와 근거로 기록돼 있다
 - [x] 2007-05-07, 2019-03-08, 2016-07-25(부상만 — 사용자 확인(2026-12-16), 보고서 PDF 없음)는 제외되지 않는다(테스트). 2016-07-25는 원문이 없어 시나리오 대상이 아님을 함께 확인한다(`BR-37`)
 - [x] 원문 전체 키워드 검색 리포트가 있고, 새 후보가 나오면 **결정 전까지 빌드가 실패**하며 사용자 확인 목록으로 보고한다
-- [ ] 제외 사건이 `manifest.json`의 `excludedIncidentIds` 외 어떤 출력에도 없다(전체 출력 검색 테스트)
+- [x] 제외 사건이 `manifest.json`의 `excludedIncidentIds` 외 어떤 출력에도 없다(전체 출력 검색 테스트)
 - [ ] [교차검증] 키워드 검색 결과와 제외 목록을 기획 어시스턴트가 확인했다
 - [x] pytest 90% 이상
 
@@ -211,13 +211,13 @@
 - **설명**: `content/reviews/*.review.yaml`을 읽어 승인 여부를 판정하고, 승인 항목만으로 `public/data/` 9개 파일을 만든다. `content/glossary.yaml`·`content/courses.yaml` 형식도 정한다.
 
 **완료 조건**
-- [ ] `AUTHOR_SELF_CHECK` 통과 + `CROSS_CHECK_APPROVER` `APPROVED` + contentHash 일치일 때만 릴리스에 포함된다. 승인 뒤 YAML이 바뀌면 제외된다(테스트)
-- [ ] 이견 기록(`CHANGES_REQUESTED`/`REJECTED`)이 있으면 `OWNER_FINAL` 결정 전까지 제외된다
-- [ ] 릴리스에 `G3_RELEASE` 기록이 필요하며, 기본값으로 기획 어시스턴트(`CROSS_CHECK_APPROVER`)가 릴리스 리포트를 확인해 남긴다 [기본값 적용, 변경 가능]
-- [ ] `manifest.json`에 contentVersion, builtAt, sourceSnapshotDate, masterSetId, 건수, 파일별 sha256·크기, 제외 ID, 출처가 들어간다
-- [ ] 4.2절 크기 예산을 넘으면 빌드가 실패한다
-- [ ] 가상 픽스처 1개로 전체 빌드가 끝까지 돌고 계약 테스트(`tests/contract`)가 통과한다. 픽스처는 `public/data`에 들어가지 않는다
-- [ ] pytest 90% 이상
+- [x] `AUTHOR_SELF_CHECK` 통과 + `CROSS_CHECK_APPROVER` `APPROVED` + contentHash 일치일 때만 릴리스에 포함된다. 승인 뒤 YAML이 바뀌면 제외된다(테스트)
+- [x] 이견 기록(`CHANGES_REQUESTED`/`REJECTED`)이 있으면 `OWNER_FINAL` 결정 전까지 제외된다
+- [x] 릴리스에 `G3_RELEASE` 기록이 필요하며, 기본값으로 기획 어시스턴트(`CROSS_CHECK_APPROVER`)가 릴리스 리포트를 확인해 남긴다 [기본값 적용, 변경 가능]
+- [x] `manifest.json`에 contentVersion, builtAt, sourceSnapshotDate, masterSetId, 건수, 파일별 sha256·크기, 제외 ID, 출처가 들어간다
+- [x] 4.2절 크기 예산을 넘으면 빌드가 실패한다
+- [x] 가상 픽스처 1개로 전체 빌드가 끝까지 돌고 계약 테스트(`tests/contract`)가 통과한다. 픽스처는 `public/data`에 들어가지 않는다
+- [x] pytest 90% 이상
 
 ### 작업 14. Gemini 초안 도구 (선택)
 - **레이어**: 데이터 전처리

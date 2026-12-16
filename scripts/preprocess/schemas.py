@@ -30,7 +30,7 @@ SCHEMA_NAMES = (
 
 # 사람이 쓰는 콘텐츠 소스(YAML)의 형식. Python 전처리만 읽으므로 shared/schemas(앱 계약) 밖,
 # scripts/preprocess/content_schemas/ 에 둔다(작업 11~13).
-CONTENT_SCHEMA_NAMES = ("exclusions", "scenario-source")
+CONTENT_SCHEMA_NAMES = ("exclusions", "scenario-source", "review-records", "glossary-source", "courses-source")
 CONTENT_SCHEMA_DIR = Path(__file__).resolve().parent / "content_schemas"
 
 
