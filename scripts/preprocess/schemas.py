@@ -6,6 +6,7 @@ Vitest 계약 테스트(tests/contract/)는 같은 스키마 파일을 ajv 로 �
 from __future__ import annotations
 
 import json
+from pathlib import Path
 from functools import lru_cache
 from typing import Any
 
@@ -27,15 +28,24 @@ SCHEMA_NAMES = (
 )
 
 
+# 사람이 쓰는 콘텐츠 소스(YAML)의 형식. Python 전처리만 읽으므로 shared/schemas(앱 계약) 밖,
+# scripts/preprocess/content_schemas/ 에 둔다(작업 11~13).
+CONTENT_SCHEMA_NAMES = ("exclusions",)
+CONTENT_SCHEMA_DIR = Path(__file__).resolve().parent / "content_schemas"
+
+
 class SchemaValidationError(ValueError):
     """스키마 검증 실패. 메시지에 스키마 이름과 위치별 오류를 담는다."""
 
 
 @lru_cache(maxsize=None)
 def load_schema(name: str) -> dict[str, Any]:
-    if name not in SCHEMA_NAMES:
+    if name in SCHEMA_NAMES:
+        path = Paths.default().schemas_dir / f"{name}.schema.json"
+    elif name in CONTENT_SCHEMA_NAMES:
+        path = CONTENT_SCHEMA_DIR / f"{name}.schema.json"
+    else:
         raise KeyError(f"알 수 없는 스키마: {name}")
-    path = Paths.default().schemas_dir / f"{name}.schema.json"
     return json.loads(path.read_text(encoding="utf-8"))
 
 

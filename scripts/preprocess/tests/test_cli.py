@@ -68,7 +68,7 @@ def test_build_with_input_succeeds(tmp_path, capsys):
     from scripts.preprocess.opiscsv import EXPECTED_HEADER
     from scripts.preprocess.plants import PLANTS_HEADER, write_plants_csv
 
-    from .conftest import copy_principle_inputs, write_csv
+    from .conftest import copy_principle_inputs, write_csv, write_empty_exclusions
 
     p = Paths(tmp_path)
     write_csv(p.incidents_csv, [], header=EXPECTED_HEADER)
@@ -76,4 +76,5 @@ def test_build_with_input_succeeds(tmp_path, capsys):
     p.aliases_yaml.parent.mkdir(parents=True)
     p.aliases_yaml.write_text("aliases: []\n", encoding="utf-8")
     copy_principle_inputs(tmp_path)
+    write_empty_exclusions(tmp_path)
     assert cli.main(["--root", str(tmp_path), "build"]) == cli.EXIT_OK
