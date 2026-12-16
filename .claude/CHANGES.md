@@ -1,10 +1,10 @@
 # 참고 스크립트 → AI Studio Build 호환 설정 변경 내역
 
 작성: 2026-12-16 (KST)
-대상 저장소: https://github.com/jasoncoder111-a11y/opis-edu-game (공개, 현재 README.md만 있음)
+대상 저장소: https://github.com/jasoncoder111-a11y/opis-edu-game (공개)
 원본: 사용자가 전달한 참고 설정 묶음(당시 경로 `ref/.claude/agents/*`, `ref/.claude/skills/*`, `ref/.mcp.json` — 이 저장소에는 없음)
 
-이 설정은 아직 저장소에 올리지 않았다. 사용자가 검토하고 승인해야 반영한다.
+이 설정은 2026-12-16 커밋 `9dc8ffc`로 저장소에 반영됐다. 아래는 그때의 변경 이유 기록이며, 현재 규칙은 루트 `CLAUDE.md`가 정본이다.
 
 ## 1. 핵심 구조 결정
 

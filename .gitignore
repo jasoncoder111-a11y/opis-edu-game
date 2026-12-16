@@ -6,6 +6,11 @@ playwright-report/
 test-results/
 .DS_Store
 *.log
+*.tsbuildinfo
+.vite/
+
+# Claude Code 개인 설정(공개 저장소에 올리지 않는다)
+.claude/settings.local.json
 .env*
 !.env.example
 
@@ -25,7 +30,10 @@ scripts/preprocess/.cache/
 scripts/audio/.raw/
 scripts/audio/.work/
 
-# 원본 OPIS 자료(data-src/)는 공개 문서이므로 커밋한다 (결정됨 2026-12-16, 도메인 BR-41)
+# 정본 CSV(data-src/opis/*.csv)는 커밋한다. 보고서 PDF·HWP는 개발 기간 동안 별도 저장소 opis-edu-data에 두고
+# 로컬에서 data-src/opis/reports 링크로 연결한다(결정됨 2026-12-16, 도메인 BR-41, PRD PQ-11). 개발 완료 후 원복하면 이 줄을 지운다
+data-src/opis/reports
+# 원본 OPIS 자료는 공개 문서
 # 단, 원본 DB·캐시·개인 파일은 data-src/에 두지 않는다
 data-src/**/*.db
 data-src/**/*.db-*
