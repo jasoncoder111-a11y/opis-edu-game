@@ -85,13 +85,13 @@
 - **설명**: `src/index.css`에 Tailwind v4 `@theme` 토큰(13절)을 넣고, Pretendard를 자체 호스팅하며, 라우터 뼈대(`docs/3-architecture.md` 7.1절 경로, 빈 화면)와 하단 탭(모바일)·왼쪽 레일(lg)을 만든다.
 
 **완료 조건**
-- [ ] 13절 토큰이 그대로 정의돼 있고, 임의 색(`bg-[#`)을 쓰지 않는지 검사하는 테스트 또는 lint 규칙이 있다
+- [x] 13절 토큰이 그대로 정의돼 있고, 임의 색(`bg-[#`)을 쓰지 않는지 검사하는 테스트 또는 lint 규칙이 있다
 - [ ] Pretendard(본문)·마루 부리 SemiBold(제목)·IBM Plex Mono(메타) woff2가 `public/fonts/`에서 로드되고(외부 CDN 없음), 각 글꼴의 OFL 라이선스 파일이 함께 있다(`docs/4-style-guide.md` 3절)
-- [ ] `docs/4-style-guide.md` 14절 "AI 느낌 점검표"를 앱 셸 화면에 적용해 해당 항목이 없음을 확인했다
-- [ ] 7.1절의 모든 경로가 빈 화면(제목 `h1` 포함)으로 연결되고, 하단 탭 4개(홈·도감·아카이브·설정)가 360px에서, 왼쪽 레일이 1024px 이상에서 보인다(RTL + Playwright)
-- [ ] 포커스 링(3px, 2px 간격), `lang="ko"`, 랜드마크(header·nav·main), 안전 영역 패딩이 적용됐다
-- [ ] `prefers-reduced-motion`에서 전환이 꺼지는 것을 테스트했다
-- [ ] axe serious·critical 0건(모바일·데스크톱)
+- [x] `docs/4-style-guide.md` 14절 "AI 느낌 점검표"를 앱 셸 화면에 적용해 해당 항목이 없음을 확인했다
+- [x] 7.1절의 모든 경로가 빈 화면(제목 `h1` 포함)으로 연결되고, 하단 탭 4개(홈·도감·아카이브·설정)가 360px에서, 왼쪽 레일이 1024px 이상에서 보인다(RTL + Playwright)
+- [x] 포커스 링(3px, 2px 간격), `lang="ko"`, 랜드마크(header·nav·main), 안전 영역 패딩이 적용됐다
+- [x] `prefers-reduced-motion`에서 전환이 꺼지는 것을 테스트했다
+- [x] axe serious·critical 0건(모바일·데스크톱)
 
 ---
 

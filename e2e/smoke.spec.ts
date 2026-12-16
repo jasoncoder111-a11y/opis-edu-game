@@ -14,8 +14,7 @@ test.describe("골격 화면 스모크", () => {
     // 프로덕션 서버에 대해 돌고 있는지 확인(CSP 가 있어야 한다)
     expect(res?.headers()["content-security-policy"]).toContain("default-src 'self'");
 
-    await expect(page.getByRole("heading", { level: 1, name: "브레이크포인트" })).toBeVisible();
-    await expect(page.getByText("opis-edu-game 골격")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "홈" })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("lang", "ko");
     expect(errors).toEqual([]);
   });
