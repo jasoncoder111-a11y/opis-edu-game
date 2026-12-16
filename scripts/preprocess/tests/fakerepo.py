@@ -70,3 +70,74 @@ def write_base_inputs(root, rows=None, exclusions=None) -> Paths:
     else:
         p.exclusions_yaml.write_text(yaml.safe_dump(exclusions, allow_unicode=True, sort_keys=False), encoding="utf-8")
     return p
+
+
+# ---- 시나리오 입력(작업 12·13) ----
+
+FIXTURES = __import__("pathlib").Path(__file__).resolve().parent / "fixtures"
+SCN_ID = "SCN-20990101-0900-fixture-1"
+SCN_SOURCE = "data-src/opis/reports/" + report_rel(SCN_TITLE)
+SCN_YAML = FIXTURES / f"{SCN_ID}.yaml"
+
+# 가짜 쪽 텍스트(pdftotext -layout 처럼 공백·줄바꿈이 섞여 있다)
+PAGES = [
+    "1. 사건 개요\n  2099년 1월 1일 09시 00분경 가상1호기가 원자로출력 83.2 % 로 운전 중\n"
+    "  가상 급수펌프 A가 정지하여 원자로가 자동 정지하였다.\n",
+    "2. 사건 경위\n  운전원은 가상 급수펌프 A의   진동 경보를 확인하였으나\n"
+    "  점검 절차서의 확인 단계를 생략하고 운전을 계속하였다.\n  이후 급수 유량이 감소하여 원자로가 자동 정지하였다.\n",
+    "3. 재발 방지 대책\n  가상 급수펌프 진동 경보 발생 시 절차서에 따라 점검하도\n  록 교육을 실시하고 경보 대응 절차를 개선하였다.\n",
+]
+
+GLOSSARY = {
+    "terms": [
+        {"id": "TERM-FIXTURE-1", "termKo": "급수 유량", "definitionKo": "가상 용어 풀이 문장.",
+         "sourceKind": "REPORT_QUOTE", "source": {"scenarioId": SCN_ID, "page": 2, "quote": "급수 유량이 감소하여"}},
+        {"id": "TERM-FIXTURE-2", "termKo": "가상 일반 용어", "definitionKo": "가상 일반 용어 풀이.",
+         "sourceKind": "GENERAL", "source": {"url": "https://example.org/fixture-term"}},
+    ]
+}
+
+COURSES = {
+    "courses": [
+        {"id": "CRS-01", "titleKo": "[테스트용 가상 사건] 가상 코스", "descriptionKo": "가상 코스 설명.",
+         "scenarioIds": [SCN_ID], "unlockRule": "SEQUENTIAL"},
+    ]
+}
+
+
+def write_pages(paths: Paths, incident_id: str, source: str, pages: list[str], quality: str = "OK") -> None:
+    import json
+
+    paths.pages_dir.mkdir(parents=True, exist_ok=True)
+    doc = {"incidentId": incident_id, "documents": [
+        {"path": source, "format": "pdf", "tool": "pypdf", "quality": quality, "pageCount": len(pages),
+         "pages": [{"page": n, "text": t} for n, t in enumerate(pages, 1)]}]}
+    (paths.pages_dir / f"{incident_id}.json").write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+
+
+def write_extract_report(paths: Paths, docs: list[tuple[str, str, str]]) -> None:
+    """docs = [(incidentId, path, quality)]."""
+    import json
+
+    paths.cache_reports.mkdir(parents=True, exist_ok=True)
+    report = {
+        "files": [{"path": p, "quality": q, "incidentIds": [i]} for i, p, q in docs],
+        "hwpSkipped": [],
+        "incidents": [{"incidentId": i, "textUsable": q == "OK"} for i, _, q in docs],
+    }
+    paths.extract_report.write_text(json.dumps(report, ensure_ascii=False), encoding="utf-8")
+
+
+def write_scenario_inputs(root, scenario_text: str | None = None) -> Paths:
+    """기본 입력 + 쪽 캐시·추출 리포트 + 가상 시나리오 + 용어·코스 소스."""
+    p = write_base_inputs(root)
+    scanned_source = "data-src/opis/reports/" + report_rel(f"{M} 가상 스캔본 사건", date="2099-05-05")
+    write_pages(p, SCN_INCIDENT, SCN_SOURCE, PAGES)
+    write_pages(p, SCANNED_INCIDENT, scanned_source, ["", ""], quality="SCANNED")
+    write_extract_report(p, [(SCN_INCIDENT, SCN_SOURCE, "OK"), (SCANNED_INCIDENT, scanned_source, "SCANNED")])
+    p.scenarios_dir.mkdir(parents=True, exist_ok=True)
+    text = SCN_YAML.read_text(encoding="utf-8") if scenario_text is None else scenario_text
+    (p.scenarios_dir / f"{SCN_ID}.yaml").write_text(text, encoding="utf-8")
+    p.glossary_yaml.write_text(yaml.safe_dump(GLOSSARY, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    p.courses_yaml.write_text(yaml.safe_dump(COURSES, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    return p

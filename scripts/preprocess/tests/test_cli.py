@@ -19,9 +19,10 @@ def test_build_without_input_exits_with_reason(tmp_path, capsys):
     assert str(tmp_path) not in err  # 절대경로를 남기지 않는다(BR-32)
 
 
-def test_verify_reports_not_implemented(tmp_path, capsys):
-    assert cli.main(["--root", str(tmp_path), "verify"]) == cli.EXIT_NOT_IMPLEMENTED
-    assert "작업 12" in capsys.readouterr().err
+def test_verify_without_input_exits_with_reason(tmp_path, capsys):
+    # 작업 12 에서 구현됨(이전: 종료 코드 3 '구현 전'). 입력이 없으면 원인을 알리고 2로 끝난다
+    assert cli.main(["--root", str(tmp_path), "verify"]) == cli.EXIT_MISSING_INPUT
+    assert "해결" in capsys.readouterr().err
 
 
 def test_command_is_required():

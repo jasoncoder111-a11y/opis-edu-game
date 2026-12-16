@@ -17,7 +17,7 @@
     "test:py": "python3 -m pytest scripts --cov=scripts --cov-fail-under=90",
     "check:dist": "tsx scripts/check-dist-secrets.ts dist",
     "data:build": "python3 -m scripts.preprocess.cli build",
-    "data:verify": "node -e \"console.log('data:verify — 작업 12에서 구현(CP-07 근거 검증)')\"",
+    "data:verify": "python3 -m scripts.preprocess.cli verify",
     "audio:build": "node -e \"console.log('audio:build — 작업 38에서 구현(python3 -m scripts.audio.cli build)')\"",
     "clean": "rm -rf dist"
   },

@@ -1,0 +1,87 @@
+# [테스트용 가상 사건] 근거 검증기·검수 게이트·릴리스 빌드 테스트용 가상 시나리오(작업 12·13).
+# 실제 사건이 아니다. 사건·호기·보고서·쪽 텍스트는 모두 가상이다(scripts/preprocess/tests/fakerepo.py). public/data 에 넣지 않는다.
+scenarioId: SCN-20990101-0900-fixture-1
+incidentId: INC-20990101-0900-fixture-1
+sourceDocument: "data-src/opis/reports/기계 결함/2099-01-01_[테스트용 가상 사건] 가상 급수펌프 정지에 따른 원자로 정지.pdf"
+status: IN_REVIEW
+authoring:
+  author: claude-code
+  draftTool: none
+  createdAt: "2099-01-10"
+titleKo: "[테스트용 가상 사건] 가상 급수펌프 경보"
+difficulty: 1
+role: operator
+estMinutes: 5
+facts:
+  - factId: SCN-20990101-0900-fixture-1-F1
+    textKo: 가상1호기는 원자로출력 83.2 %로 운전 중이었다.
+    evidence: {page: 1, quote: "가상1호기가 원자로출력 83.2 % 로 운전 중"}
+  - factId: SCN-20990101-0900-fixture-1-F2
+    textKo: 운전원은 진동 경보를 확인했지만 점검 절차서의 확인 단계를 생략했다.
+    evidence: {page: 2, quote: "점검 절차서의 확인 단계를 생략하고 운전을 계속하였다"}
+  - factId: SCN-20990101-0900-fixture-1-F3
+    textKo: 급수 유량이 줄어 원자로가 자동 정지했다.
+    evidence: {page: 2, quote: "급수 유량이 감소하여 원자로가 자동 정지하였다"}
+    glossaryIds: [TERM-FIXTURE-1]
+precursorBlocks:
+  - blockId: SCN-20990101-0900-fixture-1-B1
+    factId: SCN-20990101-0900-fixture-1-F2
+    requiredCode: WP4
+    hp: 2
+  - blockId: SCN-20990101-0900-fixture-1-B2
+    factId: SCN-20990101-0900-fixture-1-F3
+    requiredCode: QA
+    hp: 1
+timeline:
+  - cardId: SCN-20990101-0900-fixture-1-T1
+    textKo: 가상 급수펌프 A의 진동 경보가 났다.
+    evidence: {page: 2, quote: "가상 급수펌프 A의 진동 경보를 확인하였으나"}
+    glossaryIds: []
+  - cardId: SCN-20990101-0900-fixture-1-T2
+    textKo: 점검 절차서의 확인 단계를 생략하고 운전을 계속했다.
+    evidence: {page: 2, quote: "점검 절차서의 확인 단계를 생략하고 운전을 계속하였다"}
+    glossaryIds: [TERM-FIXTURE-1]
+decisionPoints:
+  - decisionPointId: SCN-20990101-0900-fixture-1-DP1
+    promptKo: 진동 경보를 확인했다. 어떻게 할까?
+    contextFacts:
+      - textKo: 경보는 가상 급수펌프 A에서 났다.
+        evidence: {page: 2, quote: "가상 급수펌프 A의 진동 경보를 확인하였으나"}
+    choices:
+      - choiceId: SCN-20990101-0900-fixture-1-DP1-C1
+        textKo: 절차서에 따라 점검을 요청한다.
+        isFictional: true
+        attributeEffects: [{attributeCode: WP4, delta: 2}]
+        practiceTags: [PROCEDURE_USE]
+        feedbackKo: 절차서를 따르면 이상 징후를 놓치지 않는다.
+      - choiceId: SCN-20990101-0900-fixture-1-DP1-C2
+        textKo: 확인 단계를 생략하고 운전을 계속한다.
+        isFictional: false
+        evidence: {page: 2, quote: "점검 절차서의 확인 단계를 생략하고 운전을 계속하였다"}
+        attributeEffects: [{attributeCode: WP4, delta: -1}]
+        practiceTags: []
+        feedbackKo: 실제 기록에서는 이 선택 뒤 급수 유량이 줄었다.
+breakpoint:
+  validCardIds: [SCN-20990101-0900-fixture-1-T2]
+  validPrincipleCodes: [WP]
+  validAttributeCodes: [WP4]
+  explanationKo: 확인 단계를 생략한 것이 흐름을 바꾼 지점이다.
+  evidence:
+    - {page: 2, quote: "점검 절차서의 확인 단계를 생략하고 운전을 계속하였다"}
+reveal:
+  summaryKo:
+    - textKo: 급수 유량이 감소해 원자로가 자동 정지했다.
+      evidence: {page: 2, quote: "급수 유량이 감소하여 원자로가 자동 정지하였다"}
+links:
+  - principleCode: WP
+    attributeCode: WP4
+    rationaleKo: 절차서의 확인 단계를 생략했다.
+    evidence: {page: 2, quote: "점검 절차서의 확인 단계를 생략하고 운전을 계속하였다"}
+lessons:
+  - lessonId: LSN-20990101-0900-fixture-1-1
+    titleKo: 경보 뒤에는 절차서대로 확인한다
+    textKo: 진동 경보가 나면 절차서에 따라 점검하도록 교육을 실시했다.
+    principleCodes: [WP]
+    attributeCodes: [WP4]
+    evidenceRefs:
+      - {page: 3, quote: "절차서에 따라 점검하도록"}

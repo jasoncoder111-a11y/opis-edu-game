@@ -198,11 +198,11 @@
 - **설명**: `content/scenarios/<scenarioId>.yaml` 스키마와 `verify.py`(5.3절 규칙 1~7)를 만든다. 테스트는 가상 픽스처(가짜 쪽 텍스트 + 가상 시나리오)로 한다.
 
 **완료 조건**
-- [ ] 시나리오 YAML 스키마가 있고, 사실 문장에 `evidence{page, quote}`가 없으면 실패한다
-- [ ] 5.3절 규칙 1~7 각각에 통과·실패 표본 테스트가 있다(인용 불일치, 숫자 불일치, 다른 호기명, 잘못된 코드, `ORGANIZATIONAL` 속성 점수 사용, 제외·원문 없음·조사중 사건, 금지 표현, `isFictional` 누락)
-- [ ] 검증 리포트(`.cache/reports/<scenarioId>.verify.json`)에 규칙별 결과와 실패 문장 위치가 있다
-- [ ] `npm run data:verify -- <scenarioId>`로 한 개만 검증할 수 있다
-- [ ] pytest 90% 이상
+- [x] 시나리오 YAML 스키마가 있고, 사실 문장에 `evidence{page, quote}`가 없으면 실패한다
+- [x] 5.3절 규칙 1~7 각각에 통과·실패 표본 테스트가 있다(인용 불일치, 숫자 불일치, 다른 호기명, 잘못된 코드, `ORGANIZATIONAL` 속성 점수 사용, 제외·원문 없음·조사중 사건, 금지 표현, `isFictional` 누락)
+- [x] 검증 리포트(`.cache/reports/<scenarioId>.verify.json`)에 규칙별 결과와 실패 문장 위치가 있다
+- [x] `npm run data:verify -- <scenarioId>`로 한 개만 검증할 수 있다
+- [x] pytest 90% 이상
 
 ### 작업 13. 검수 게이트 (CP-08)와 릴리스 빌드 (CP-09)
 - **레이어**: 데이터 전처리

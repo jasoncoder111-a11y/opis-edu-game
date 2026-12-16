@@ -1,7 +1,8 @@
 """전처리 명령줄 진입점(로컬 전용, docs/3-architecture.md 5절).
 
-    python3 -m scripts.preprocess.cli build      # npm run data:build
-    python3 -m scripts.preprocess.cli verify     # CP-07 근거 검증(작업 12)
+    python3 -m scripts.preprocess.cli build                 # npm run data:build (CP-01~CP-04)
+    python3 -m scripts.preprocess.cli extract               # CP-05 쪽별 텍스트 추출(보고서 링크 필요)
+    python3 -m scripts.preprocess.cli verify [scenarioId]   # npm run data:verify -- <scenarioId> (CP-07)
 
 앱 빌드(npm run build)·실행(npm start)은 이 모듈을 부르지 않는다. AI Studio·Cloud Run 에는 Python 이 없을 수 있다.
 """
@@ -226,8 +227,37 @@ def cmd_checksums(paths: Paths, args: argparse.Namespace) -> int:
 
 
 def cmd_verify(paths: Paths, args: argparse.Namespace) -> int:
-    print("verify(CP-07 근거 검증)는 아직 구현 전입니다(docs/5-plan.md 작업 12).", file=sys.stderr)
-    return EXIT_NOT_IMPLEMENTED
+    """CP-07 근거 검증. 시나리오 ID 를 주면 그것만, 없으면 content/scenarios 전체를 검증한다."""
+    from scripts.preprocess import exclusions as exm
+    from scripts.preprocess import verify as vf
+    from scripts.preprocess.pipeline import PipelineError, load_base
+
+    require_inputs(paths, build_inputs(paths))
+    try:
+        files = vf.select_scenarios(paths, args.scenario_ids)
+    except vf.VerifyInputError as exc:
+        print(str(exc), file=sys.stderr)
+        return EXIT_MISSING_INPUT
+    if not files:
+        print("검증할 시나리오가 없습니다(content/scenarios/*.yaml).")
+        return EXIT_OK
+    try:
+        base = load_base(paths)
+        ex = exm.resolve(exm.load_exclusions_yaml(paths.exclusions_yaml), base.incidents)
+    except (PipelineError, exm.ExclusionError) as exc:
+        print(f"verify 실패\n{exc}", file=sys.stderr)
+        return EXIT_FAILED
+    if not paths.extract_report.exists():
+        print("  주의: 추출 품질 리포트가 없습니다. 먼저 extract 를 실행합니다(규칙 1·5가 실패합니다).", file=sys.stderr)
+    reports = vf.run_verify(paths, vf.make_context(paths, base, set(ex.excluded_ids)), files)
+    for rep in reports:
+        stream = sys.stdout if rep["passed"] else sys.stderr
+        for line in vf.summarize(rep):
+            print(line, file=stream)
+        print(f"  → {paths.rel(vf.report_path(paths, rep['scenarioId']))}", file=stream)
+    failed = [r for r in reports if not r["passed"]]
+    print(f"CP-07 근거 검증: {len(reports) - len(failed)}/{len(reports)} 통과")
+    return EXIT_FAILED if failed else EXIT_OK
 
 
 def make_parser() -> argparse.ArgumentParser:
@@ -238,7 +268,8 @@ def make_parser() -> argparse.ArgumentParser:
     ext = sub.add_parser("extract", help="보고서 PDF 쪽별 텍스트 추출과 품질 리포트(CP-05, 작업 10)")
     ext.add_argument("--tool", choices=["auto", "pdftotext", "pypdf"], default="auto", help="추출 도구(기본: pdftotext, 없으면 pypdf)")
     ext.add_argument("--jobs", type=int, default=4, help="동시에 처리할 파일 수")
-    sub.add_parser("verify", help="시나리오 근거 검증(CP-07, 작업 12)")
+    ver = sub.add_parser("verify", help="시나리오 근거 검증(CP-07, 작업 12)")
+    ver.add_argument("scenario_ids", nargs="*", metavar="scenarioId", help="검증할 시나리오 ID(없으면 전체)")
     sub.add_parser("inventory", help="CSV ↔ 보고서 파일 인벤토리와 SHA256SUMS 만들기(작업 6)")
     ck = sub.add_parser("checksums", help="data-src/opis/SHA256SUMS 검증")
     ck.add_argument("--verify", action="store_true", default=True, help="검증(기본 동작)")
