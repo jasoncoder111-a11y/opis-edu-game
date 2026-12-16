@@ -42,14 +42,14 @@
 - [x] Import 전 추적 파일 수(`git ls-files | wc -l`, 1,000 미만)와 바이너리 blob 해시 목록(`*.pdf`·`*.hwp`·`*.mp3`·`*.woff2`·`*.png`)을 12.3절에 기록했다(2026-12-16: 40개, 바이너리 0개)
 - [x] 골격에서 `npm install`, `npm run dev`(http://localhost:3000, 0.0.0.0), `npm run build`, `npm run start`, `npm test`, `npm run lint`가 모두 성공한다
 - [x] 화면에 "opis-edu-game 골격" 문구가 보이고, 이를 확인하는 Vitest 테스트가 통과한다
-- [ ] Import 전 기준 커밋 해시를 `docs/3-architecture.md` 12.3절 표에 기록했다
-- [ ] [사용자] GitHub push → AI Studio 첫 화면 + → Import from GitHub → 미리보기에서 골격 화면 확인 → AI Studio 파일 수가 GitHub와 같고 `src/`·`server.ts`·`data-src/`가 있는지 확인(다르면 Force push 하지 않고 멈춤) → Sync to GitHub → Force push를 마쳤다
-- [ ] Force push 후 바이너리 blob 해시가 Import 전과 같은지 확인했다(달라지면 손상으로 보고하고 되돌림)
-- [ ] `package.json`의 `build`·`start`·`postinstall`·`prepare`가 Python·`data-src/`에 의존하지 않고, 서버가 `PORT` 환경 변수(없으면 3000)를 따르는지(또는 AI Studio가 바꾼 형태)를 기록했다
-- [ ] `git pull` 후 `git diff --stat <기준>..HEAD` 결과와 파일별 변경(삭제·수정된 경로, `package.json` 스크립트·의존성, `metadata.json`, `vite.config.ts`, `server.ts`, `.gitignore`, `.env.example`)을 12.3절에 기록했다
-- [ ] `.claude/`, `docs/`(1~5, ref 파일), `data-src/`(CSV·README), `content/`·`scripts/`(있다면)가 그대로 있는지 확인해 기록했다. 사라졌다면 복구 방안을 보고하고 멈췄다
-- [ ] AI Studio 미리보기(iframe)에서 화면이 뜨는지, 보안 헤더 결정(`frame-ancestors`)에 필요한 사실을 기록했다
-- [ ] 실제 구조가 문서와 다르면 `CLAUDE.md` 2장·6장과 `docs/3-architecture.md` 2·3·12절을 실제 구조에 맞게 고쳤다
+- [x] Import 전 기준 커밋 해시를 `docs/3-architecture.md` 12.3절 표에 기록했다(`4de9096`)
+- [ ] [사용자] GitHub push → AI Studio 첫 화면 + → Import from GitHub → 미리보기에서 골격 화면 확인 → AI Studio 파일 수가 GitHub와 같고 `src/`·`server.ts`·`data-src/`가 있는지 확인(다르면 Force push 하지 않고 멈춤) → Sync to GitHub → Force push를 마쳤다 — 2026-12-16 Import·미리보기 골격 화면 확인까지 완료. 나머지는 Force push 안 함(2026-12-16), AI Studio가 처음 Sync할 때 확인
+- [ ] Force push 후 바이너리 blob 해시가 Import 전과 같은지 확인했다(달라지면 손상으로 보고하고 되돌림) (Force push 안 함(2026-12-16), AI Studio가 처음 Sync할 때 확인)
+- [x] `package.json`의 `build`·`start`·`postinstall`·`prepare`가 Python·`data-src/`에 의존하지 않고, 서버가 `PORT` 환경 변수(없으면 3000)를 따르는지(또는 AI Studio가 바꾼 형태)를 기록했다(12.3절, 2026-12-16. AI Studio가 바꾼 형태는 첫 Sync 후 다시 확인)
+- [ ] `git pull` 후 `git diff --stat <기준>..HEAD` 결과와 파일별 변경(삭제·수정된 경로, `package.json` 스크립트·의존성, `metadata.json`, `vite.config.ts`, `server.ts`, `.gitignore`, `.env.example`)을 12.3절에 기록했다 (Force push 안 함(2026-12-16), AI Studio가 처음 Sync할 때 확인)
+- [ ] `.claude/`, `docs/`(1~5, ref 파일), `data-src/`(CSV·README), `content/`·`scripts/`(있다면)가 그대로 있는지 확인해 기록했다. 사라졌다면 복구 방안을 보고하고 멈췄다 (Force push 안 함(2026-12-16), AI Studio가 처음 Sync할 때 확인)
+- [x] AI Studio 미리보기(iframe)에서 화면이 뜨는지, 보안 헤더 결정(`frame-ancestors`)에 필요한 사실을 기록했다(2026-12-16: CSP 없는 골격이 iframe 미리보기에 표시됨 → `frame-ancestors` 지정 안 함, 12.3절·11절)
+- [ ] 실제 구조가 문서와 다르면 `CLAUDE.md` 2장·6장과 `docs/3-architecture.md` 2·3·12절을 실제 구조에 맞게 고쳤다 (Force push 안 함(2026-12-16), AI Studio가 처음 Sync할 때 확인)
 
 ### 작업 2. 테스트·품질 도구 구성
 - **레이어**: 인프라(테스트)

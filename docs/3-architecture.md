@@ -338,7 +338,7 @@ opis-edu-game/
 - **비밀 없음**: 저장소·클라이언트 번들에 키 없음(`BR-23`, `BR-34`, `NFR-07`). MVP 앱은 어떤 키도 필요 없다. `GEMINI_API_KEY`·`ELEVENLABS_API_KEY`는 로컬 스크립트 전용(`.env.local`). `VITE_` 접두사 변수 금지. 빌드 산출물 `dist/`에 키 패턴이 없는지 테스트(작업 3).
 - **보안 헤더**(프로덕션, `server/securityHeaders.ts`):
   - `Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests`
-  - `frame-ancestors`는 AI Studio 미리보기(iframe)를 막을 수 있어 MVP에서는 지정하지 않는다 [가정 — 작업 1에서 미리보기 동작 확인 후 결정].
+  - `frame-ancestors`는 지정하지 않는다 [결정 2026-12-16]. 근거: 작업 1 Import에서 CSP·`frame-ancestors`가 없는 골격이 AI Studio 미리보기(iframe)에 정상 표시됐다(12.3절). 지정하면 미리보기를 막을 수 있고, 미리보기가 어느 모드(개발·프로덕션)로 도는지는 아직 확인하지 못했다.
   - `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`.
   - 개발 서버(Vite HMR)에는 CSP를 적용하지 않는다. 스타일 인라인 차단으로 문제가 생기면 `style-src`에만 `'unsafe-inline'`을 허용하고 이 문서에 기록한다.
 - 외부 링크(OPIS 원문, 오류 신고): `target="_blank" rel="noopener noreferrer"`. 서드파티 스크립트·폰트 CDN·분석 도구 없음(`NFR-06`).
@@ -366,6 +366,7 @@ opis-edu-game/
 | 날짜 | 기준 커밋 | 결과 | 문서 반영 |
 |---|---|---|---|
 | 2026-12-16 | 골격 병합 커밋(main, 이 표를 넣은 커밋) | Import 전: 추적 파일 40개, 바이너리 0개. 로컬 dev·build·start·test·lint 통과. Node 22, Express 5, Vite 8, React 19, Tailwind 4 | Import 후 결과는 다음 행에 기록 |
+| 2026-12-16 | `4de9096`(main, 골격 병합 커밋) | 사용자가 AI Studio Build 첫 화면 `+` → Import from GitHub로 가져왔다(추적 파일 40개, 바이너리 0개). 미리보기(iframe)에 골격 화면("브레이크포인트")이 떴다. 골격 서버는 어떤 모드에서도 CSP·`frame-ancestors`를 보내지 않았다(미리보기가 개발·프로덕션 중 어느 모드로 도는지는 미확인). 사용자는 **Sync to GitHub·Force push를 하지 않았다** — GitHub에 AI Studio 커밋이 없으므로 AI Studio는 아직 저장소를 바꾸지 않았다. 서버는 `Number(process.env.PORT) \|\| 3000`, 0.0.0.0 바인딩, `build`·`start`에 Python·`data-src/` 의존 없음, `postinstall`·`prepare` 스크립트 없음 | Force push 후 비교(바이너리 해시, `git diff --stat 4de9096..HEAD`, 경로 보존)는 AI Studio가 처음 Sync할 때 확인한다. `frame-ancestors`는 계속 지정하지 않는다(11절) |
 
 ### 12.4 AI Studio 플랫폼 제약 (2026-12-16 조사)
 | 항목 | 내용 | 상태·출처 |
