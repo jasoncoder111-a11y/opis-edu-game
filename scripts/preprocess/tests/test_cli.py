@@ -19,9 +19,10 @@ def test_build_without_input_exits_with_reason(tmp_path, capsys):
     assert str(tmp_path) not in err  # 절대경로를 남기지 않는다(BR-32)
 
 
-def test_verify_reports_not_implemented(tmp_path, capsys):
-    assert cli.main(["--root", str(tmp_path), "verify"]) == cli.EXIT_NOT_IMPLEMENTED
-    assert "작업 12" in capsys.readouterr().err
+def test_verify_without_input_exits_with_reason(tmp_path, capsys):
+    # 작업 12 에서 구현됨(이전: 종료 코드 3 '구현 전'). 입력이 없으면 원인을 알리고 2로 끝난다
+    assert cli.main(["--root", str(tmp_path), "verify"]) == cli.EXIT_MISSING_INPUT
+    assert "해결" in capsys.readouterr().err
 
 
 def test_command_is_required():
@@ -68,7 +69,7 @@ def test_build_with_input_succeeds(tmp_path, capsys):
     from scripts.preprocess.opiscsv import EXPECTED_HEADER
     from scripts.preprocess.plants import PLANTS_HEADER, write_plants_csv
 
-    from .conftest import copy_principle_inputs, write_csv
+    from .conftest import copy_principle_inputs, write_csv, write_empty_exclusions
 
     p = Paths(tmp_path)
     write_csv(p.incidents_csv, [], header=EXPECTED_HEADER)
@@ -76,4 +77,5 @@ def test_build_with_input_succeeds(tmp_path, capsys):
     p.aliases_yaml.parent.mkdir(parents=True)
     p.aliases_yaml.write_text("aliases: []\n", encoding="utf-8")
     copy_principle_inputs(tmp_path)
+    write_empty_exclusions(tmp_path)
     assert cli.main(["--root", str(tmp_path), "build"]) == cli.EXIT_OK

@@ -216,6 +216,14 @@ export interface ReviewSummary {
   selfCheckedAt: string;
   crossCheckedAt: string;
 }
+/** 전조 블록(타일 매칭 퍼즐, 선택). 근거가 있는 사실 문장 + 요구 코드(원칙 "PA" 또는 속성 "PA1") + hp */
+export interface PrecursorBlock {
+  blockId: string;
+  textKo: string;
+  evidence: Evidence;
+  requiredCode: PrincipleCode | AttributeCode;
+  hp: number;
+}
 export interface Scenario extends VersionedFile {
   scenarioId: string;
   incidentId: string;
@@ -230,6 +238,7 @@ export interface Scenario extends VersionedFile {
   links: IncidentPrincipleLink[];
   lessonIds: string[];
   reviewSummary: ReviewSummary;
+  precursorBlocks?: PrecursorBlock[];
 }
 
 // ---- lessons.json (ENT-09) ----

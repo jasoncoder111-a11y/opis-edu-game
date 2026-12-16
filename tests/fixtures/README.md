@@ -14,3 +14,4 @@ UI·E2E·계약 테스트에 쓰는 **가상** 데이터를 둔다(도메인 `BR
 | 파일 | 내용 | 상태 |
 |---|---|---|
 | `scenarios/SCN-FIXTURE.json` | 가상 시나리오 1개 자리 | 자리 표시. 시나리오 형식이 정해지는 작업 5(JSON 스키마)·작업 12(시나리오 소스 형식) 뒤 작업 19에서 실제 형식으로 채운다 |
+| `release/data/` | 가상 저장소(`scripts/preprocess/tests/fakerepo.py`, 연도 2099·`가상N호기`)로 끝까지 돌린 릴리스 빌드 결과(작업 13). `tests/contract/fixtureRelease.test.ts`가 스키마로 검증하고 `scripts/preprocess/tests/test_release.py`가 빌드 결과와 바이트 단위로 대조한다 | 생성물. 손으로 고치지 않고 `UPDATE_RELEASE_FIXTURE=1 python3 -m pytest scripts/preprocess/tests/test_release.py`로 다시 만든다 |

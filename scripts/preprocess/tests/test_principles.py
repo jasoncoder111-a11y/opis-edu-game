@@ -130,7 +130,7 @@ def test_tiers_missing_invalid_and_extra(tmp_path):
 def _copy_real_inputs(root):
     import shutil
 
-    for rel in ["data-src/opis/opis_30yrs_list.csv", "data-src/opis/plants_opis_2026-12-16.csv", "content/aliases.yaml",
+    for rel in ["data-src/opis/opis_30yrs_list.csv", "data-src/opis/plants_opis_2026-12-16.csv", "content/aliases.yaml", "content/exclusions.yaml",
                 "docs/ref-khnp-safety-culture-model.md", "content/game-tiers.yaml"]:
         (root / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(REAL.root / rel, root / rel)

@@ -1,0 +1,99 @@
+# 사망사고 제외 기록(ENT-19)과 키워드 후보 검토 결과 — 도메인 BR-12·OQ-14, PRD CP-04, 작업 11
+#
+# 규칙
+# - exclusions: 게임의 어떤 화면·데이터에도 넣지 않는 사건. 릴리스에서는 manifest.json 의 excludedIncidentIds 에 ID 만 남는다
+# - kept: 키워드(인명·사망·부상·안전사고, 원문 "사망"·"별표 1.7")에 걸렸지만 사망사고가 아니라고 결정해 남긴 사건
+# - 키워드 후보가 둘 중 어디에도 없으면 data:build 가 실패한다. 판단은 최종 결정자(OWNER_FINAL, 사용자)가 한다
+# - incidentKey 는 정본 CSV 의 일자·시설·제목(HTML 엔터티 디코딩, 원문 그대로)과 글자 단위로 같아야 한다
+# - evidence 는 보고서 PDF 쪽(file, pages, quote) 또는 정본 CSV 제목(file: data-src/opis/opis_30yrs_list.csv, quote)이다.
+#   인용은 쪽별 텍스트(공백 무시) 또는 CSV 제목에 실제로 있어야 한다(build 가 확인)
+# - 원본 보고서 파일은 원천 자료 저장소에 그대로 둔다(data-src/README.md)
+
+exclusions:
+  - incidentKey:
+      date: "2014-01-06"
+      facilityLabel: 한빛5호기
+      title: 계획예방정비 중 방수로 작업자 인명사건 발생
+    reason: FATALITY
+    evidence:
+      file: "data-src/opis/reports/기타/2014-01-06_계획예방정비 중 방수로 작업자 인명사건 발생.pdf"
+      pages: [2, 3]
+      quote: 방수로 작업자(2인)가 사망하는 인명사고가 발생하였다.
+    decidedBy: OWNER_FINAL
+    decidedAt: "2026-12-16"
+    note: 도메인 OQ-14 ①. p.3 개요에 보고규정 별표 1.7 "사망사고 발생"
+
+  - incidentKey:
+      date: "2014-09-27"
+      facilityLabel: 월성3호기
+      title: 월성3호기 계획예방정비 중 취수구 잠수작업자 인명사고 발생
+    reason: FATALITY
+    evidence:
+      file: "data-src/opis/reports/기타/2014-09-27_월성3호기 계획예방정비 중 취수구 잠수작업자 인명사고 발생.pdf"
+      pages: [3]
+      quote: 잠수원(1인)이 사망하는 인명사고가 발생하였다.
+    decidedBy: OWNER_FINAL
+    decidedAt: "2026-12-16"
+    note: 도메인 OQ-14 ②. p.3 별표 1.7 "사망사고 발생", p.5 3.2.2항(추정 사망 원인)
+
+  - incidentKey:
+      date: "2017-08-31"
+      facilityLabel: 신고리1호기
+      title: 신고리1호기 순환수 거품제거장치 작업 중 작업자 사망
+    reason: FATALITY
+    evidence:
+      file: data-src/opis/opis_30yrs_list.csv
+      quote: 작업 중 작업자 사망
+    decidedBy: OWNER_FINAL
+    decidedAt: "2026-12-16"
+    note: 도메인 OQ-14 ⑤. 제목에 사망 명시. 원문 미등록(보고서 PDF 없음)
+
+  - incidentKey:
+      date: "2007-03-31"
+      facilityLabel: 한빛3호기
+      title: 영광원전 3호기 해수위 급상승으로 직원 사망사고 발생
+    reason: FATALITY
+    evidence:
+      file: data-src/opis/opis_30yrs_list.csv
+      quote: 직원 사망사고 발생
+    decidedBy: OWNER_FINAL
+    decidedAt: "2026-12-16"
+    note: 도메인 OQ-14 ⑥. 제목에 사망 명시. 원문 미등록(보고서 PDF 없음)
+
+kept:
+  - incidentKey:
+      date: "2007-05-07"
+      facilityLabel: 한빛2호기
+      title: 영광2호기 제16차 계획예방정비 중 작업자 부상
+    decision: KEEP_INJURY_ONLY
+    evidence:
+      file: data-src/opis/opis_30yrs_list.csv
+      quote: 계획예방정비 중 작업자 부상
+    decidedBy: OWNER_FINAL
+    decidedAt: "2026-12-16"
+    note: 도메인 OQ-14 ⑦(사용자 결정). 원문 미등록이라 시나리오 대상 아님(BR-37)
+
+  - incidentKey:
+      date: "2019-03-08"
+      facilityLabel: 한울6호기
+      title: 한울 6호기 계획예방정비 중 원자로건물 작업자 안전사고 발생
+    decision: KEEP_INJURY_ONLY
+    evidence:
+      file: "data-src/opis/reports/기타/2019-03-08_한울 6호기 계획예방정비 중 원자로건물 작업자 안전사고 발생.pdf"
+      pages: [3]
+      quote: 원자로건물 작업자 부상(왼쪽 새끼손가락 2마디 절단)
+    decidedBy: OWNER_FINAL
+    decidedAt: "2026-12-16"
+    note: 도메인 OQ-14 ③. 사망 기술 없음. p.3 별표 1.7 은 "방사선물질에 의해 오염된 사람" 항목(사망사고 항목 아님)
+
+  - incidentKey:
+      date: "2016-07-25"
+      facilityLabel: 한울5호기
+      title: 한울 5호기 현장직무교육 직원 인명사고 발생
+    decision: KEEP_INJURY_ONLY
+    evidence:
+      file: data-src/opis/opis_30yrs_list.csv
+      quote: 현장직무교육 직원 인명사고 발생
+    decidedBy: OWNER_FINAL
+    decidedAt: "2026-12-16"
+    note: 도메인 OQ-14 ④. 부상만 — 사용자 확인(2026-12-16), 보고서 PDF 없음. 원문 미등록이라 시나리오 대상 아님(BR-37)
