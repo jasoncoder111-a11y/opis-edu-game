@@ -3,8 +3,8 @@
 | 항목 | 값 |
 |---|---|
 | 문서 ID | DOC-3 (`docs/3-architecture.md`) |
-| 버전 / 상태 | v0.1 · 기획 단계 완료본(2026-12-16) |
-| 선행 문서 | `docs/1-domain-definition.md` v0.4(이하 "도메인"), `docs/2-prd.md` v0.3(이하 "PRD"), `CLAUDE.md` |
+| 버전 / 상태 | v0.2 · 2016-07-25 유지 결정·ElevenLabs PAYG 확인 반영(2026-12-16) |
+| 선행 문서 | `docs/1-domain-definition.md` v0.5(이하 "도메인"), `docs/2-prd.md` v0.4(이하 "PRD"), `CLAUDE.md` |
 | 후속 문서 | `docs/4-style-guide.md`, `docs/5-plan.md` |
 | 독자 | Claude Code(`/develop-feature`), 기획 검토자(사용자), 교차검증 담당(기획 어시스턴트) |
 
@@ -154,7 +154,7 @@ opis-edu-game/
 - 4.2의 시나리오 본문 구조에 작성 메타데이터를 더한다: `incidentId`, `sourceDocument`(`data-src/opis/reports/...` 상대 경로, `FM-13`), `authoring{author: "claude-code", draftTool: none|gemini, model?, promptVersion?, createdAt}`(`AI-04`), `status`(`VO-08`).
 - 모든 사실 문장(타임라인 카드, contextFacts, reveal.summary, links, lessons)은 `evidence: {page: N, quote: "원문 그대로"}` 필수. 선택지·피드백처럼 사실이 아닌 교육 문장은 evidence 대신 `isFictional` 또는 `kind: pedagogy` 표시.
 - `content/reviews/<scenarioId>.review.yaml`: ReviewRecord(`ENT-13`) 목록 — reviewId, gate(`VO-09`), reviewerRole(`VO-15`), reviewer, decision(`APPROVED`/`REJECTED`/`CHANGES_REQUESTED`), note, reviewedAt, selfCheckReportRef(`AUTHOR_SELF_CHECK`일 때 검증 리포트 경로), contentHash(검수 대상 YAML의 sha256 — 승인 뒤 내용이 바뀌면 승인 무효).
-- `content/exclusions.yaml`: `[{incidentKey: {date, facilityLabel, title}, reason: FATALITY, evidence: {file, pages, quote}, decidedBy, decidedAt, note}]`. 2026-12-16 확정 5건(도메인 `OQ-14`)을 작업 11에서 옮긴다.
+- `content/exclusions.yaml`: `[{incidentKey: {date, facilityLabel, title}, reason: FATALITY, evidence: {file, pages, quote}, decidedBy, decidedAt, note}]`. 2026-12-16 확정 4건(도메인 `OQ-14`)을 작업 11에서 옮긴다.
 
 ---
 
@@ -173,7 +173,7 @@ opis-edu-game/
 | CP-01 정규화 | `normalize.py` | `data-src/opis/opis_30yrs_list.csv` → 사건 레코드 | 472행 모두 파싱, HTML 엔터티 디코딩, 열 값이 `VO-03`~`VO-07` 허용값 안, incidentId 유일 |
 | CP-02 호기 | `plants.py` | `data-src/opis/plants_opis_2026-12-16.csv` + `content/aliases.yaml` → `plants.json`, 사건 unitIds | 모든 "시설" 값이 호기에 매칭, "외 N개 호기"는 대표 호기+isMultiUnit(`BR-07`), 별칭마다 근거(`BR-08`, `OQ-07`) |
 | CP-03 원칙·속성 | `principles.py` | `docs/ref-khnp-safety-culture-model.md` + `content/game-tiers.yaml` → `principles.json` | 10원칙·40속성, 원문과 글자 단위 일치(`BR-38`), 40개 모두 등급 지정 |
-| CP-04 제외 | `exclusions.py` | 사건 레코드 + `content/exclusions.yaml` → 제외 반영 | 제외 5건이 어떤 출력에도 없음, 제목 키워드(사망·인명·안전사고 등) 후보 중 결정 안 된 것 있으면 실패 |
+| CP-04 제외 | `exclusions.py` | 사건 레코드 + `content/exclusions.yaml` → 제외 반영 | 제외 4건이 어떤 출력에도 없음, 제목 키워드(사망·인명·안전사고 등) 후보 중 결정 안 된 것 있으면 실패 |
 | CP-05 텍스트 추출 | `extract.py` | `data-src/opis/reports/**.pdf` → `scripts/preprocess/.cache/pages/<incidentId>.json`({page, text}[]) + 추출 품질 리포트 | 쪽 번호 보존, 쪽당 글자 수로 스캔본 판별(MVP 제외, `PQ-04`), HWP 3건은 목록만(`BR-37`) |
 | CP-06 초안(선택) | `draft_gemini.py` | 쪽별 텍스트 + CSV 행 → `content/scenarios/*.yaml` 초안(`status: DRAFT`) | `AI-01`~`AI-04`, `AI-09`. 키 없으면 건너뜀 |
 | CP-07 근거 검증 | `verify.py` | 시나리오 YAML + 쪽별 텍스트 + 사건 레코드 → `scripts/preprocess/.cache/reports/<scenarioId>.verify.json` | 5.3절 |
@@ -271,14 +271,14 @@ opis-edu-game/
 | 단계 | 내용 |
 |---|---|
 | 1. 큐 정의 | `content/audio/cues.yaml`: cueId(`VO-17`), kind(`VO-16`), triggerKo, visualPairKo, prompt, api(`sfx`/`music`), params, target{durationMs, loop, lufs, truePeak, maxBytes}. 금지어 검사(`AI-11`, 스타일 가이드 11.5절) |
-| 2. 생성(generate) | 효과음: `POST https://api.elevenlabs.io/v1/sound-generation?output_format=mp3_44100_128`, 본문 `{text, model_id: "eleven_text_to_sound_v3", duration_seconds, prompt_influence, loop}`. 배경음악: `POST https://api.elevenlabs.io/v1/music`, 본문 `{prompt, music_length_ms, model_id: "music_v2_5", force_instrumental: true}`. 응답은 오디오 바이트. 큐마다 후보 2~3개를 만들어 `scripts/audio/.raw/<cueId>/<n>.mp3` + 요청 기록 JSON(응답 헤더 `song-id`·`character-cost` 포함) 저장 [검증: https://elevenlabs.io/docs/api-reference/text-to-sound-effects/convert, https://elevenlabs.io/docs/api-reference/music/compose, 2026-12-16] |
+| 2. 생성(generate) | 효과음: `POST https://api.elevenlabs.io/v1/sound-generation?output_format=mp3_44100_128`, 본문 `{text, model_id: "eleven_text_to_sound_v3", duration_seconds, prompt_influence, loop}`. 배경음악: `POST https://api.elevenlabs.io/v1/music`, 본문 `{prompt, music_length_ms, model_id: "music_v2_5", force_instrumental: true}`. 응답은 오디오 바이트. 큐마다 효과음 후보 3개, 배경음악 후보 2개를 만들어(크레딧 예산, 도메인 `OQ-16`) `scripts/audio/.raw/<cueId>/<n>.mp3` + 요청 기록 JSON(응답 헤더 `song-id`·`character-cost` 포함) 저장 [검증: https://elevenlabs.io/docs/api-reference/text-to-sound-effects/convert, https://elevenlabs.io/docs/api-reference/music/compose, 2026-12-16] |
 | 3. 후처리(process) | ffmpeg: 앞뒤 무음 자르기, 페이드(효과음 끝 20~50ms, 배경음악 루프 이음새 교차 페이드), EBU R128 라우드니스 정규화(효과음 -18 LUFS·-3 dBTP, 배경음악 -24 LUFS·-2 dBTP), 인코딩(효과음 MP3 모노 44.1kHz 96kbps, 배경음악 MP3 스테레오 44.1kHz 128kbps) |
 | 4. 자동 점검(check) | 길이, 용량(`NFR-16`), 라우드니스·true peak 허용 범위 ±1.5 LU(`NFR-18`), 클리핑, 300ms 넘는 무음, 루프 이음새 진폭 차이. 결과는 `AUTHOR_SELF_CHECK` 기록에 첨부 |
 | 5. 검수 | `content/audio/reviews.yaml`에 큐별 후보 선택과 기록: ① `AUTHOR_SELF_CHECK`(Claude Code, 자동 점검·프롬프트 규칙) → ② `CROSS_CHECK_APPROVER`(기획 어시스턴트, 프롬프트·매니페스트·라이선스 메모·`BR-42` 검토) → ③ `OWNER_FINAL` **사용자 청취 검수**(톤, 불쾌감, 경보음 유사성, 루프 자연스러움). ③ 없이 공개 불가(`BR-44`) |
-| 6. 공개(publish) | 승인된 후보만 `public/audio/sfx/<cueId>.mp3`, `public/audio/bgm/<cueId>.mp3`로 복사하고 `public/audio/manifest.json` 생성. `public/audio/NOTICE.md`(생성 출처, 재사용 허락 없음) 유지(`BR-46`) |
+| 6. 공개(publish) | 승인된 후보만 `public/audio/sfx/<cueId>.mp3`, `public/audio/bgm/<cueId>.mp3`로 복사하고 `public/audio/manifest.json` 생성. `public/audio/NOTICE.md`(생성 출처 "elevenlabs.io"·"Eleven Music", 비상업 이용, 재사용 허락 없음) 유지(`BR-46`) |
 
-- 2026-12-16 공식 문서 확인 사항: 효과음 길이 0.5~30초(API 참조), `loop` 옵션, `prompt_influence` 기본 0.3; `eleven_text_to_sound_v2`는 2027-03-01 제거 예정이라 v3를 쓴다(https://elevenlabs.io/docs/capabilities/sound-effects). 음악은 3초~10분(API 참조, 기능 문서는 최대 5분), `prompt`와 `seed`는 함께 쓸 수 없고, `music_v1`은 2027-01-31 제거 예정이라 `music_v2_5`를 쓴다(https://elevenlabs.io/docs/capabilities/music). Music API는 유료 플랜 전용. 모델 ID는 실행 시점에 다시 확인한다(`AI-12`).
-- 이용 조건 [검증: https://help.elevenlabs.io/hc/en-us/articles/13313564601361, https://elevenlabs.io/music-terms (2026-10-09 갱신)]: 유료 플랜 생성물은 상업적 이용 가능, 무료 플랜은 불가·출처 표기 필요. Music Terms는 Starter~Pro를 "개인 사용 전용"으로 두고, 수익화된 공개 게임("Studio Game")과 음원 라이브러리 배포를 제한한다. 이 게임은 비수익 교육용(`ASM-08`)이지만 플랜·이용 자격은 사용자 확인이 필요하다(`OQ-16`, `PQ-10`).
+- 2026-12-16 공식 문서 확인 사항: 효과음 길이 0.5~30초(API 참조), `loop` 옵션, `prompt_influence` 기본 0.3; `eleven_text_to_sound_v2`는 2027-03-01 제거 예정이라 v3를 쓴다(https://elevenlabs.io/docs/capabilities/sound-effects). 음악은 3초~10분(API 참조, 기능 문서는 최대 5분), `prompt`와 `seed`는 함께 쓸 수 없고, `music_v1`은 2027-01-31 제거 예정이라 `music_v2_5`를 쓴다(https://elevenlabs.io/docs/capabilities/music). Music API는 유료 플랜 전용이지만 Pay as you go를 켜면 무료 등급에서도 쓸 수 있다(https://elevenlabs.io/docs/overview/administration/pay-as-you-go FAQ, 2026-12-16 확인). 모델 ID는 실행 시점에 다시 확인한다(`AI-12`).
+- 이용 조건 [검증: https://help.elevenlabs.io/hc/en-us/articles/13313564601361, https://elevenlabs.io/music-terms (2026-10-09 갱신)]: 유료 플랜 생성물은 상업적 이용 가능, 무료 플랜은 불가·출처 표기 필요. Music Terms는 Starter~Pro를 "개인 사용 전용"으로 두고, 수익화된 공개 게임("Studio Game")과 음원 라이브러리 배포를 제한한다. 사용자 계정은 Pay as you go이며 기본 플랜은 무료 등급으로 판단된다(PAYG는 별도 플랜이 아님). 무료 등급 생성물은 비상업적 이용만 가능하고 출처 표기가 필요하다. 수익화하지 않는 공개 교육 게임(`ASM-08`)이면 출처 표기 조건으로 쓸 수 있다고 판단했다(도메인 `OQ-16`).
 
 ### 9.2 오디오 매니페스트 (`public/audio/manifest.json`, 스키마 `shared/schemas/audio-manifest.schema.json`)
 ~~~json
@@ -294,8 +294,8 @@ opis-edu-game/
       "provider": "ElevenLabs", "endpoint": "POST /v1/sound-generation", "modelId": "eleven_text_to_sound_v3",
       "params": { "duration_seconds": 1.5, "prompt_influence": 0.4, "loop": false, "output_format": "mp3_44100_128" },
       "prompt": "(content/audio/cues.yaml의 프롬프트 원문)",
-      "generatedAt": "2026-12-20T10:00+09:00", "plan": "(생성 시점 플랜, 사용자 확인값)",
-      "licenseNote": "ElevenLabs 유료 플랜 생성물, 상업적 이용 가능 조건 확인(링크). 재배포·재사용 허락 없음",
+      "generatedAt": "2026-12-20T10:00+09:00", "plan": "Pay as you go (기본 플랜: 무료 등급으로 판단)",
+      "licenseNote": "비상업적 이용만 가능(무료 등급 조건), 출처 표기 필요: 효과음 elevenlabs.io / 음악 Eleven Music. 재배포·재사용 허락 없음",
       "review": { "selfCheck": "2026-12-20", "crossCheck": "2026-12-20", "ownerListening": "2026-12-21" }
     }
   ]
@@ -385,7 +385,7 @@ opis-edu-game/
 | 소리 생성 | Python `scripts/audio/`, ElevenLabs 로컬 전용 | [기본값 적용, 변경 가능] |
 | 소리 재생 | Web Audio 자체 래퍼 | [기본값 적용, 변경 가능] |
 | 소리 기본값 | 전체 켬, 효과음 60%, 배경음악 30%, 첫 동작 전 무음 | [기본값 적용, 변경 가능] |
-| 2016-07-25 한울5 | 원문 없어 보수적 제외 | [기본값 적용, 변경 가능] `OQ-14` |
+| 2016-07-25 한울5 | 부상만 있는 사건으로 유지(제외 안 함). 원문 없음 → 시나리오 불가, 카드·아카이브만(`BR-37`) | [결정] 사용자 확인(2026-12-16), 보고서 PDF 없음, `OQ-14` |
 
 ---
 
@@ -416,3 +416,4 @@ opis-edu-game/
 | 버전 | 날짜 | 변경 |
 |---|---|---|
 | v0.1 | 2026-12-16 | 최초 작성: 단일 패키지 구조, 정적 JSON 스키마, Python 전처리·근거 검증, 기기 내 저장, 라우팅·PWA 결정, 서버·보안, 소리 생성(ElevenLabs, 로컬 전용)·재생, 테스트 전략, AI Studio 골격 Import 검증 |
+| v0.2 | 2026-12-16 | 제외 목록 4건(2016-07-25 유지), 9.1·9.2절 ElevenLabs Pay as you go 이용 조건·후보 수·매니페스트 예시 갱신 |

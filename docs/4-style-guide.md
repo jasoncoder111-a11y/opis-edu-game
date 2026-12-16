@@ -3,8 +3,8 @@
 | 항목 | 값 |
 |---|---|
 | 문서 ID | DOC-4 (`docs/4-style-guide.md`) |
-| 버전 / 상태 | v0.1 · 기획 단계 완료본(2026-12-16) |
-| 선행 문서 | 도메인 v0.4, PRD v0.3, `docs/3-architecture.md` v0.1 |
+| 버전 / 상태 | v0.2 · 2016-07-25 유지 결정·ElevenLabs 출처 표기 반영(2026-12-16) |
+| 선행 문서 | 도메인 v0.5, PRD v0.4, `docs/3-architecture.md` v0.2 |
 | 적용 | `/develop-feature` 스킬은 UI 작업마다 이 문서를 **반드시** 적용한다(`CLAUDE.md` 5장). |
 
 > 표시: **[기본값 적용, 변경 가능]** = 기획 단계 기본값, **[가정]** = 확인 필요. 명암비 수치는 WCAG 2.x 상대 휘도 공식으로 계산한 값이다(2026-12-16).
@@ -234,7 +234,7 @@ E2E에서 `@axe-core/playwright`로 serious·critical 위반 0건을 확인한�
 - 사실 문장 근거 칩: "보고서 p.3". 인용 시트: "“(원문 인용)” — 사건조사보고서 3쪽".
 - 공개 패널 출처 문구: "출처: KINS 원자력안전정보공개센터(OPIS) 원전 사고·고장 현황, YYYY-MM-DD ○○호기 사건. 원문은 OPIS에서 일자·호기로 검색해 확인할 수 있어요." (형식 예시 — 일자·호기는 데이터 값으로 채움)
 - 원칙·속성: "한수원 원자력안전문화 10원칙 및 40속성 (INPO 12-012 기반)"(`FR-22`).
-- 앱 정보 화면: 데이터 버전(contentVersion), 원문 스냅샷 날짜, 소리 출처("효과음·배경음악: ElevenLabs로 생성").
+- 앱 정보 화면: 데이터 버전(contentVersion), 원문 스냅샷 날짜, 소리 출처. 현재 계정(Pay as you go, 무료 등급 조건)은 출처 표기가 필요하므로 "Sound effects: elevenlabs.io"와 "Music: Eleven Music"(배경음악)을 적는다(도메인 `BR-46`, `OQ-16`).
 
 ### 10.3 가상 요소 표시
 - 가상 선택지·가상 분기: 앞에 "가상 상황" 배지. 피드백에 "이 선택지는 학습을 위해 만든 가상 상황이에요"를 첫 사용 때 한 번 안내.
@@ -243,7 +243,7 @@ E2E에서 `@axe-core/playwright`로 serious·critical 위반 0건을 확인한�
 ### 10.4 금지 표현 (근거 검증기 `verify.py`가 자동 검사)
 - 선정적 수식어: "끔찍한", "충격적인", "참사", "대재앙", "아찔한", "공포의", "죽음의".
 - 판정·비난: "정답", "오답", "틀렸습니다", "실패자", "책임자는 ○○".
-- 사망·부상 묘사: 게임 데이터에는 사망사고 사건이 없다(`BR-12`). 부상 사건(예: 2007-05-07, 2019-03-08)은 원문 수준을 넘는 신체 묘사 금지.
+- 사망·부상 묘사: 게임 데이터에는 사망사고 사건이 없다(`BR-12`). 부상 사건(예: 2007-05-07, 2019-03-08, 2016-07-25)은 원문 수준을 넘는 신체 묘사 금지.
 - 위 목록은 시작점이며 `scripts/preprocess/verify.py`의 금지어 목록과 함께 관리한다.
 
 ### 10.5 예시
@@ -302,7 +302,7 @@ E2E에서 `@axe-core/playwright`로 serious·critical 위반 0건을 확인한�
 3. **금지어는 부정문으로도 쓰지 않는다**("no alarm"도 금지). 모델이 단어 자체에 끌릴 수 있고, 자동 검사도 막는다. 대신 원하는 성질을 긍정형으로 쓴다("even dynamics", "calm").
 4. 실존 아티스트·작곡가·곡·앨범·레이블 이름 금지(Music Terms 2.1).
 5. 사건·발전소·사람 이름을 프롬프트에 넣지 않는다(소리는 특정 사건을 묘사하지 않음, `BR-42`).
-6. 큐마다 후보 2~3개를 만들고, 프롬프트를 바꾸면 `cues.yaml`에 변경 이유를 남긴다.
+6. 큐마다 효과음 후보 3개, 배경음악 후보 2개를 만들고(Pay as you go 10,000 크레딧 예산, 도메인 `OQ-16`), 프롬프트를 바꾸면 `cues.yaml`에 변경 이유를 남긴다.
 
 ### 11.5 금지어 목록 (자동 검사, 대소문자·복수형 포함)
 영어: siren, alarm, klaxon, horn, alert, warning, beep, buzzer, countdown, emergency, evacuation, explosion, blast, boom, crash, rumble, earthquake, collapse, scream, heartbeat, gunshot, geiger, radiation, panic, horror, dread, tension, tense, thriller, suspense, braam, epic, cinematic hit, glitch, drone.
@@ -408,3 +408,4 @@ html { word-break: keep-all; overflow-wrap: anywhere; }
 | 버전 | 날짜 | 변경 |
 |---|---|---|
 | v0.1 | 2026-12-16 | 최초 작성: 톤, 색 토큰(명암비 계산), 타이포그래피, 간격·브레이크포인트, 아이콘, 움직임, 핵심 컴포넌트, 접근성(WCAG 2.2 AA), 문구 규칙, 사운드 디자인(ElevenLabs 프롬프트·라우드니스·금지어·청취 검수), Tailwind v4 토큰 |
+| v0.2 | 2026-12-16 | 10.4절 부상 사건 예시에 2016-07-25 추가, 10.2절·11.4절에 Pay as you go(무료 등급 조건) 출처 표기와 후보 수 반영 |
