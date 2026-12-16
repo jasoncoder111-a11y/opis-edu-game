@@ -1,4 +1,7 @@
-Copyright 2012 Google Inc. All Rights Reserved.
+Copyright (c) 2023 NAVER Corporation (https://hangeul.naver.com), with Reserved Font Name "MaruBuri" (마루 부리).
+
+[이 저장소 기록] 받은 압축 파일(maruburi.zip)에 라이선스 파일이 없어, SIL OFL 1.1 표준 전문을 이 파일에 작성했다.
+저작권 표기는 NAVER Corporation이다. 아래 woff2는 원본에서 글자를 줄인 하위 집합(수정본)이며, OFL 1.1에 따라 같은 라이선스로 배포한다.
 
 This Font Software is licensed under the SIL Open Font License,
 Version 1.1.
