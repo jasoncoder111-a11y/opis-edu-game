@@ -4,12 +4,12 @@
 |---|---|
 | 문서 ID | DOC-1 (`docs/1-domain-definition.md`) |
 | 프로젝트 / 저장소 | opis-edu-game · https://github.com/jasoncoder111-a11y/opis-edu-game |
-| 상태 | v0.7 · 역할 정리(무엇·왜만 남김)·용어 통일·PRD 동기화(2026-12-16) |
+| 상태 | v0.8 · 게임 방식 전환: 퍼즐 「고리 끊기」 + 발전소 지도(2026-12-16) |
 | 작성일 | 2026-12-16 (KST) |
-| 후속 문서 | `docs/2-prd.md` v0.6, `docs/3-architecture.md` v0.4, `docs/4-style-guide.md` v0.3, `docs/5-plan.md` v0.4 |
+| 후속 문서 | `docs/2-prd.md` v0.8, `docs/3-architecture.md` v0.7, `docs/4-style-guide.md` v0.4, `docs/5-plan.md` v0.6 |
 | 독자 | 기획 검토자(사용자), Claude Code 에이전트(business-analyst, api-designer, backend-expert, frontend-expert, ui-designer, security-auditor, technical-writer, document-engineer) |
 
-**문서 버전: v0.7 (2026-12-16)**
+**문서 버전: v0.8 (2026-12-16)**
 
 ### 버전 변경 이력
 
@@ -22,6 +22,7 @@
 | v0.5 | 2026-12-16 | 2016-07-25 한울5를 부상만 있는 사건으로 유지 — 확정 제외 4건(`BR-12`, `OQ-14`); 소리 생성 서비스 이용 조건·크레딧 확인 결과(`OQ-16` 부분 결정, `BR-46`, `DS-10`) | 사용자 확인 |
 | v0.6 | 2026-12-16 | `OQ-16` 결정(개인 교육용, 개인 이메일 가입, 수익화 없음) | 사용자 확인 |
 | v0.7 | 2026-12-16 | **역할 정리**: 기술 스택·코드 경로·도구 이름(Gemini, ElevenLabs, AI Studio, localStorage, Python 등)과 작업 일정 참조를 빼고 PRD로 옮김(`BR-20`~`BR-23`, `BR-36`, `BR-44`~`BR-46`, `DS-10`, `ENT-21`, `BC-07`·`BC-08`, 8장, `OQ-01`·`OQ-07`·`OQ-09`·`OQ-12`·`OQ-14`·`OQ-16`, `ASM-08`). **신규**: 역할과 권한(2.1절, `ROL-01`~`ROL-05`), 상태 전이 규칙(4.4절, `ST-01`~`ST-16`), 엔터티 `ENT-22`~`ENT-26`, 값 객체 `VO-18`~`VO-20`, 규칙 `BR-47`·`BR-48`, 용어 `GL-64`~`GL-80`, 표기 통일표(3.6절), `OQ-17`·`OQ-18`. **용어 통일**: `GL-55` "실제 경과 공개"→"실제 기록 공개", `GL-56` "특성 숙련도"→"원칙 숙련도", "특성"→"원칙·속성", `GL-06` 표기 "사건(사고·고장)". **수정**: `GL-57` "익명 또는 로그인"→익명(로그인 없음, `BR-36`과 충돌 해소), 깨진 "## 4." 제목, 형제 문서 버전, `BR-41` 개정: 원문은 개발 기간 별도 저장소, 개발 완료 후 원복(PRD `PQ-11` 결정), `ASM-06` 해소 표시, 변경 이력을 문서 상단으로 이동 추가: `BR-41` 개정(원문은 개발 기간 별도 원천 자료 저장소, 개발 완료 후 원복), `DS-04` 보관 위치. | 문서 역할 분리(도메인=무엇·왜, PRD=어떻게·언제), 용어·추적성 정리 |
+| v0.8 | 2026-12-16 | **게임 방식 전환**: 카드를 읽고 고르는 「브레이크포인트」 루프를 폐기하고, 원칙 타일을 맞춰 전조 블록을 깨는 퍼즐 「고리 끊기」 + 발전소 지도 진행으로 바꿈. **신규**: 용어 `GL-81`~`GL-95`, 엔터티 `ENT-27`~`ENT-31`, 값 객체 `VO-21`~`VO-23`, 규칙 `BR-49`~`BR-58`(6.6절), 상태 전이 `ST-17`~`ST-28`(4.4.2절), `OQ-19`~`OQ-21`. **폐기(ID는 유지, "폐기(대체: …)" 표시)**: `GL-52`·`GL-53`·`GL-67`·`GL-68`·`GL-69`, `ENT-11`·`ENT-12`·`ENT-22`·`ENT-23`, `VO-18`, `ST-10`~`ST-16`, `BR-48`. **개정(ID 유지)**: `GL-50`·`GL-51`·`GL-64`·`GL-70`·`GL-71`·`GL-75`·`GL-76`, `ENT-10`·`ENT-15`, `BR-13`·`BR-15`·`BR-47`, `BC-04`·`BC-05`, 3.6절 표기 통일표. 안전문화 체계(`3.4`)·승인 흐름(`BR-40`)·사실 근거 규칙(`BR-01`~`BR-03`)·소리 규칙(`BR-42`~`BR-46`)은 그대로 | 사용자 결정 — 게임 방식을 퍼즐+발전소 지도로 전환 |
 
 > **이 문서를 읽는 Claude Code 에이전트에게**
 > - 이 문서는 **무엇(개념·용어·규칙·역할·상태)** 과 **왜**만 다룹니다. 구현 방법·도구·일정은 `docs/2-prd.md`(어떻게·언제)와 `docs/3-architecture.md`(어디에·어떤 구조로)를 보세요.
@@ -62,7 +63,7 @@
 ### 1.2 범위(In scope)
 - 국내 상업용 원전(발전소/호기) 기본정보와 OPIS 사건 기록을 큐레이션한 데이터셋
 - 사건 ↔ 안전문화 원칙·속성 ↔ 교훈을 잇는 지식 모델
-- 게임 플레이 도메인(시나리오, 판단 지점, 선택지, 피드백, 실제 기록 공개, 진행도)의 개념 모델 — 구체 화면·루프는 PRD에서 확정
+- 게임 플레이 도메인(스테이지, 보드, 원칙 타일, 전조 블록, 고리 진행, 사실 카드, 실제 기록 공개, 발전소 지도 진행)의 개념 모델 — 구체 화면·루프·수치는 PRD에서 확정
 - 원천 자료 → 작성·검수 → 승인된 데이터셋 → 게임이라는 데이터 흐름의 규칙
 
 ### 1.3 범위 밖(Out of scope)
@@ -162,11 +163,11 @@
 
 | ID | 한국어 | English / 코드명 | 정의 |
 |---|---|---|---|
-| `GL-50` | 사건 카드 | Incident card / `incidentCard` | 게임 화면에 나오는 사건 요약(OPIS 목록 값). 브리핑과 사건 아카이브에서 보인다. 반드시 원 출처 링크 포함(`BR-02`). "브리핑 카드"는 브리핑 단계의 사건 카드를 말한다 |
-| `GL-51` | 시나리오 | Scenario / `scenario` | 실제 사건을 바탕으로 만든 플레이 단위. 하나 이상의 판단 지점으로 구성 |
-| `GL-52` | 판단 지점 | Decision point / `decisionPoint` | 플레이어가 태도·행동을 선택하는 순간 |
-| `GL-53` | 선택지 | Choice / `choice` | 판단 지점의 선택 항목. 연결된 속성 효과와 피드백을 가짐(`ENT-12`) |
-| `GL-54` | 피드백 | Feedback / `feedback` | 선택 후 보여주는 설명. 실제 사건 사실은 출처에서만 인용 |
+| `GL-50` | 사건 카드 | Incident card / `incidentCard` | 게임 화면에 나오는 사건 요약(OPIS 목록 값). 스테이지 소개(`GL-81`)와 사건 아카이브에서 보인다. 반드시 원 출처 링크 포함(`BR-02`). (v0.8: "브리핑 카드"는 "스테이지 소개의 사건 카드"로 바뀜) |
+| `GL-51` | 시나리오 | Scenario / `scenario` | 실제 사건을 바탕으로 작성·검수하는 **콘텐츠 단위**. v0.8부터 스테이지(`GL-81`) 1개와 실제 기록 공개·교훈을 담는다(`ENT-10`). 플레이 단위는 스테이지다 |
+| `GL-52` | 판단 지점 | Decision point / `decisionPoint` | **폐기(대체: `GL-85` 전조 블록)**. v0.7까지: 플레이어가 태도·행동을 선택하는 순간 |
+| `GL-53` | 선택지 | Choice / `choice` | **폐기(대체: `GL-83` 원칙 타일, `GL-85` 전조 블록의 필수 원칙)**. v0.7까지: 판단 지점의 선택 항목(`ENT-12`) |
+| `GL-54` | 피드백 | Feedback / `feedback` | 플레이 중·후 보여주는 설명. v0.8부터는 사실 카드(`GL-89`)와 교훈(`GL-40`)의 설명 문장을 말한다. 실제 사건 사실은 출처에서만 인용 |
 | `GL-55` | 실제 기록 공개 | Reality reveal / `realityReveal` | 플레이 후 보고서에 적힌 실제 경과·원인·조치와 OPIS 분류값을 출처 기반으로 보여주는 단계(v0.7 이전 표기 "실제 경과 공개") |
 | `GL-56` | 원칙 숙련도 | Principle mastery / `principleMastery` | 플레이어의 원칙별 진행 지표. 핵심(A)·보조(B) 속성 점수에서 계산(`ENT-16`, `BR-39`). v0.7 이전 표기 "특성 숙련도" |
 | `GL-57` | 플레이어 | Player / `player` | 게임 사용자. 익명이며 로그인하지 않는다(`ROL-01`, `ENT-14`, `BR-36`) |
@@ -176,21 +177,36 @@
 | `GL-61` | 오디오 큐 | Audio cue / `audioCue` | 게임 이벤트(예: 교훈 카드 획득)와 소리 자산을 잇는 이름표. 소리는 큐 ID(`VO-17`)로만 부른다 |
 | `GL-62` | 라우드니스(LUFS) | Loudness / LUFS | 사람이 느끼는 음량을 재는 단위(EBU R128·ITU-R BS.1770). 소리 자산은 목표 라우드니스로 맞춘다(수치는 PRD `NFR-18`) |
 | `GL-63` | 청취 검수 | Listening review | 사람이 실제로 들어 보고 톤·불쾌감·경보음 유사성을 판단하는 검수. 소리 자산 승인에 필수(`BR-44`) |
-| `GL-64` | 교훈 카드 | Lesson card / `lessonCard` | 교훈(`GL-40`)을 사건×원칙·속성 단위 카드로 보여준 것. 시나리오를 끝까지 마치면 얻는다(`ENT-26`, `ST-15`) |
+| `GL-64` | 교훈 카드 | Lesson card / `lessonCard` | 교훈(`GL-40`)을 사건×원칙·속성 단위 카드로 보여준 것. 스테이지를 마치고 실제 기록 공개를 본 뒤 얻는다(성공·실패 모두, `ENT-26`, `ST-25`, `BR-58`) |
 | `GL-65` | 교훈 카드 도감(도감) | Lesson collection / `collection` | 얻은 교훈 카드를 10원칙·40속성 기준으로 모아 보는 화면. 못 얻은 카드는 실루엣 |
 | `GL-66` | 원칙 레이더 | Principle radar / `principleRadar` | 원칙 숙련도(`GL-56`)를 10개 원칙 축으로 보여주는 그림 |
-| `GL-67` | 브레이크포인트 | Breakpoint / `breakpoint` | "이 지점에서 이 태도가 있었다면 사건의 고리를 끊을 수 있었다"고 플레이어가 고르는 타임라인 카드와 원칙(·속성). 게임 컨셉 이름이기도 하다(`ENT-23`) |
-| `GL-68` | 타임라인 카드 | Timeline card / `timelineCard` | 보고서 근거 사실을 시간 순서로 한 장씩 보여주는 카드. 카드마다 근거(쪽·인용)가 있다(`ENT-22`). "사실 카드"라고도 썼으나 이 표기로 통일 |
-| `GL-69` | 브리핑 | Briefing | 시나리오 첫 단계. 근무 교대 브리핑처럼 사건 카드를 보여준다(`ST-10`) |
-| `GL-70` | 오늘의 OE | Today's OE / `dailyPick` | 날짜마다 하나씩 정해지는 추천 시나리오 |
-| `GL-71` | 코스 | Course / `course` | 정해진 순서로 묶은 시나리오 모음(`ENT-25`) |
+| `GL-67` | 브레이크포인트 | Breakpoint / `breakpoint` | **폐기(대체: `GL-85` 전조 블록 + `GL-86` 고리 진행)**. v0.7까지: 고리를 끊을 수 있었던 타임라인 카드와 원칙을 고르는 지점이자 컨셉 이름(`ENT-23`). 이제 "고리를 끊는" 일은 퍼즐 플레이 자체다 |
+| `GL-68` | 타임라인 카드 | Timeline card / `timelineCard` | **폐기(대체: `GL-85` 전조 블록의 근거 사실, `GL-89` 사실 카드)**. v0.7까지: 보고서 근거 사실을 시간 순서로 한 장씩 보여주는 카드(`ENT-22`) |
+| `GL-69` | 브리핑 | Briefing | **폐기(대체: `GL-81` 스테이지의 소개 단계 `INTRO`)**. v0.7까지: 시나리오 첫 단계(`ST-10`) |
+| `GL-70` | 오늘의 OE | Today's OE / `dailyPick` | 날짜마다 하나씩 정해지는 추천 **스테이지** |
+| `GL-71` | 코스 | Course / `course` | 정해진 순서로 묶은 스테이지 모음. 발전소 지도 위의 **경로**로 보인다(`ENT-25`, `ENT-30`) |
 | `GL-73` | 가상 상황 | Fictional branch / `isFictional` | 실제 사건에 없던 선택지·분기. 화면에 "가상 상황"으로 구분한다(`BR-13`) |
-| `GL-75` | 플레이 세션 | Play session / `playSession` | 플레이어가 시나리오 하나를 시작해 끝내거나 중단할 때까지의 기록(`ENT-15`, 상태는 `ST-10`~`ST-16`) |
-| `GL-76` | 플레이어 관점 역할 | Player perspective / `role` | 플레이어가 시나리오에서 맡는 현장 직무. 운전원·정비원(`VO-19`) |
+| `GL-75` | 플레이 세션 | Play session / `playSession` | 플레이어가 스테이지 하나를 시작해 끝내거나 중단할 때까지의 한 번의 도전 기록(`ENT-15`, 상태는 `ST-17`~`ST-28`) |
+| `GL-76` | 플레이어 관점 역할 | Player perspective / `role` | 시나리오에 붙는 현장 직무 표지. 운전원·정비원(`VO-19`). v0.8: 퍼즐 플레이 규칙에는 영향이 없고 스테이지 설명·필터용 표지로만 남긴다(`OQ-19`) |
 | `GL-77` | 검수 상태 | Review status / `reviewStatus` | 콘텐츠 항목의 승인 진행 상태: 초안·검수 중·승인·반려·폐기(`VO-08`, 전이는 `ST-01`~`ST-08`) |
 | `GL-78` | 근거(근거 인용) | Evidence / `evidence` | 사실 문장을 뒷받침하는 원문 쪽 번호와 원문 그대로의 인용(`BR-03`, `BR-14`) |
 | `GL-79` | 데이터셋 릴리스 | Dataset release / `contentVersion` | 승인된 항목만 묶어 게임에 싣는 한 번의 배포 단위. 버전(contentVersion)과 원문 스냅샷 날짜를 가진다(`ENT-17`) |
 | `GL-80` | 기획 어시스턴트 | Planning assistant | 교차검증자(`ROL-03`)를 맡는 AI 어시스턴트. "교차검증 담당"과 같은 말 |
+| `GL-81` | 스테이지 | Stage / `stage` | 실제 사건 1건을 퍼즐 한 판으로 만든 **플레이 단위**. 소개 → 퍼즐 → 실제 기록 공개 → 교훈 카드 순으로 진행한다(`ENT-27`, `ST-17`~`ST-26`). 작성·검수 단위는 시나리오(`GL-51`) 1개와 1:1 |
+| `GL-82` | 보드 | Board / `board` | 원칙 타일과 전조 블록이 놓이는 격자. 모바일 기준 가로 7칸 × 세로 8칸 [기본값 적용, 변경 가능]. 맨 아랫줄이 사건 발생선(`GL-87`) |
+| `GL-83` | 원칙 타일 | Principle tile / `principleTile` | 안전문화 원칙(`VO-10`) 하나를 나타내는 타일. 한 스테이지는 5종(최대 6종)을 쓴다. 인접한 두 타일을 맞바꿔 같은 종류 3개 이상을 한 줄로 맞추면 사라진다. 종류의 정체는 원칙 코드이며(`BR-55`), 색은 식별의 보조일 뿐이다 |
+| `GL-84` | 특수 타일 | Special tile / `specialTile` | 맞추기 모양에 따라 생기는 타일. **점검 라인**: 같은 종류 4개를 한 줄로 맞추면 생기고, 사라질 때 그 행 또는 열 전체를 지운다. **작업 중지**: L자·T자 또는 5개 한 줄로 맞추면 생기고, 사라질 때 주변 3×3을 지운다(`VO-23`, `BR-56`) |
+| `GL-85` | 전조 블록 | Precursor block / `precursorBlock` | 보고서가 기술한 사건 경과 **사실 하나**(`ENT-28`)를 보드 위 막힌 칸으로 나타낸 것. 필수 원칙(`GL-94`)과 체력(1~2)을 가진다. 깨면 사실 카드(`GL-89`)가 나온다. "전조"는 게임 표현이며 그 사실이 사건의 원인이라고 판단한다는 뜻이 아니다(`OOS-03`, `BR-49`) |
+| `GL-86` | 고리 진행 | Chain advance / `chainAdvance` | 이동(`GL-92`) N번마다 남은 전조 블록이 한 행씩 사건 발생선 쪽으로 내려가는 일. 사건이 이어져 간 흐름을 나타낸다 [기본값 N=3, 변경 가능] |
+| `GL-87` | 사건 발생선 | Event line / `eventLine` | 보드의 맨 아랫줄. 전조 블록이 여기에 닿으면 고리가 이어진 것(`GL-95`)으로 본다 |
+| `GL-88` | 별 | Stars / `stars` | 스테이지 성과 표시 1~3개. 남은 이동 횟수로만 정한다. 사건 등급·심각도와 무관하다(`BR-16`, `BR-53`) |
+| `GL-89` | 사실 카드 | Fact card / `factCard` | 전조 블록이 깨질 때 나오는 짧은 카드. 블록의 사실 문장, "보고서 p.N", 근거 인용을 보여준다(`ENT-31`, `BR-49`). (v0.7 이전 문서가 타임라인 카드를 "사실 카드"라고도 부른 뜻은 폐기) |
+| `GL-90` | 발전소 지도 | Plant map / `plantMap` | 발전소(`GL-01`)와 호기(`GL-02`)를 개념도로 그린 진행 화면. 호기마다 스테이지가 놓이고, 별로 다음 스테이지·호기가 열린다(`ENT-30`). 실제 배치와 다르다(`BR-57`) |
+| `GL-91` | 지도 지점 | Map node / `mapNode` | 지도 위 스테이지 1개의 자리와 열림 상태 |
+| `GL-92` | 이동 | Move / `move` | 인접한 두 타일을 맞바꾸는 1회 조작. 매치가 생기지 않으면 되돌리고 소모하지 않는다. 스테이지마다 이동 제한이 있다 [기본값 20~25, 변경 가능] |
+| `GL-93` | 연쇄 | Cascade / `cascade` | 타일이 사라져 위의 타일이 내려온 뒤 새 매치가 저절로 생기는 일. 연쇄는 이동 1회로 센다 |
+| `GL-94` | 필수 원칙(필수 코드) | Required code / `requiredCode` | 전조 블록을 깨려면 맞춰야 하는 원칙 타일 종류. 속성 코드(`VO-11`)로 지정하면 그 속성이 속한 원칙의 타일이 필수이고, 속성은 사실 카드·교훈에 표시된다(`BR-50`) |
+| `GL-95` | 고리가 이어짐 | Chain completed / `chainCompleted` | 전조 블록이 사건 발생선에 닿거나 이동을 모두 쓰고도 블록이 남아 스테이지가 끝난 상태(`VO-22`). "실패"라는 말을 화면에 쓰지 않고 차분히 알린다(`BR-51`) |
 
 ### 3.4 안전문화 원칙·속성 체계 (결정됨 2026-12-16)
 
@@ -383,9 +399,14 @@
 | 안전문화 원칙 / 속성 (`GL-39`, `GL-41`) | 특성, 특성 체계, 트레이트 | INPO 배경 설명에서 원문 "traits"를 소개할 때만 예외 |
 | 원칙 숙련도 (`GL-56`) | 특성 숙련도, 숙련치 | 코드명 `principleMastery` |
 | 실제 기록 공개 (`GL-55`) | 실제 경과 공개, 결과 공개, 정답 공개 | 단계 안 내용은 "실제 경과 요약"이라고 쓸 수 있다 |
-| 판단 지점 (`GL-52`) | 결정 지점, 분기점 | |
-| 타임라인 카드 (`GL-68`) | 사실 카드, 근거 카드 | |
-| 사건 카드 (`GL-50`) | 브리핑 카드(단독 사용), 사건 요약 카드 | 브리핑 단계에서는 "브리핑의 사건 카드" |
+| 스테이지 (`GL-81`) | 레벨, 판, 시나리오(플레이 단위로서) | 콘텐츠 작성·검수 단위만 "시나리오"(`GL-51`) |
+| 전조 블록 (`GL-85`) | 장애물, 적, 몬스터, 위험 블록 | 사건을 적·몬스터로 표현하지 않는다(`BR-10`) |
+| 사실 카드 (`GL-89`) | 근거 카드, 정보 카드 | v0.8: 전조 블록이 깨질 때 나오는 카드만 뜻한다 |
+| 고리가 이어짐 (`GL-95`) | 실패, 게임 오버, 패배, 사고 발생 | 화면·문구에 "실패", "게임 오버"를 쓰지 않는다(`BR-51`) |
+| 발전소 지도 (`GL-90`) | 월드맵, 스테이지 선택 화면 | |
+| 이동 (`GL-92`) | 턴, 수 | |
+| 판단 지점·타임라인 카드·브리핑·브레이크포인트 (`GL-52`, `GL-68`, `GL-69`, `GL-67`) | — | v0.8에서 폐기. 새 문서·코드에 쓰지 않는다(폐기 설명 인용만 허용) |
+| 사건 카드 (`GL-50`) | 브리핑 카드, 사건 요약 카드 | 스테이지 소개에서는 "스테이지 소개의 사건 카드" |
 | 교훈 카드 / 교훈 카드 도감 (`GL-64`, `GL-65`) | 학습 카드, 컬렉션 | 줄여서 "도감" 가능 |
 | 원칙 레이더 (`GL-66`) | 특성 레이더, 레이더 차트(단독) | |
 | 작성자 / 교차검증자 / 최종 결정자 (`ROL-02`~`ROL-04`) | 큐레이터, 검수자(역할 구분 없이), 승인자 | 담당: Claude Code / 기획 어시스턴트 / 사용자 |
@@ -409,23 +430,28 @@
 | `ENT-07` | SafetyCulturePrinciple(안전문화 원칙) | principleCode(`VO-10`), principleNo(1~10), statementKo(원칙 문장 원문), labelEn, sourceCitation = "사용자 제공 한수원 모델 (2026-12-16), INPO 12-012 기반" | 사용자 제공 한수원 모델 [사용자제공] | `BC-03` |
 | `ENT-08` | IncidentPrincipleLink(사건-원칙·속성 연결) | incidentId, principleCode, attributeCode(가급적 속성까지 지정), rationaleKo, evidenceQuote, evidencePage?, reviewStatus | 작성자(`ROL-02`) 작성 + 검수 | `BC-04` |
 | `ENT-09` | Lesson(교훈) | lessonId, incidentId, principleCodes[], attributeCodes[], textKo, evidenceRefs[], reviewStatus | 작성자 작성(AI 초안 가능) + 검수 | `BC-04` |
-| `ENT-10` | Scenario(시나리오) | scenarioId, incidentId, title, difficulty, role(`VO-19`), timelineCardIds[](`ENT-22`), decisionPointIds[], breakpoint(`ENT-23`), realityReveal(`GL-55`), reviewStatus(`VO-08`), contentVersion | 작성자 작성 + 검수 | `BC-04` |
-| `ENT-11` | DecisionPoint(판단 지점) | decisionPointId, scenarioId, promptKo, contextFacts[](출처 인용), choiceIds[] | 작성자 | `BC-04` |
-| `ENT-12` | Choice(선택지) | choiceId, decisionPointId, textKo, attributeEffects[{attributeCode, delta}](→ 원칙 점수는 속성에서 합산), practiceTags[](`VO-12`), feedbackKo, isFictional(가상 여부, `GL-73`) | 작성자 | `BC-04` |
+| `ENT-10` | Scenario(시나리오) | scenarioId, incidentId, title, difficulty, role?(`VO-19`, 표지용), stageId(`ENT-27`), realityReveal(`GL-55`), lessonIds[], reviewStatus(`VO-08`), contentVersion. **v0.8: `timelineCardIds[]`·`decisionPointIds[]`·`breakpoint`는 폐기(대체: `stageId`와 `ENT-28`)** | 작성자 작성 + 검수 | `BC-04` |
+| `ENT-11` | DecisionPoint(판단 지점) | **폐기(대체: `ENT-28` PrecursorBlock)**. v0.7까지: decisionPointId, scenarioId, promptKo, contextFacts[], choiceIds[] | — | `BC-04` |
+| `ENT-12` | Choice(선택지) | **폐기(대체: `ENT-28`의 requiredCode, `ENT-16`의 갱신 규칙 `BR-58`)**. v0.7까지: choiceId, attributeEffects[], practiceTags[], feedbackKo, isFictional | — | `BC-04` |
 | `ENT-13` | ReviewRecord(검수 기록) | reviewId, targetType, targetId, gate(`VO-09`), reviewerRole(`VO-15`), reviewer, decision(`VO-20`), note, reviewedAt, selfCheckReportRef?, contentHash(검수한 내용의 지문 — 승인 뒤 내용이 바뀌면 승인 무효, `ST-08`) | 운영 | `BC-04` |
 | `ENT-14` | Player(플레이어) | localPlayerId(기기에서 생성한 무작위 ID), nickname?(기기에만 저장), createdAt | 런타임·**기기 내 저장만**(로그인 없음, 결정됨) | `BC-06` |
-| `ENT-15` | PlaySession(플레이 세션) | sessionId, localPlayerId, scenarioId, contentVersion, step(`VO-18`), choicesMade[], breakpointPick?, sourceLinkOpened, startedAt, completedAt? | 런타임 | `BC-05` |
-| `ENT-16` | PrincipleMastery(원칙 숙련도) | localPlayerId, principleCode, attributeScores{attributeCode: score}, score, updatedAt | 런타임(파생) | `BC-06` |
+| `ENT-15` | PlaySession(플레이 세션) | sessionId, localPlayerId, stageId, scenarioId, contentVersion, step(`VO-21`), seed(시작 보드 결정값), movesUsed, brokenBlockIds[], result?(`VO-22`), stars?(0~3), sourceLinkOpened, startedAt, completedAt?. **v0.8: `choicesMade[]`·`breakpointPick?`·`step`의 `VO-18` 값은 폐기(대체: 위 필드)** | 런타임 | `BC-05` |
+| `ENT-16` | PrincipleMastery(원칙 숙련도) | localPlayerId, principleCode, attributeScores{attributeCode: score}, score, updatedAt. v0.8: 깬 전조 블록의 필수 코드로 갱신(`BR-58`) | 런타임(파생) | `BC-06` |
 | `ENT-17` | DatasetRelease(데이터셋 릴리스) | contentVersion, builtAt, sourceSnapshotDate, masterSetId(`opis_30yrs_list.csv`), counts, excludedIncidentIds[], checksum | 전처리 산출 | `BC-04` |
 | `ENT-18` | SafetyCultureAttribute(안전문화 속성) | attributeCode(`VO-11`, 예: QA2), principleCode, labelKo(속성명, 예: "불확실성 확인"), statementKo(속성 문장 원문), gameTier(`VO-14`), sourceCitation | 사용자 제공 한수원 모델 [사용자제공] | `BC-03` |
 | `ENT-19` | ExclusionRecord(제외 기록) | incidentId, reason(`VO-13`), evidence, decidedBy, decidedAt | 작성자 확인 + 최종 결정자(`ROL-04`) 결정 | `BC-04` |
 | `ENT-20` | AudioCue(오디오 큐) | cueId(`VO-17`), kind(`VO-16`), triggerKo(재생 시점 설명), assetId, loop, defaultGainDb, visualPairKo(함께 보이는 화면 표시) | 설계 | `BC-08` |
 | `ENT-21` | SoundAsset(소리 자산) | assetId, cueId, file(자산 위치), format, bytes, durationMs, loop, loudnessLufs, truePeakDbtp, provider(생성 서비스 이름), endpoint, modelId, params{...}, prompt, generatedAt, plan(생성 시점 이용 등급), licenseNote, reviewStatus(`VO-08`) | AI 생성 음원(`DS-10`) + 청취 검수 | `BC-08` |
-| `ENT-22` | TimelineCard(타임라인 카드) | cardId, scenarioId, order, textKo, evidence{page, quote}(`GL-78`), glossaryIds[] | 작성자 작성 + 검수 | `BC-04` |
-| `ENT-23` | BreakpointKey(브레이크포인트 해설) | scenarioId, validCardIds[], validPrincipleCodes[], validAttributeCodes[], explanationKo, evidence[] — 복수 정답 집합(`BR-15`, `BR-48`) | 작성자 작성 + 검수 | `BC-04` |
+| `ENT-22` | TimelineCard(타임라인 카드) | **폐기(대체: `ENT-28` PrecursorBlock의 factKo·evidence)**. v0.7까지: cardId, scenarioId, order, textKo, evidence{page, quote}, glossaryIds[] | — | `BC-04` |
+| `ENT-23` | BreakpointKey(브레이크포인트 해설) | **폐기(대체: `ENT-28`의 requiredCode, 판정은 `BR-54`)**. v0.7까지: validCardIds[], validPrincipleCodes[], validAttributeCodes[], explanationKo, evidence[] | — | `BC-04` |
 | `ENT-24` | GlossaryTerm(용어 풀이) | termId, termKo, definitionKo, sourceKind(보고서 인용/일반), source | 작성자 작성 + 검수 | `BC-04` |
-| `ENT-25` | Course(코스) | courseId, titleKo, descriptionKo, scenarioIds[](순서), unlockRule(앞 시나리오 완료 시 다음 열림, `BR-47`) | 작성자 작성 + 검수 | `BC-04` |
+| `ENT-25` | Course(코스) | courseId, titleKo, descriptionKo, scenarioIds[](순서; 각 시나리오의 스테이지가 지도 경로가 됨, `ENT-30`), unlockRule(앞 스테이지를 별 1개 이상으로 마치면 다음 열림, `BR-47`·`BR-59`) | 작성자 작성 + 검수 | `BC-04` |
 | `ENT-26` | EarnedLesson(획득 교훈 카드) | localPlayerId, lessonId, earnedAt, count | 런타임·기기 내 저장 | `BC-06` |
+| `ENT-27` | Stage(스테이지) | stageId, scenarioId, incidentId, boardCols·boardRows, tileKinds[](원칙 코드 5~6개, `VO-10`), precursorBlockIds[](`ENT-28`), moveLimit, advanceEvery(N), starThresholds{two, three}(남은 이동 기준), seed, reviewStatus(`VO-08`), contentVersion | 작성자 작성 + 검수 | `BC-04` |
+| `ENT-28` | PrecursorBlock(전조 블록) | blockId, stageId, factKo, evidence{page, quote}(`GL-78`), requiredCode(원칙 코드 또는 속성 코드, `GL-94`), hp(1~2), startRow·startCol, order(표시 순서) | 작성자 작성 + 검수(사실은 보고서에서만, `BR-49`) | `BC-04` |
+| `ENT-29` | StageProgress(스테이지 진행) | localPlayerId, stageId, attempts, bestStars(0~3), clearedAt?, lastResult?(`VO-22`) | 런타임·기기 내 저장 | `BC-06` |
+| `ENT-30` | PlantMap(발전소 지도) | mapId, sites[{siteId(`ENT-01`), units[{unitId(`ENT-02`), nodes[{stageId, position, unlockRule}]}]}], routes[{courseId(`ENT-25`), stageIds[]}], drawingRef(개념도 그림, `BR-57`) | 작성자 작성 + 검수 | `BC-04` |
+| `ENT-31` | FactCard(사실 카드) | blockId, factKo, evidence{page, quote}. `ENT-28`에서 파생되는 표시물이며 따로 저장하지 않는다. 플레이어가 깬 카드는 `ENT-15.brokenBlockIds`로 되짚는다 | 파생 | `BC-05` |
 
 ### 4.2 값 객체(열거형)
 
@@ -444,11 +470,14 @@
 | `VO-14` | GameTier | `CORE`(핵심 A), `SUPPORTING`(보조 B), `ORGANIZATIONAL`(조직·배경 C) — 설계 제안(`3.5`) | [가정] |
 | `VO-15` | ReviewerRole | `AUTHOR_SELF_CHECK`(작성자 `ROL-02`), `CROSS_CHECK_APPROVER`(교차검증자 `ROL-03`), `OWNER_FINAL`(최종 결정자 `ROL-04`) | 결정됨 2026-12-16 |
 | `VO-16` | AudioKind | `SFX`(효과음), `BGM`(배경음악) | 설계 |
-| `VO-17` | AudioCueId | 효과음 `sfx.ui.tap`, `sfx.card.reveal`, `sfx.decision.select`, `sfx.feedback.insight`, `sfx.breakpoint.found`, `sfx.lesson.earned`, `sfx.radar.update` / 배경음악 `bgm.title`, `bgm.briefing`, `bgm.reveal` (초기 목록) | 설계 [기본값 적용, 변경 가능] |
+| `VO-17` | AudioCueId | 효과음 `sfx.ui.tap`, `sfx.card.reveal`, `sfx.decision.select`, `sfx.feedback.insight`, `sfx.breakpoint.found`, `sfx.lesson.earned`, `sfx.radar.update` / 배경음악 `bgm.title`, `bgm.briefing`, `bgm.reveal` (초기 목록). **v0.8 추가 예정(PRD `FR-69`가 정본)**: 퍼즐용 큐(`sfx.tile.swap`, `sfx.tile.clear`, `sfx.tile.special`, `sfx.block.break`, `sfx.fact.card`, `sfx.stage.clear`, `sfx.stage.retry`). `sfx.decision.select`·`sfx.breakpoint.found`는 퍼즐에서 쓰지 않는다(ID는 유지, 재사용 안 함) | 설계 [기본값 적용, 변경 가능] |
 | `VO-12` | PracticeTag | `STAR`, `PEER_CHECK`, `THREE_WAY_COMM`, `PROCEDURE_USE`, `STOP_WHEN_UNSURE`, `REPORT`, `PRE_JOB_BRIEF` (초기 목록) | [가정] 업계 통용 도구, 정의 출처 추가 필요. 원칙·속성 점수에는 반영하지 않음(`BR-38`) |
 | `VO-13` | ExclusionReason | `FATALITY`(사망사고; 이전 이름 `FATALITY_OR_INJURY`는 폐기 — 부상만 있는 사건은 제외하지 않음), `UNDER_INVESTIGATION`, `NO_SOURCE_DOC`(시나리오만 제외), `OTHER` | 설계 |
 | `VO-09` | ReviewGate | `G1_SOURCE`(출처·의미 검수), `G2_SCENARIO`(시나리오·교육 메시지), `G3_RELEASE`(데이터셋 릴리스) | 설계 — 사용자의 기존 H1~H4 게이트 방식을 참고한 제안 [가정] |
-| `VO-18` | SessionStep | `BRIEFING` 브리핑, `TIMELINE` 타임라인, `DECISION` 판단 지점, `BREAKPOINT` 브레이크포인트, `REVEAL` 실제 기록 공개, `RESULT` 결과 | 설계(전이는 4.4절) |
+| `VO-18` | SessionStep | **폐기(대체: `VO-21` StageStep)**. v0.7까지: `BRIEFING`, `TIMELINE`, `DECISION`, `BREAKPOINT`, `REVEAL`, `RESULT` | 설계 |
+| `VO-21` | StageStep | `INTRO` 스테이지 소개, `PLAYING` 퍼즐 플레이, `RESULT` 결과(별·고리가 이어짐 안내), `REVEAL` 실제 기록 공개, `LESSON` 교훈 카드. 전이는 4.4.2절 | 설계 [기본값 적용, 변경 가능] |
+| `VO-22` | StageResult | `CLEARED` 모든 전조 블록을 깸, `CHAIN_COMPLETED` 전조 블록이 사건 발생선에 닿음, `MOVES_EXHAUSTED` 이동을 모두 쓰고 블록이 남음, `ABANDONED` 중단. `CHAIN_COMPLETED`와 `MOVES_EXHAUSTED`는 화면에서 모두 "고리가 이어졌습니다"(`GL-95`)로 안내하고, 두 값은 통계·밸런스 확인용으로만 구분한다 | 설계 |
+| `VO-23` | TileKind | `PRINCIPLE`(원칙 타일, 값은 `VO-10` 코드), `INSPECTION_LINE_ROW`·`INSPECTION_LINE_COLUMN`(점검 라인, 지우는 방향), `WORK_STOP`(작업 중지) | 설계 |
 | `VO-19` | PlayerPerspective | `operator` 운전원, `maintenance` 정비원 (MVP). 방사선관리·공통 관점은 후순위 | [기본값 적용, 변경 가능] PRD `PQ-07` |
 | `VO-20` | ReviewDecision | `APPROVED` 승인, `REJECTED` 반려, `CHANGES_REQUESTED` 수정 요청 | 설계 |
 
@@ -506,11 +535,38 @@ classDiagram
     PrincipleMastery "*" --> "1" SafetyCulturePrinciple
 ~~~
 
-(ReviewRecord는 Incident·Lesson·IncidentPrincipleLink·SoundAsset에도 연결되지만 그림에서는 생략. v0.7에 추가한 `ENT-22`~`ENT-26`의 관계: Scenario 1 → 4..8 TimelineCard [가정: PRD 4.3 기준], Scenario 1 → 1 BreakpointKey, Course 1 → 1..* Scenario, Player 1 → * EarnedLesson → 1 Lesson, TimelineCard * → * GlossaryTerm.)
+(ReviewRecord는 Incident·Lesson·IncidentPrincipleLink·SoundAsset에도 연결되지만 그림에서는 생략. 위 그림의 `DecisionPoint`·`Choice`와 관련 관계선은 v0.8에서 폐기됐다(아래 퍼즐 모델이 대체). `ENT-24`~`ENT-26`의 관계: Course 1 → 1..* Scenario, Player 1 → * EarnedLesson → 1 Lesson.)
+
+**퍼즐 모델(v0.8)**:
+
+~~~mermaid
+classDiagram
+    direction LR
+    class Scenario { scenarioId; reviewStatus }
+    class Stage { stageId; tileKinds; moveLimit; advanceEvery; starThresholds }
+    class PrecursorBlock { blockId; factKo; evidence; requiredCode; hp }
+    class FactCard { blockId; factKo; evidence }
+    class PlantMap { mapId; sites; routes }
+    class StageProgress { bestStars; attempts }
+    class PlaySession { stageId; seed; movesUsed; result; stars }
+    Scenario "1" --> "1" Stage : plays as
+    Stage "1" --> "3..8" PrecursorBlock : contains
+    PrecursorBlock "1" --> "1" FactCard : shows when broken
+    PrecursorBlock "*" --> "1" SafetyCulturePrinciple : requires tile of
+    Stage "*" --> "5..6" SafetyCulturePrinciple : uses as tiles
+    PlantMap "1" --> "*" Stage : places
+    PlantMap "*" --> "*" Unit : drawn from
+    Player "1" --> "*" StageProgress
+    StageProgress "*" --> "1" Stage
+    PlaySession "*" --> "1" Stage
+    PlaySession "*" --> "*" PrecursorBlock : brokeBlocks
+~~~
+
+전조 블록 수 3..8은 [가정, 스테이지당 근거 사실 수와 이동 제한에 맞춰 PRD `4.6`에서 조정].
 
 ### 4.4 상태 전이 규칙
 
-#### 4.4.1 검수 상태(`VO-08`) — 대상: `ENT-08`, `ENT-09`, `ENT-10`(`ENT-22`·`ENT-23` 포함), `ENT-24`, `ENT-25`, `ENT-21`
+#### 4.4.1 검수 상태(`VO-08`) — 대상: `ENT-08`, `ENT-09`, `ENT-10`(`ENT-27`·`ENT-28` 포함; v0.7의 `ENT-22`·`ENT-23`은 폐기), `ENT-24`, `ENT-25`, `ENT-30`, `ENT-21`
 
 ~~~mermaid
 stateDiagram-v2
@@ -540,29 +596,41 @@ stateDiagram-v2
 - `RETIRED`에서 나가는 전이는 `ST-09` 하나뿐이다.
 - 데이터셋 릴리스(`ENT-17`)는 `APPROVED` 항목만 담고 `G3_RELEASE` 기록을 남긴다(`BR-33`).
 
-#### 4.4.2 플레이 세션 단계(`VO-18`) — 대상: `ENT-15`
+#### 4.4.2 플레이 세션 단계(`VO-21`) — 대상: `ENT-15` (v0.8 교체)
+
+v0.7의 `ST-10`~`ST-16`(브리핑·타임라인·판단 지점·브레이크포인트 흐름)은 **폐기**했다. 대체는 `ST-17`~`ST-28`이다.
 
 ~~~mermaid
 stateDiagram-v2
-    [*] --> BRIEFING : ST-10 시작
-    BRIEFING --> TIMELINE : ST-11
-    TIMELINE --> DECISION : ST-12 판단 지점 카드 도달
-    DECISION --> TIMELINE : ST-12 선택 확정 후
-    TIMELINE --> BREAKPOINT : ST-13 마지막 카드 뒤
-    BREAKPOINT --> REVEAL : ST-14 지점·원칙 선택 확정
-    REVEAL --> RESULT : ST-15 완료
-    RESULT --> [*]
+    [*] --> INTRO : ST-17 지도에서 스테이지 선택
+    INTRO --> PLAYING : ST-18 시작
+    PLAYING --> PLAYING : ST-19 이동 처리 · ST-20 고리 진행
+    PLAYING --> RESULT : ST-21 모든 블록 깸 (CLEARED)
+    PLAYING --> RESULT : ST-22 블록이 사건 발생선에 닿음
+    PLAYING --> RESULT : ST-23 이동 소진, 블록 남음
+    RESULT --> REVEAL : ST-24 기록 보기
+    RESULT --> PLAYING : ST-28 다시 도전 (고리가 이어진 경우)
+    REVEAL --> LESSON : ST-25
+    LESSON --> [*] : ST-26 지도로
+    INTRO --> [*] : ST-27 나감
+    PLAYING --> [*] : ST-27 나감(저장)
 ~~~
 
 | ID | 전이 | 조건 | 규칙 |
 |---|---|---|---|
-| `ST-10` | 없음 → `BRIEFING` | 승인된 시나리오 선택 | 세션 생성, contentVersion 기록(`BR-31`). 원인·정지 유형·등급은 아직 보이지 않음 |
-| `ST-11` | `BRIEFING` → `TIMELINE` | 플레이어가 시작 | 타임라인 카드는 순서대로 열리고 이미 본 카드로 돌아갈 수 있다 |
-| `ST-12` | `TIMELINE` ⇄ `DECISION` | 판단 지점 위치에 도달 / 선택 확정 | 선택지 하나를 확정해야 다음 카드로 간다. 확정한 선택은 바꾸지 않는다 [기본값 적용, 변경 가능, `OQ-17`] |
-| `ST-13` | `TIMELINE` → `BREAKPOINT` | 모든 타임라인 카드와 판단 지점을 마침 | 판단 지점을 건너뛰고 브레이크포인트로 갈 수 없다 |
-| `ST-14` | `BREAKPOINT` → `REVEAL` | 타임라인 카드 1장 + 원칙 1개(속성은 선택) 확정 | 이때부터 원인·정지 유형·등급과 실제 경과를 보여준다(`BR-02`, `BR-16`) |
-| `ST-15` | `REVEAL` → `RESULT` | 실제 기록 공개를 마침 | completedAt 기록, 교훈 카드 획득(`ENT-26`, 같은 카드면 count +1), 원칙 숙련도 갱신(`BR-39`) |
-| `ST-16` | 아무 단계 → 중단 | 플레이어가 나감 | 현재 단계·선택을 기기에 저장(`BR-36`). 이어하면 같은 단계에서 다시 시작. `RESULT` 전에 중단한 세션은 미완료로 남고 교훈 카드를 주지 않는다 |
+| `ST-10`~`ST-16` | — | — | **폐기(대체: `ST-17`~`ST-28`)**. 번호는 재사용하지 않는다 |
+| `ST-17` | 없음 → `INTRO` | 지도(`ENT-30`)에서 열린 스테이지를 고름 | 세션 생성, seed·contentVersion 기록(`BR-31`, `BR-52`). 원인·정지 유형·등급은 아직 보이지 않음(`BR-02`) |
+| `ST-18` | `INTRO` → `PLAYING` | 플레이어가 시작 | 시작 보드는 seed와 스테이지 설정으로 결정되고, 이동 가능한 매치가 최소 1개 있다 |
+| `ST-19` | `PLAYING` → `PLAYING` (이동 처리) | 인접한 두 타일을 맞바꿈 | 매치가 생기면 타일 제거·특수 타일 생성·낙하·연쇄를 끝까지 처리하고 이동 1회를 소모한다. 매치가 없으면 되돌리고 소모하지 않는다. 전조 블록 피해와 사실 카드는 `BR-54` |
+| `ST-20` | `PLAYING` → `PLAYING` (고리 진행) | 이동 처리 뒤 소모한 이동 수가 N의 배수 | 남은 전조 블록이 한 행씩 내려간다. 같은 이동에서 `ST-21`이 먼저 성립하면 진행하지 않는다(`BR-54`). 이동 가능한 매치가 없으면 보드를 섞는다(`BR-55`) |
+| `ST-21` | `PLAYING` → `RESULT` | 모든 전조 블록을 깸 | result=`CLEARED`, 별 계산(`BR-53`) |
+| `ST-22` | `PLAYING` → `RESULT` | 전조 블록이 사건 발생선(`GL-87`)에 닿음 | result=`CHAIN_COMPLETED`. 차분한 안내(`BR-51`) |
+| `ST-23` | `PLAYING` → `RESULT` | 이동을 모두 쓰고도 블록이 남음 | result=`MOVES_EXHAUSTED`. `ST-22`와 같은 안내 |
+| `ST-24` | `RESULT` → `REVEAL` | 플레이어가 "실제 기록 보기"를 고름(`CLEARED`는 자동 안내) | 이때부터 원인·정지 유형·등급과 실제 경과를 보여준다(`BR-02`, `BR-16`). 깨지 못한 블록의 사실도 함께 보여준다(`BR-49`) |
+| `ST-25` | `REVEAL` → `LESSON` | 실제 기록 공개를 마침 | completedAt 기록, 교훈 카드 획득(`ENT-26`, 같은 카드면 count +1), 원칙 숙련도 갱신(`BR-58`), 스테이지 진행 갱신(`ENT-29`) |
+| `ST-26` | `LESSON` → 끝 | 교훈 카드를 확인 | 지도로 돌아가 열림 조건을 다시 계산한다(`BR-59`) |
+| `ST-27` | `INTRO`·`PLAYING` → 중단 | 플레이어가 나감 | 현재 보드·이동 기록을 기기에 저장(`BR-36`). 이어하면 같은 상태에서 다시 시작. `RESULT` 전에 중단한 세션은 미완료로 남고 별·교훈 카드를 주지 않는다. 스테이지마다 미완료 세션은 최대 1개 |
+| `ST-28` | `RESULT` → `PLAYING` | 고리가 이어진 뒤 "다시 도전" | 새 세션을 만들고 attempts +1, 같은 시작 보드로 시작한다 [기본값 적용, 변경 가능, `OQ-20`]. 실제 기록은 지도나 아카이브에서 언제든 볼 수 있고(`BR-51`), 교훈 카드는 실제 기록 공개를 마쳐야 얻는다 |
 
 ---
 
@@ -643,9 +711,9 @@ stateDiagram-v2
 | `BR-10` | **비선정성**: 폭발·공포 연출, 과장 수식어, 재난 영화식 연출을 쓰지 않는다. 결과 표현은 출처의 사실 수준을 넘지 않는다. |
 | `BR-11` | **실명 존중**: 실제 발전소·조직을 조롱하거나 비난하는 연출을 하지 않는다. 개인(운전원 등)을 특정하거나 실명을 쓰지 않는다. 초점은 개인 탓이 아니라 태도·시스템·문화다. |
 | `BR-12` | **사망사고 완전 제외(결정됨 2026-12-16; 같은 날 범위 조정 — 부상만 있는 사건은 포함 가능)**: 사망사고(인명 사망) 사건은 게임의 어떤 화면·모드·데이터셋(카드, 시나리오, 도감, 통계, 검색)에도 넣지 않는다. 데이터셋을 만들 때 `ExclusionRecord`(`ENT-19`, 사유 `FATALITY`)로 기록하고 릴리스 JSON에서 뺀다. 제목 키워드(인명, 사망, 부상, 안전사고 등)와 원문 전체 검색("사망", "별표 1.7")으로 후보를 뽑고 원문으로 확정한다. 확정 제외 4건: 2014-01-06 한빛5, 2014-09-27 월성3, 2017-08-31 신고리1, 2007-03-31 영광3(모두 사망 확인). 유지: 2007-05-07 영광2, 2019-03-08 한울6(부상만), 2016-07-25 한울5(부상만 — 사용자 확인(2026-12-16), 보고서 PDF 없음; 결정 2026-12-16. 원문이 없어 시나리오 대상은 아니고 사건 카드·아카이브에만 쓸 수 있다, `BR-37`). 근거 쪽수는 `OQ-14`. |
-| `BR-13` | **가상 요소 표시**: 시나리오 선택지 중 실제 사건에 없던 가상 분기는 isFictional=true로 두고 화면에 "가상 상황"으로 구분한다. 실제 기록 공개(`GL-55`)와 섞지 않는다. |
+| `BR-13` | **가상 요소 표시**: 실제 사건에 없던 가상 분기·가상 요소는 isFictional=true로 두고 화면에 "가상 상황"으로 구분한다. 실제 기록 공개(`GL-55`)와 섞지 않는다. (v0.8: 퍼즐 스테이지에는 가상 분기가 없어 지금은 적용 대상이 없다. 전조 블록·사실 카드는 모두 실제 기록이므로 가상 요소를 넣지 않는다. 가상 요소를 도입하면 이 규칙을 적용한다) |
 | `BR-14` | **원칙·속성 연결 근거**: 사건-원칙·속성 연결(`ENT-08`)은 원문 근거(인용·쪽)와 근거 설명이 있어야 승인된다. 원인이 "기계 결함"이어도 원칙·속성 연결은 가능하지만(예: 이상 징후 보고) 근거가 필수다. |
-| `BR-15` | **정답 강요 금지**: 피드백은 "왜 이 태도가 안전에 도움이 되는가"를 설명하며, 실제 종사자를 깎아내리는 정답/오답 표현을 피한다. |
+| `BR-15` | **정답 강요 금지**: 사실 카드·교훈의 설명은 "왜 이 태도가 안전에 도움이 되는가"를 설명하며, 실제 종사자를 깎아내리는 정답/오답 표현을 피한다. (v0.8: 퍼즐의 맞음·틀림은 타일 규칙의 결과일 뿐 사람의 판단에 대한 평가가 아니다. 이동이 매치를 만들지 못해도 "오답"·"실수" 표현을 쓰지 않는다) |
 | `BR-16` | **등급 표현**: 등급은 OPIS 값 그대로 표시하고, INES 의미 설명은 공식 문구를 인용할 때만 쓴다. 등급을 게임 난이도나 "위험 점수"로 바꾸지 않는다. |
 
 ### 6.3 AI 사용 (도구는 PRD 8장)
@@ -673,8 +741,8 @@ stateDiagram-v2
 | `BR-39` | **조직·배경 속성 처리**: `ORGANIZATIONAL`(C) 속성은 MVP에서 숙련도 점수 대상이 아니며, 원칙 소개·도감·해설에 표시한다. 보고서에 근거가 있을 때만 해설에 연결한다(`3.5`). |
 | `BR-38` | **원칙·속성 체계 고정**: 사건-원칙·속성 연결과 선택지 효과는 `VO-10`/`VO-11` 코드만 쓰고, 원칙·속성 문구는 사용자 제공 한수원 모델 원문과 글자 단위로 일치해야 한다(데이터 테스트). 실천 태그(`VO-12`)는 표시·필터용이며 점수 계산에 쓰지 않는다. |
 | `BR-34` | 비밀값(예: 클라우드 서비스 계정 키, AI 서비스 키)은 저장소에 절대 커밋하지 않는다. (참고: 기존 opis-assets 루트에 키 파일이 있음 — 새 저장소로 복사 금지) |
-| `BR-47` | **코스 순서**: 코스(`ENT-25`)의 첫 시나리오는 처음부터 열려 있고, n번째 시나리오를 완료(`ST-15`)하면 n+1번째가 열린다. 코스 밖에서 고른 시나리오(오늘의 OE, 아카이브)는 잠기지 않는다 [기본값 적용, 변경 가능] |
-| `BR-48` | **브레이크포인트 판정**: 플레이어 선택(카드·원칙·속성)이 검수된 정답 집합(`ENT-23`) 안에 있으면 "일치"로 본다. 정답은 여러 개일 수 있고, 일치하지 않아도 감점·"오답" 표현 없이 해설을 보여준다(`BR-15`). 속성을 고르지 않으면 카드·원칙만으로 판정한다 |
+| `BR-47` | **코스 순서**(v0.8 개정): 코스(`ENT-25`)의 첫 스테이지는 처음부터 열려 있고, n번째 스테이지를 별 1개 이상으로 마치면(`ST-25`) n+1번째가 열린다. 코스는 지도 위 경로로 보인다. 코스 밖에서 고른 스테이지(오늘의 OE, 아카이브)는 잠기지 않는다 [기본값 적용, 변경 가능]. 호기·발전소 단위 열림은 `BR-59` |
+| `BR-48` | **폐기(대체: `BR-54` 전조 블록 깨기 판정)**. v0.7까지: 브레이크포인트 선택을 검수된 정답 집합(`ENT-23`)과 비교해 "일치"로 판정 |
 
 ### 6.5 소리(효과음·배경음악)
 
@@ -686,6 +754,25 @@ stateDiagram-v2
 | `BR-45` | **AI 생성 음원은 사전 생성 전용**(v0.7 이전 제목 "ElevenLabs는 로컬 전처리 전용"): 소리는 작업자 PC에서만 미리 만든다(AI 초안과 같은 원칙, `BR-21`). 게임(클라이언트·서버)은 실행 중에 소리 생성 서비스를 호출하지 않는다. 생성 서비스 키는 작업자 PC에만 두고 게임 서버의 비밀 저장소·플레이어 기기·저장소에 넣지 않는다(`BR-23`, `BR-34`). 구체 서비스와 키 이름은 PRD `AI-10` |
 | `BR-46` | **이용 조건 기록**: 각 소리 자산에는 생성 시점의 제공자·모델·플랜 확인 결과와 이용 조건 메모(licenseNote)를 남긴다. 현재 이용 조건은 비상업 이용과 출처 표기를 요구하므로, 정보 화면과 소리 고지 문서에 생성 서비스 출처를 표기하고 생성 시점 이용 등급을 기록한다(`OQ-16`). 저장소의 소리 파일은 재사용 허락 대상이 아님을 소리 고지 문서에 밝힌다(음원 라이브러리 배포 금지 조항 대응). 구체 표기 문구와 파일은 PRD `AI-13` |
 
+### 6.6 퍼즐 스테이지·발전소 지도 (v0.8 신규)
+
+수치는 모두 **[기본값 적용, 변경 가능]** 이며 PRD 4.6절이 정본 표를 갖는다. 도메인은 규칙의 이유와 불변식만 정한다.
+
+| ID | 규칙 |
+|---|---|
+| `BR-49` | **전조 블록은 근거 사실에서만 만든다**: 전조 블록(`ENT-28`)은 승인된 시나리오의 근거 사실 하나에서 만들며, 사실 문장·쪽·원문 인용을 모두 가진다(`BR-01`, `BR-03`). 보고서에 없는 경과를 블록으로 만들지 않는다. 블록의 위치·체력·필수 코드는 게임 설계 값이라 사실이 아니지만, 사실 카드(`GL-89`)에 보이는 문장은 근거가 있는 것만이다. "전조"는 게임 표현일 뿐 그 사실을 사건의 원인이라고 단정하지 않는다(`OOS-03`). 깨지 못한 블록의 사실도 실제 기록 공개에서 보여준다(`ST-24`) |
+| `BR-50` | **필수 코드는 유효해야 한다**: 전조 블록의 필수 코드(`GL-94`)는 `VO-10`/`VO-11`에 있는 코드이고, 같은 사건의 원칙·속성 연결(`ENT-08`, 근거 있음 `BR-14`) 안에서 골라야 한다. 필수 코드의 원칙은 그 스테이지의 타일 종류(`ENT-27.tileKinds`)에 들어 있어야 한다(깰 수 없는 블록 금지). 조직·배경(C) 속성은 필수 코드로 쓰지 않는다(`BR-39`). 한 스테이지의 타일 종류는 5종, 최대 6종이며, 사건과 연결된 원칙에 핵심(A) 등급 속성의 원칙을 채워 구성한다(`3.5`) |
+| `BR-51` | **고리가 이어져도 차분하게**: "고리가 이어졌습니다"는 정보를 전하는 화면이다. 붉은 화면·경보·흔들림·폭발·긴장 소리를 쓰지 않고(`BR-10`, `BR-42`) "실패"·"게임 오버"라고 쓰지 않는다. 다시 도전에 횟수·시간·대기 제한을 두지 않는다. 실제 기록은 고리가 이어진 뒤에도 언제든 볼 수 있다. 사람을 탓하는 표현을 쓰지 않는다(`BR-11`) |
+| `BR-52` | **시작 보드는 결정된다**: 스테이지의 시작 보드는 seed와 스테이지 설정에서 정해지고, 같은 seed면 같은 시작 보드다. 재도전(`ST-28`)과 자동 테스트가 같은 조건에서 일어나게 하기 위함이다. 시작 보드에는 이미 맞춰진 줄이 없고 이동 가능한 매치가 1개 이상 있다 |
+| `BR-53` | **별과 점수는 안전문화 일치도**: 별(`GL-88`)은 클리어한 스테이지의 남은 이동 횟수로만 정한다(1개 = 클리어, 2·3개 기준은 스테이지 설정). 사건 등급·원인 분류·정지 유형을 별·난이도·점수로 바꾸지 않는다(`BR-16`). 타일을 많이 지운 수나 연쇄 수는 점수로 쓰지 않고 연출로만 쓴다 [기본값 적용, 변경 가능, `OQ-20`] |
+| `BR-54` | **한 번의 이동은 정해진 순서로 처리한다**: ① 인접한 두 타일을 맞바꾼다 → ② 매치가 없으면 되돌리고 이동을 소모하지 않는다 → ③ 제거·특수 타일 생성·낙하를 새 매치가 없을 때까지 반복(연쇄) → ④ 전조 블록 피해: 블록에 상하좌우로 맞닿은 칸에서 **그 블록의 필수 원칙** 타일이 매치로 사라지면 체력 1을 줄이고, 특수 타일의 효과 범위가 블록 칸을 지나가면 필수 원칙과 상관없이 체력 1을 줄인다. 같은 블록은 이동 1회에 체력을 최대 1만 잃는다 → ⑤ 체력이 0이 된 블록은 깨지고 사실 카드가 나온다 → ⑥ 이동 1회를 소모한다 → ⑦ 모든 블록이 깨졌으면 클리어(`ST-21`, 고리 진행은 하지 않는다) → ⑧ 소모한 이동 수가 N의 배수면 고리 진행(`ST-20`) → ⑨ 블록이 사건 발생선에 닿았으면 `ST-22`, 이동을 모두 썼는데 블록이 남았으면 `ST-23`. 블록 칸에는 타일이 없고 블록은 맞바꾸기에 참여하지 않는다 |
+| `BR-55` | **타일의 정체는 원칙 코드, 막힌 보드는 섞는다**: 원칙 타일의 종류는 원칙 코드(`VO-10`)가 정본이고, 색·모양은 식별을 돕는 표시일 뿐이다(색만으로 구분하지 않음). 원칙의 이름·문장은 원문 그대로 쓴다(`BR-38`). 이동 가능한 매치가 하나도 없으면 타일을 섞는다. 섞어도 전조 블록의 위치·체력과 이동 수는 바뀌지 않고, 섞은 뒤에는 맞춰진 줄이 없으며 이동 가능한 매치가 1개 이상 있다 |
+| `BR-56` | **특수 타일**: 같은 종류 4개를 한 줄로 맞추면 점검 라인, L자·T자 또는 5개를 한 줄로 맞추면 작업 중지가 그 자리에 생긴다. 특수 타일은 만든 타일의 원칙 종류를 유지하고(그 종류의 매치로도 사라질 수 있고), 사라질 때 효과가 일어난다. 효과로 사라진 타일도 연쇄 처리에 포함한다. 두 특수 타일의 조합 효과는 PRD 4.6절에서 정한다 |
+| `BR-57` | **지도는 개념도다**: 지도에 쓰는 발전소·호기 이름과 상태는 부록 A(OPIS 확인값)에서만 가져온다(`BR-01`, `BR-09`). 그림은 양식화한 개념도이며 실제 배치·설비와 다르다는 것을 화면에 밝힌다. 실제 사진·위성 지도·특정 설비의 재현을 쓰지 않는다(`OQ-05`). 스테이지는 사건의 호기(복수 호기는 대표 호기, `BR-07`) 지점에 놓는다 |
+| `BR-58` | **숙련도와 교훈 카드**: 원칙 숙련도(`ENT-16`)는 플레이어가 **깬 전조 블록**의 필수 코드로 오른다(핵심 A·보조 B 속성만, `BR-39`). 타일을 지운 횟수나 별 수로는 오르지 않는다. 교훈 카드는 클리어든 고리가 이어졌든 실제 기록 공개를 마치면 얻고, 같은 카드는 count만 늘린다 [기본값 적용, 변경 가능, `OQ-20`] |
+| `BR-59` | **지도 열림**: 스테이지를 별 1개 이상으로 마치면 같은 경로(코스)의 다음 스테이지가 열린다(`BR-47`). 한 호기의 스테이지 별 합계가 기준 이상이면 다음 호기 구역이 열린다 [기본값 적용, 변경 가능, 기준은 PRD 4.6절]. 오늘의 OE·아카이브에서 연 스테이지는 잠기지 않는다(`OQ-21`) |
+| `BR-60` | **스테이지는 깰 수 있어야 한다** [가정]: 스테이지를 릴리스하기 전에, 규칙대로만 두는 단순한 자동 플레이어로 여러 번 시뮬레이션해 이동 제한 안에 클리어되는 비율이 목표 범위 안인지 확인한다(범위·판수는 PRD 4.6절). 범위 밖이면 이동 제한·블록 배치·체력을 조정한다. 작성자 자체점검(`BR-40`)의 항목이다 |
+
 ---
 
 ## 7. 경계 컨텍스트(Bounded Contexts)
@@ -695,9 +782,9 @@ stateDiagram-v2
 | `BC-01` | 사건 아카이브 (Incident Catalog) | OPIS 사건 메타데이터 정규화, 출처 연결, 원문 근거 관리 | `ENT-03`~`ENT-06` | 작업자 PC(사전 처리) |
 | `BC-02` | 원전 레지스트리 (Plant Registry) | 발전소·호기 기본정보, 명칭 별칭 | `ENT-01`, `ENT-02` | 작업자 PC(사전 처리) |
 | `BC-03` | 안전문화 분류 (Safety Culture Taxonomy) | 원칙·속성 목록·정의·인용 출처 | `ENT-07`, `ENT-18` | 사람이 관리하는 정본 원문 |
-| `BC-04` | 교육 콘텐츠 큐레이션 (Content Curation) | 사건-원칙·속성 연결, 교훈, 시나리오·타임라인 카드·브레이크포인트 해설·용어·코스 작성, 검수, 릴리스 | `ENT-08`~`ENT-13`, `ENT-17`, `ENT-19`, `ENT-22`~`ENT-25` | 작업자 PC(AI 초안 선택) |
-| `BC-05` | 게임 플레이 (Gameplay) | 시나리오 진행, 선택 처리, 피드백·실제 기록 공개 | `ENT-15` (+읽기: `ENT-10`~`ENT-12`, `ENT-22`, `ENT-23`) | 플레이어 기기 |
-| `BC-06` | 플레이어 진행 (Player Progress) | 프로필, 원칙 숙련도, 획득 교훈 카드, 설정 저장 | `ENT-14`, `ENT-16`, `ENT-26` | **플레이어 기기 저장만**(`BR-36`) |
+| `BC-04` | 교육 콘텐츠 큐레이션 (Content Curation) | 사건-원칙·속성 연결, 교훈, 시나리오·스테이지·전조 블록·발전소 지도·용어·코스 작성, 검수, 릴리스, 스테이지 균형 점검(`BR-60`) | `ENT-08`~`ENT-10`, `ENT-13`, `ENT-17`, `ENT-19`, `ENT-24`, `ENT-25`, `ENT-27`, `ENT-28`, `ENT-30` (폐기: `ENT-11`·`ENT-12`·`ENT-22`·`ENT-23`) | 작업자 PC(AI 초안 선택) |
+| `BC-05` | 게임 플레이 (Gameplay) | 스테이지 진행(교환·매치·전조 블록·고리 진행), 사실 카드, 실제 기록 공개 | `ENT-15`, `ENT-31` (+읽기: `ENT-10`, `ENT-27`, `ENT-28`, `ENT-30`) | 플레이어 기기 |
+| `BC-06` | 플레이어 진행 (Player Progress) | 프로필, 스테이지 진행(별), 원칙 숙련도, 획득 교훈 카드, 설정 저장 | `ENT-14`, `ENT-16`, `ENT-26`, `ENT-29` | **플레이어 기기 저장만**(`BR-36`) |
 | `BC-07` | AI 보조 (AI Assist, 선택) | AI 초안·표현 보조, 출력 검증, 출력 표시 | — | 작업자 PC(MVP) / 게임 서버(후순위) |
 | `BC-08` | 사운드 (Audio Assets) | 오디오 큐 정의, AI 생성 음원 사전 생성, 청취 검수, 재생 | `ENT-20`, `ENT-21` | 작업자 PC(생성) + 플레이어 기기(재생) |
 
@@ -725,7 +812,7 @@ flowchart LR
 도메인 결정에 영향을 주는 제약만 적는다. 실행 플랫폼(AI Studio Build, Cloud Run 등)에 관한 사실과 저장소 구조는 PRD 10장과 `docs/3-architecture.md`로 옮겼다(v0.7).
 
 - 데이터셋 크기 상한은 측정 후 정한다(`OQ-09`). 수치 요구는 PRD `NFR-04`.
-- 모바일 우선: 사건 카드·타임라인 카드·판단 지점은 한 화면 단위로 쪼갤 수 있게 엔터티를 작게 유지한다(`ENT-11`·`ENT-22` 하나가 화면 1장).
+- 모바일 우선: 보드 한 판(`ENT-27`)이 360px 폭 한 화면 안에서 세로 스크롤 없이 놀 수 있어야 하므로 보드 격자(가로 7 × 세로 8)와 전조 블록 수를 작게 유지한다. 사실 카드(`ENT-31`)는 한 번에 하나씩 보여준다.
 - 오프라인 친화: 승인된 데이터셋을 미리 싣고 진행도는 기기에 저장하므로(`BR-36`) 핵심 플레이는 서버 기능 없이 동작해야 한다.
 
 ---
@@ -765,8 +852,11 @@ flowchart LR
 | `OQ-15` | **[기본값 적용, 변경 가능]** 속성 게임 적용 등급(`3.5`)을 그대로 쓰고, 조직·배경(C) 속성은 MVP 점수에서 뺀다(`BR-39`). (원래 질문) 이 안에 동의하나요? | 
 | `OQ-16` | **[결정 2026-12-16 — 사용자 확인: 개인 교육용 게임, 개인 이메일로 가입, 수익화 없음]** 소리 생성 서비스는 현재 이용 등급(비상업 이용·출처 표기 필요) 조건으로 쓴다. 판매·광고·유료 이용이 없고 출처를 표기하면 공개 교육 게임에 쓸 수 있다고 판단한다. 소속 기관 업무로 바뀌거나 수익화하면 상업 이용이 되는 등급으로 다시 생성한다. 서비스 이름·요금제·크레딧 계산·출처 URL 등 세부 확인 결과는 v0.7에 PRD 8.4절로 옮겼다(`PQ-10`). |
 | `OQ-12` | **[결정됨 2026-12-16]** 기존 opis-assets 자산 중 PDF 텍스트 추출·호기명 정규화 같은 **추출 로직만** 참고·이식하고, 기존 SQLite·JSONL의 AI 생성 요약·QA는 정본으로 쓰지 않는다(`BR-03`). 사전 처리 언어(Python)와 위치는 기술 결정이므로 PRD 10.5절·`docs/3-architecture.md` 5절에서 다룬다. |
-| `OQ-17` | **[기본값 적용, 변경 가능 · v0.7 신규]** 상태 전이 기본값: 폐기 항목은 최종 결정자 결정으로만 같은 ID로 되살린다(`ST-09`); 판단 지점에서 확정한 선택은 바꿀 수 없다(`ST-12`); 코스 밖 시나리오는 잠그지 않는다(`BR-47`). 바꾸려면 알려 주세요. |
+| `OQ-17` | **[기본값 적용, 변경 가능 · v0.7 신규]** 상태 전이 기본값: 폐기 항목은 최종 결정자 결정으로만 같은 ID로 되살린다(`ST-09`); 판단 지점에서 확정한 선택은 바꿀 수 없다(`ST-12`; v0.8에서 `ST-12`가 폐기돼 이 항목은 사라짐); 코스 밖 스테이지는 잠그지 않는다(`BR-47`, 보충 `OQ-21`). 바꾸려면 알려 주세요. |
 | `OQ-18` | **[기본값 적용, 변경 가능 · v0.7 신규]** 표기 통일(3.6절): "실제 경과 공개" 대신 PRD·스타일 가이드·계획에서 이미 쓰던 "실제 기록 공개"를, "특성" 대신 "원칙·속성"을 정본으로 했다. 반대로 하고 싶으면 알려 주세요. |
+| `OQ-19` | **[기본값 적용, 변경 가능 · v0.8 신규]** 플레이어 관점 역할(운전원·정비원, `GL-76`, `VO-19`, 기존 `PQ-07`)은 퍼즐 규칙에 영향이 없다. 스테이지 설명과 코스 분류용 표지로만 남기고, 첫 실행 때 역할을 고르는 단계는 만들지 않는다. 역할별로 다른 스테이지를 보이고 싶으면 알려 주세요. |
+| `OQ-20` | **[기본값 적용, 변경 가능 · v0.8 신규]** ① 고리가 이어진 뒤에도 실제 기록 공개를 마치면 교훈 카드를 준다(`BR-58`). ② 같은 시작 보드로 다시 도전한다(`ST-28`, `BR-52`). ③ 타일·연쇄 수는 점수로 쓰지 않고 별과 깬 전조 수만 보여준다(`BR-53`). 다르게 하고 싶으면(예: 클리어해야만 교훈 카드, 재도전마다 새 보드) 알려 주세요. |
+| `OQ-21` | **[열림 · v0.8 신규]** 오늘의 OE와 사건 아카이브에서 스테이지를 바로 열 수 있게 하면(`BR-47`) 지도의 별 해금이 약해진다. 지도에서 아직 열리지 않은 스테이지는 아카이브에서도 잠글지 정해 주세요. 기본값은 "잠그지 않음"(원문을 보려는 현장 직원의 접근성 우선)이다. |
 
 ---
 

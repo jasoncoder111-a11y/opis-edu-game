@@ -1,6 +1,6 @@
 # opis-edu-game — Claude Code 프로젝트 지침
 
-KINS OPIS의 국내 원전 사건·고장 자료와 국내 원전 기본정보를 바탕으로 **원자력안전문화 증진을 위한 교육용 게임**을 만든다.
+KINS OPIS의 국내 원전 사건·고장 자료와 국내 원전 기본정보를 바탕으로 **원자력안전문화 증진을 위한 교육용 게임**(타일 퍼즐 「고리 끊기」 + 발전소 지도)을 만든다.
 **모바일 우선**, 데스크톱 웹에서도 동작해야 하며, **Google AI Studio Build(앱빌더)** 환경에서 가져와 다듬고 Cloud Run에 배포할 수 있어야 한다.
 
 - 저장소: https://github.com/jasoncoder111-a11y/opis-edu-game (**공개 저장소**)
@@ -43,7 +43,7 @@ opis-edu-game/
 │   ├── app/              # 라우터, 앱 셸, 전역 Provider
 │   ├── features/         # 화면 단위 (home, play, collection, archive, settings …)
 │   ├── components/       # 공용 UI
-│   ├── game/             # 순수 게임 로직(규칙, 점수, 판정) — UI와 분리
+│   ├── game/             # 순수 게임 로직(퍼즐 엔진, 스테이지 상태기계, 숙련도) — UI와 분리
 │   ├── data/             # 정적 JSON 로더
 │   └── lib/              # storage(기기 내 저장), audio(소리 재생)
 ├── server/               # 서버 보조 모듈(보안 헤더, 캐시). Later: Gemini 설명 API

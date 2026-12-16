@@ -3,8 +3,8 @@
 | 항목 | 값 |
 |---|---|
 | 문서 ID | DOC-3 (`docs/3-architecture.md`) |
-| 버전 / 상태 | v0.6 · 홈 화면 설치 결정(7.2절) 추가 · v0.5: 작업 5~9(전처리 기반·스키마, 인벤토리, CP-01~CP-03) 반영(2026-12-16) |
-| 선행 문서 | `docs/1-domain-definition.md` v0.7(이하 "도메인"), `docs/2-prd.md` v0.6(이하 "PRD"), `CLAUDE.md` |
+| 버전 / 상태 | v0.7 · 퍼즐 엔진·스테이지 JSON·렌더링 결정·라우트(2026-12-16) · v0.6: 홈 화면 설치 결정(7.2절) · v0.5: 작업 5~9 반영 |
+| 선행 문서 | `docs/1-domain-definition.md` v0.8(이하 "도메인"), `docs/2-prd.md` v0.8(이하 "PRD"), `CLAUDE.md` |
 | 후속 문서 | `docs/4-style-guide.md`, `docs/5-plan.md` |
 | 독자 | Claude Code(`/develop-feature`), 기획 검토자(사용자), 교차검증 담당(기획 어시스턴트) |
 
@@ -26,6 +26,7 @@
 | A5 | **플레이어 데이터는 기기에만**: 로그인·서버 저장·추적 없음 | `BR-36`, `NFR-06` |
 | A6 | **게임 규칙은 순수 함수**: `src/game/`은 React·브라우저 API에 의존하지 않아 90% 커버리지로 검증 | `NFR-10` |
 | A7 | **스키마가 계약**: `shared/schemas/*.schema.json`(JSON Schema 2020-12)이 Python 생성기와 TS 앱 사이의 유일한 계약 | `NFR-11` |
+| A8 | **퍼즐 엔진은 seed 난수만 쓰는 순수 함수**: `src/game/puzzle/`은 입력(이동) → 새 상태 + **이벤트 목록**을 돌려주고, 화면은 이벤트를 연출로 바꿀 뿐 규칙을 판단하지 않는다. 같은 seed·입력이면 결과가 같다(테스트·이어하기·밸런스 시뮬레이션의 바탕) | `NFR-24`, `BR-52`, `BR-54` |
 
 ---
 
@@ -73,10 +74,13 @@ opis-edu-game/
 ├── src/                          # React 클라이언트
 │   ├── main.tsx · App.tsx · index.css     # index.css = Tailwind v4 @theme 토큰(스타일 가이드 13절)
 │   ├── app/                      # 라우터, 앱 셸(하단 탭·상단 바), 전역 Provider
-│   ├── features/                 # 화면 단위: onboarding, home, play(briefing·timeline·decision·breakpoint·reveal·result),
-│   │                             #   collection, principles, archive, courses, settings, about
-│   ├── components/               # 공용 UI: Card, Sheet, Badge, PrincipleBadge, RadarChart, SourceLink, FictionalBadge …
-│   ├── game/                     # 순수 로직: scenarioMachine, scoring, mastery, dailyPick, breakpointJudge, courseUnlock
+│   ├── features/                 # 화면 단위(v0.7): map(지도·평면도), stage(intro·board·result·record·lesson), onboarding,
+│   │                             #   collection, principles, archive, settings, about  (v0.6의 home·play·courses는 폐기)
+│   ├── components/               # 공용 UI: Card, Sheet, Badge, PrincipleBadge, RadarChart, SourceLink …
+│   │   └── tile/                 # 원칙 타일 SVG 10종(모양·글리프)·특수 타일 표식·전조 블록(스타일 가이드 15.3~15.5절)
+│   ├── game/                     # 순수 로직(UI·브라우저 API 없음)
+│   │   ├── puzzle/               # 퍼즐 엔진: rng · board · match · special · resolve · blocks · shuffle · hint · stars · events (6.3절)
+│   │   └── stageMachine.ts · mastery.ts · dailyPick.ts · mapUnlock.ts   # v0.6의 scenarioMachine·scoring·breakpointJudge·courseUnlock은 폐기
 │   ├── data/                     # 정적 JSON 로더·캐시, 로딩 상태
 │   └── lib/
 │       ├── storage/              # 기기 내 저장(스키마 버전, 마이그레이션, 내보내기·가져오기)
@@ -86,7 +90,8 @@ opis-edu-game/
 │   ├── types/                    # ENT 대응 TS 타입(스키마에서 생성 또는 수기 + 일치 테스트)
 │   └── schemas/                  # JSON Schema 정본 (Python·TS 공용)
 ├── public/
-│   ├── data/                     # CP-09 산출 정적 JSON (커밋)
+│   ├── data/                     # CP-09 산출 정적 JSON (커밋). v0.7: stages/<stageId>.json, map.json 추가(4.2·4.4절)
+│   ├── map/                      # v0.7: 발전소 부지 평면도 SVG 8장 `site-<siteId>.svg`(작업 69, 각 ≤10KB, 커밋)
 │   ├── audio/                    # CP-10 산출: sfx/*.mp3, bgm/*.mp3, manifest.json, NOTICE.md (커밋)
 │   └── fonts/                    # Pretendard·마루 부리·IBM Plex Mono(자체 호스팅, OFL)
 ├── content/                      # 사람이 검수하는 콘텐츠 소스 (커밋)
@@ -103,6 +108,7 @@ opis-edu-game/
 ├── scripts/
 │   ├── __init__.py
 │   ├── check-dist-secrets.ts     # dist/ 키 패턴 검사(Node, `npm run check:dist`, 작업 3)
+│   ├── stage-sim.ts              # v0.7: 스테이지 균형 시뮬레이션(Node, `npm run stage:sim`, 작업 60, CP-11). `src/game/puzzle`을 그대로 가져다 씀
 │   ├── preprocess/               # Python 패키지: CP-01~CP-09 (로컬 전용)
 │   │   ├── requirements.txt · cli.py · paths.py · jsonio.py · schemas.py · opiscsv.py · inventory.py
 │   │   ├── normalize.py · plants.py · principles.py · exclusions.py
@@ -134,7 +140,7 @@ opis-edu-game/
 - 안정 ID(`BR-05`):
   - `incidentId` = `INC-YYYYMMDD-HHMM-<unitId>` (`FM-01`). 같은 값이 겹치면 제목 사전순으로 `-b`, `-c`를 붙인다.
   - `unitId` = 영문 OPIS 이름 소문자·하이픈(예: `hanbit-5`, `shin-kori-1`, `saeul-1`).
-  - `scenarioId` = `SCN-<incidentId에서 INC- 뺀 값>`, `lessonId` = `LSN-<scenarioId 뒷부분>-<n>`, `decisionPointId` = `<scenarioId>-DP<n>`, `choiceId` = `<decisionPointId>-C<n>`, 타임라인 카드 = `<scenarioId>-T<n>`.
+  - `scenarioId` = `SCN-<incidentId에서 INC- 뺀 값>`, `lessonId` = `LSN-<scenarioId 뒷부분>-<n>`, `decisionPointId` = `<scenarioId>-DP<n>`, `choiceId` = `<decisionPointId>-C<n>`, 타임라인 카드 = `<scenarioId>-T<n>`. (위 세 ID와 타임라인 카드 ID는 v0.7에서 폐기: 도메인 `ENT-11`·`ENT-12`·`ENT-22`.) v0.7 추가: `stageId` = `STG-<scenarioId에서 SCN- 뺀 값>`(스테이지:시나리오 = 1:1), `blockId` = `<stageId>-B<n>`.
 - 제외 사건(`ENT-19`)의 ID는 `manifest.json`의 `excludedIncidentIds`에만 나오고 다른 파일에는 나오지 않는다. 단, 사망사고 사건은 제목 등 어떤 정보도 앱에 보이지 않게 ID만 남긴다(`BR-12`).
 
 ### 4.2 파일 목록과 엔터티 대응
@@ -146,10 +152,12 @@ opis-edu-game/
 | `plants.json` | 발전소·호기 | source{label, url, verifiedAt} / `ENT-01` siteId, nameKo, nameEn, aliases[{aliasKo, evidence}] / `ENT-02` unitId, siteId, unitNo, nameKo, nameEn, reactorType(`VO-01`), grossMWe, netMWe, supplier, constructionStart, commercialOperation, shutdownDate(빈 칸·"-"은 null), operatingStatus(`VO-02`), verifiedAt, aliases[{aliasKo, evidence}](옛 호기명). evidence.kind = `OPIS_LIST_ROW`(정본 CSV 행)·`REPORT_PAGE`·`PUBLIC_URL` | 앱 시작 | 10KB |
 | `principles.json` | 한수원 10원칙·40속성 + 게임 등급 | `ENT-07` principleCode(`VO-10`), principleNo, statementKo, labelEn(원문의 영문 원칙명 — 원문에 한국어 원칙명이 없어 nameKo는 두지 않음), attributeCodes[] / `ENT-18` attributeCode(`VO-11`), principleCode, labelKo(대괄호 뺀 속성명), statementKo, gameTier(`VO-14`). source = "사용자 제공 한수원 모델 (2026-12-16), INPO 12-012 기반" | 앱 시작 | 15KB |
 | `scenarios/index.json` | 시나리오 목록(가벼운 정보) | `ENT-10` 일부: scenarioId, incidentId, titleKo, difficulty, role(운전원/정비원), principleCodes[], estMinutes, courseIds[] | 앱 시작 | 10KB |
-| `scenarios/<scenarioId>.json` | 시나리오 본문 | `ENT-10` + 브리핑(`FR-02`), timeline[{cardId, textKo, evidence{page, quote}, glossaryIds[]}], decisionPoints[`ENT-11`{decisionPointId, promptKo, contextFacts[{textKo, evidence}], choices[`ENT-12`{choiceId, textKo, isFictional, attributeEffects[{attributeCode, delta}], practiceTags[](`VO-12`), feedbackKo}]}], breakpoint{validCardIds[], validPrincipleCodes[], validAttributeCodes[], explanationKo, evidence[]}(`FR-05`), reveal{summaryKo[{textKo, evidence}], causeCategory, tripType, grade, sourceRef}(`FR-06`), links[`ENT-08`{principleCode, attributeCode, rationaleKo, evidence}], lessonIds[], reviewSummary{selfCheckedAt, crossCheckedAt} | 플레이 시작 시 | 파일당 50KB |
+| `scenarios/<scenarioId>.json` | 시나리오 본문. **v0.7: `timeline`·`decisionPoints`·`breakpoint`는 폐기하고 스테이지 본문(`stages/`)이 대체한다. 시나리오 파일에는 아래 중 `reveal`·`links`·`lessonIds`·`reviewSummary`만 남기거나, 이 파일 전체를 `stages/`에 합치는 것을 작업 59에서 결정한다(중복 방지, 파일 수·용량 예산)**. v0.6 구조(이력): `ENT-10` + 브리핑(`FR-02`), timeline[{cardId, textKo, evidence{page, quote}, glossaryIds[]}], decisionPoints[`ENT-11`{decisionPointId, promptKo, contextFacts[{textKo, evidence}], choices[`ENT-12`{choiceId, textKo, isFictional, attributeEffects[{attributeCode, delta}], practiceTags[](`VO-12`), feedbackKo}]}], breakpoint{validCardIds[], validPrincipleCodes[], validAttributeCodes[], explanationKo, evidence[]}(`FR-05`), reveal{summaryKo[{textKo, evidence}], causeCategory, tripType, grade, sourceRef}(`FR-06`), links[`ENT-08`{principleCode, attributeCode, rationaleKo, evidence}], lessonIds[], reviewSummary{selfCheckedAt, crossCheckedAt} | 플레이 시작 시 | 파일당 50KB |
 | `lessons.json` | 교훈 카드 전체(도감 실루엣용) | `ENT-09` lessonId, scenarioId, incidentId, principleCodes[], attributeCodes[], titleKo, textKo, evidenceRefs[{page, quote}] | 도감 진입 시 | 60KB gzip |
 | `glossary.json` | 용어 풀이 | id(`TERM-xxx`), termKo, definitionKo, sourceKind(`REPORT_QUOTE`/`GENERAL`), source{scenarioId?, page?, url?} | 앱 시작(지연 가능) | 20KB |
-| `courses.json` | 코스 | id(`CRS-01`…), titleKo, descriptionKo, scenarioIds[](순서), unlockRule(`SEQUENTIAL`) | 앱 시작 | 3KB |
+| `courses.json` | 코스 | id(`CRS-01`…), titleKo, descriptionKo, scenarioIds[](순서), unlockRule(`SEQUENTIAL`; v0.7: "앞 스테이지 별 1개 이상", 지도 경로로 표시) | 앱 시작 | 3KB |
+| `stages/<stageId>.json` (v0.7) | 스테이지 본문(퍼즐 설정 + 전조 블록 + 실제 기록 공개) | `ENT-27` Stage + `ENT-28` PrecursorBlock + 소개·공개 요약. 구조는 4.4절 | 스테이지 소개 진입 시 | 파일당 30KB(`NFR-25`) |
+| `map.json` (v0.7) | 발전소 지도 | `ENT-30` PlantMap: sites[{siteId, drawing, units[{unitId, nodes[{stageId, pos{x,y}, unlockRule}]}]}], routes[{courseId, stageIds[]}], unitUnlock{rule, factor}. 호기 이름·상태는 `plants.json`에서 가져오고 여기에는 ID만 둔다(중복 방지, `BR-01`) | 앱 시작 | 10KB |
 
 초기 로딩 합계 = manifest + plants + principles + scenarios/index + glossary + courses ≈ 65KB(비압축 상한 기준) → `NFR-04`(300KB gzip) 안.
 
@@ -158,6 +166,49 @@ opis-edu-game/
 - 모든 사실 문장(타임라인 카드, contextFacts, reveal.summary, links, lessons)은 `evidence: {page: N, quote: "원문 그대로"}` 필수. 선택지·피드백처럼 사실이 아닌 교육 문장은 evidence 대신 `isFictional` 또는 `kind: pedagogy` 표시.
 - `content/reviews/<scenarioId>.review.yaml`: ReviewRecord(`ENT-13`) 목록 — reviewId, gate(`VO-09`), reviewerRole(`VO-15`), reviewer, decision(`APPROVED`/`REJECTED`/`CHANGES_REQUESTED`), note, reviewedAt, selfCheckReportRef(`AUTHOR_SELF_CHECK`일 때 검증 리포트 경로), contentHash(검수 대상 YAML의 sha256 — 승인 뒤 내용이 바뀌면 승인 무효).
 - `content/exclusions.yaml`: `[{incidentKey: {date, facilityLabel, title}, reason: FATALITY, evidence: {file, pages, quote}, decidedBy, decidedAt, note}]`. 2026-12-16 확정 4건(도메인 `OQ-14`)을 작업 11에서 옮긴다.
+
+### 4.4 스테이지 JSON 개요 (`public/data/stages/<stageId>.json`, v0.7 신규) [기본값 적용, 변경 가능]
+
+스키마 정본은 `shared/schemas/stage.schema.json`(작업 54). 아래는 구조 개요이며 필드 이름은 작업 54에서 확정한다. 소스는 `content/scenarios/<scenarioId>.yaml`의 `stage` 블록(CP-11)이고, 같은 소스·같은 seed면 같은 JSON이 나온다.
+
+~~~json
+{
+  "schemaVersion": 1,
+  "contentVersion": "2026.12.16-1",
+  "stageId": "STG-20140106-1230-hanbit-5",
+  "scenarioId": "SCN-20140106-1230-hanbit-5",
+  "incidentId": "INC-20140106-1230-hanbit-5",
+  "board": { "cols": 7, "rows": 8 },
+  "seed": 20140106,
+  "tileKinds": ["PA", "QA", "CO", "DM", "WP"],
+  "moveLimit": 22,
+  "advanceEvery": 3,
+  "starThresholds": { "two": 3, "three": 7 },
+  "intro": { "briefing": { "unitIds": ["hanbit-5"], "eventDateTime": "…", "plantStateAtEvent": "…", "reactorPowerPct": null, "systemSide": "…" } },
+  "precursors": [
+    {
+      "blockId": "STG-…-B1",
+      "order": 1,
+      "factKo": "보고서가 기술한 경과 사실 한 문장",
+      "evidence": { "page": 3, "quote": "원문 그대로" },
+      "requiredCode": "QA2",
+      "hp": 2,
+      "start": { "row": 1, "col": 3 },
+      "glossaryIds": []
+    }
+  ],
+  "reveal": { "summaryKo": [{ "textKo": "…", "evidence": { "page": 5, "quote": "…" } }], "causeCategory": "…", "tripType": "…", "grade": "…", "sourceRef": { } },
+  "links": [{ "principleCode": "QA", "attributeCode": "QA2", "rationaleKo": "…", "evidence": { "page": 3, "quote": "…" } }],
+  "lessonIds": ["LSN-…-1"],
+  "balance": { "games": 1000, "botClearRate": 0.52, "randomBotClearRate": 0.04, "botVersion": "greedy-1", "simulatedAt": "ISO" },
+  "reviewSummary": { "selfCheckedAt": "ISO", "crossCheckedAt": "ISO" }
+}
+~~~
+
+- **검증 규칙**(스키마 + CP-07/CP-11): `tileKinds` 5~6개이고 모두 `VO-10`; `precursors` 3~8개; `hp` 1~2; `start.row` 1~3, `start.col` 1~7, 위치 중복 없음; 모든 `requiredCode`는 `VO-10`/`VO-11`에 있고 소속 원칙이 `tileKinds`에 있으며 `ORGANIZATIONAL` 속성이 아님(`BR-50`); 모든 전조에 `factKo`·`evidence.page`·`evidence.quote`(`BR-49`); `moveLimit` 20~25; `advanceEvery` 2~4; `starThresholds.two` < `starThresholds.three` < `moveLimit`; `balance`가 목표 범위 안(`BR-60`).
+- **스포일러**: `reveal`의 원인·정지 유형·등급은 같은 파일에 있지만 공개 데이터이며, 앱은 `REVEAL` 단계 전에는 상태·화면에 올리지 않는다(`FR-50`, 상태기계 테스트). 숨기는 것은 스포일러 방지이며 보안이 아니다.
+- **시작 보드**는 파일에 두지 않고 `seed`와 `tileKinds`, 블록 위치에서 엔진이 만든다(`BR-52`). 용량을 줄이고 규칙 변경에 따라 같이 바뀌게 하기 위함이다. 대신 엔진 버전이 바뀌면 같은 seed의 시작 보드가 달라질 수 있으므로 계약 테스트가 "대표 스테이지 시작 보드 해시"를 고정한다(`NFR-24`).
+- `map.json`과 `stages/*.json`의 `stageId`는 서로 대응돼야 한다(계약 테스트).
 
 ---
 
@@ -197,6 +248,14 @@ opis-edu-game/
 - 참고·이식: 호기명 정규화 아이디어(`resolve_plant_group` 등), 보고서 섹션 구분 아이디어(`extract_pdf_sections`). 코드는 새로 작성하고 테스트로 검증한다.
 - 쓰지 않음: `opis_knowledge.db`·JSONL의 AI 생성 요약·QA·훈련 시나리오(`BR-03`, `ASM-04`), GCS 동기화 코드, `opis_config`(버킷 이름 등). 키 파일은 복사 금지(`BR-34`).
 
+### 5.5 스테이지 소스·균형 점검 (CP-11, v0.7 신규)
+
+- **소스**: `content/scenarios/<scenarioId>.yaml`에 `stage:` 블록(타일 종류, 이동 제한, 고리 진행 간격, 별 기준, 전조 목록)을 둔다. 시나리오 YAML은 이 블록 + 실제 기록 공개 + 원칙·속성 연결 + 교훈으로 구성되고, v0.6의 `timeline`·`decisionPoints`·`breakpoint` 키는 쓰지 않는다. 작업 12(시나리오 소스 형식)·13(릴리스)에서 이미 만든 스키마·검증기는 작업 54에서 이 형식을 받도록 확장한다.
+- **5.3절 검증기 확장**(`verify.py`): 규칙 1~3(인용·숫자·고유명사)을 전조 블록의 `factKo`·`evidence`에도 적용한다. 규칙 4(코드 유효성)에 "필수 코드가 `ENT-08` 연결 안에 있음", "소속 원칙이 `tileKinds`에 있음", "`ORGANIZATIONAL` 속성 금지"를 더한다(`BR-50`). 규칙 6의 금지 표현 목록에 게임 표현("실패", "게임 오버", "적", "몬스터", "공격", "폭발")을 더한다(스타일 가이드 14절 A20·A21).
+- **균형 시뮬레이션**: Node 스크립트 `scripts/stage-sim.ts`(`npm run stage:sim -- <stageId>`)가 `src/game/puzzle`을 직접 불러 **규칙 봇**(탐욕: 전조 블록 피해가 큰 이동을 우선, 같으면 지워지는 타일이 많은 이동)과 **무작위 봇**을 각 1,000판 돌려 `scripts/preprocess/.cache/reports/<stageId>.sim.json`에 클리어율을 쓴다. 판마다 채움 난수 seed를 바꾸되 시작 보드는 스테이지 seed로 고정한다. `release.py`는 이 리포트가 없거나 목표 범위(규칙 봇 30~75%, 무작위 봇 10% 미만, PRD 4.6절) 밖이면 스테이지를 릴리스하지 않는다(`BR-60`). 결과는 `stages/*.json`의 `balance`에 기록한다.
+- Python이 TS 시뮬레이션을 호출하지 않는다: 사람이 `npm run stage:sim`을 먼저 돌리고, `data:build`는 리포트 파일만 읽는다(리포트의 `contentHash`가 현재 YAML과 다르면 실패). `build`·`start`·`postinstall`은 어느 쪽도 부르지 않는다(`CLAUDE.md` 2장).
+- 빠른 자체점검용으로 PR마다 도는 일반 테스트(Vitest)는 대표 스테이지 1개를 100판만 돌린다.
+
 ---
 
 ## 6. 상태 관리와 기기 내 저장
@@ -204,8 +263,9 @@ opis-edu-game/
 ### 6.1 상태 계층
 | 계층 | 위치 | 방식 |
 |---|---|---|
-| 정적 콘텐츠 | `src/data/` | `fetch` + 메모리 캐시(모듈 단위 Map). 시나리오 파일은 플레이 시작 시 한 번 받아 끝까지 메모리에 둔다(`NFR-09`) |
-| 플레이 진행(한 판) | `src/game/scenarioMachine.ts` | 순수 상태기계 `reduce(state, event) → state`. 단계: `BRIEFING → TIMELINE → DECISION(n) → BREAKPOINT → REVEAL → RESULT`. React에서는 `useReducer`로 감싼다 |
+| 정적 콘텐츠 | `src/data/` | `fetch` + 메모리 캐시(모듈 단위 Map). 스테이지 파일은 스테이지 소개 진입 시 한 번 받아 끝까지 메모리에 둔다(`NFR-09`) |
+| 스테이지 흐름 | `src/game/stageMachine.ts` | 순수 상태기계 `reduce(state, event) → { state, effects }`. 단계(`VO-21`): `INTRO → PLAYING → RESULT → REVEAL → LESSON`. 퍼즐 안의 이동 처리는 6.3절 엔진에 위임한다. React에서는 `useReducer`로 감싼다 |
+| 퍼즐 한 판 | `src/game/puzzle/` | 6.3절. 상태 = 보드·블록·난수 상태·이동 수·입력 기록. 이동마다 `이벤트 목록`을 돌려준다 |
 | 앱 전역(진행도·설정) | `src/app/ProgressProvider.tsx` | React Context + reducer. 변경 시 `src/lib/storage`로 저장(디바운스 300ms) |
 외부 상태 라이브러리는 쓰지 않는다 [기본값 적용, 변경 가능].
 
@@ -218,19 +278,44 @@ opis-edu-game/
   "player": { "localPlayerId": "uuid", "createdAt": "ISO", "role": "operator|maintenance" },
   "settings": { "fontScale": 1, "reducedMotion": "system|on|off", "highContrast": false,
                 "sound": { "enabled": true, "sfxVolume": 0.6, "bgmVolume": 0.3 }, "onboardingDone": true },
-  "sessions": [ { "sessionId": "uuid", "scenarioId": "SCN-…", "contentVersion": "…", "startedAt": "ISO",
-                  "completedAt": "ISO|null", "choicesMade": [ { "decisionPointId": "…", "choiceId": "…" } ],
-                  "breakpoint": { "cardId": "…", "principleCode": "PA", "attributeCode": "PA2|null", "matched": true },
-                  "sourceLinkOpened": false } ],
+  "sessions": [ { "sessionId": "uuid", "stageId": "STG-…", "scenarioId": "SCN-…", "contentVersion": "…", "startedAt": "ISO",
+                  "completedAt": "ISO|null", "step": "INTRO|PLAYING|RESULT|REVEAL|LESSON", "seed": 20140106,
+                  "inputLog": [ { "from": { "row": 3, "col": 4 }, "to": { "row": 3, "col": 5 } } ],
+                  "movesUsed": 9, "brokenBlockIds": [ "STG-…-B1" ], "result": "CLEARED|CHAIN_COMPLETED|MOVES_EXHAUSTED|ABANDONED|null",
+                  "stars": 0, "sourceLinkOpened": false } ],
+  "stages": { "STG-…": { "attempts": 2, "bestStars": 2, "clearedAt": "ISO|null", "lastResult": "CLEARED" } },
   "lessons": { "LSN-…": { "earnedAt": "ISO", "count": 1 } },
   "mastery": { "PA": { "attributeScores": { "PA1": 3 }, "score": 3, "updatedAt": "ISO" } },
   "pilot": { "visitDays": [ "2026-12-16" ] }
 }
 ~~~
-- 대응 엔터티: player=`ENT-14`, sessions=`ENT-15`, mastery=`ENT-16`. contentVersion 저장(`BR-31`).
+- 대응 엔터티: player=`ENT-14`, sessions=`ENT-15`, stages=`ENT-29`, mastery=`ENT-16`. contentVersion 저장(`BR-31`). v0.7: `settings`에 `haptics`(기본 false)·`hints`(기본 false, Next) 추가, `player.role`은 표지 용도라 선택 사항(도메인 `OQ-19`). 저장 기능(작업 22)이 아직 구현 전이라 `schemaVersion`은 1을 유지한다.
+- **이어하기**: `sessions[].inputLog`(이동 목록)와 `seed`만 저장하고, 다시 열 때 엔진이 시작 보드부터 이동을 **재생**해 같은 상태를 만든다(`NFR-24`). 보드 전체 스냅샷은 저장하지 않는다(용량·형식 변경 내성). 스테이지당 미완료 세션 1개(`FR-64`). 엔진 규칙 버전(`engineVersion`)을 세션에 함께 저장하고, 다르면 이어하기 대신 "규칙이 바뀌어 처음부터 시작해요" 안내 후 새로 시작한다.
 - 마이그레이션: `migrations[n]: (v_n) → v_n+1` 순수 함수 배열. 읽은 값이 스키마 검증에 실패하면 원본을 `opis-edu-game:corrupt-<시각>` 키로 보관하고 새로 시작하며 사용자에게 알린다.
 - 내보내기·가져오기(`FR-31`): 위 JSON 그대로 `opis-edu-game-progress-YYYYMMDD.json` 파일로 저장. 가져오기는 스키마 검증 → 마이그레이션 → 덮어쓰기 확인 대화상자. 파일럿 지표(KPI-01·03·04)는 이 파일을 `scripts/pilot/aggregate.py`로 집계한다. 개인 식별 정보는 없다(무작위 ID만, `NFR-06`).
-- 숙련도 계산(`src/game/mastery.ts`): 속성 점수 = 선택지 attributeEffects 합(속성당 0~10으로 자름), 원칙 점수 = 소속 `CORE`·`SUPPORTING` 속성 점수 합을 0~100으로 정규화. `ORGANIZATIONAL` 속성은 점수 없이 "알아봄" 표시(`BR-39`, `FR-18`). 같은 교훈 카드 재획득은 count만 증가(`FR-07`).
+- 숙련도 계산(`src/game/mastery.ts`, v0.7 교체): 속성 점수 += 깬 전조 블록의 `requiredCode`가 속성 코드일 때 `CORE` 2점·`SUPPORTING` 1점(속성당 0~10으로 자름), 원칙 코드로 지정된 블록은 그 원칙 점수에 1점. 원칙 점수 = 소속 속성 점수 합 + 원칙 직접 점수를 0~100으로 정규화(`BR-58`). 같은 블록은 같은 스테이지의 같은 세션에서 한 번만 센다. `ORGANIZATIONAL` 속성은 점수 없이 "알아봄" 표시(`BR-39`, `FR-18`). 같은 교훈 카드 재획득은 count만 증가(`FR-60`).
+
+### 6.3 퍼즐 엔진 (`src/game/puzzle/`, v0.7 신규) [기본값 적용, 변경 가능]
+
+도메인 규칙 `BR-52`~`BR-56`을 코드로 옮긴다. 엔진은 React·DOM·`Date`·`Math.random`을 쓰지 않는다(테스트로 소스 검사, `NFR-24`). 같은 `engineVersion`·seed·입력 → 같은 결과.
+
+| 파일 | 책임 |
+|---|---|
+| `rng.ts` | seed 난수(mulberry32 같은 32비트 상태 난수). 상태를 값으로 들고 다녀 저장·재생이 쉽다. 채움·섞기·시작 보드 생성이 모두 이 난수만 쓴다 |
+| `types.ts` | `Tile {id, kind, special?}`, `Block {id, requiredCode, hp, row, col}`, `PuzzleState {cols, rows, cells, blocks, rng, movesUsed, moveLimit, advanceEvery, brokenBlockIds, result}`, `Move {from, to}`, `PuzzleEvent` |
+| `board.ts` | 시작 보드 생성(맞춰진 줄 없음, 이동 가능한 매치 1개 이상, `BR-52`), 칸 조회, 타일 id 부여(애니메이션 키) |
+| `match.ts` | 가로·세로 3개 이상 매치 찾기, L·T·5줄 모양 분류(`BR-56`), 이동 가능한 매치 존재 검사 |
+| `special.ts` | 특수 타일 생성 규칙, 작동 범위(행·열·3×3), 두 특수 타일 조합 |
+| `blocks.ts` | 블록 피해(필수 원칙 인접 매치, 특수 효과 범위, 이동당 최대 1, `BR-54`), 깨짐, 고리 진행(한 행 아래로, 아래 칸 타일을 위로) |
+| `shuffle.ts` | 섞기(`BR-55`): 블록·이동 수 불변, 맞춰진 줄 없음, 이동 가능한 매치 보장 |
+| `resolve.ts` | `applyMove(state, move) → { state, events }` — `BR-54` 순서 ①~⑨ 그대로 |
+| `hint.ts` | 가능한 이동 하나 찾기(`FR-66`, Next). 규칙 봇의 이동 선택에도 재사용 |
+| `stars.ts` | 별 계산(`BR-53`) |
+
+- **이벤트**(`PuzzleEvent`): `SWAP`, `SWAP_REJECTED`, `CLEAR {cells, kind, matchShape}`, `SPECIAL_CREATED {cell, special}`, `SPECIAL_FIRED {cell, area}`, `FALL {moves[]}`, `REFILL {tiles[]}`, `BLOCK_HIT {blockId, hp}`, `BLOCK_BROKEN {blockId}`(사실 카드 신호), `CHAIN_ADVANCE {moves[]}`, `RESHUFFLE`, `STAGE_CLEARED {stars}`, `STAGE_FAILED {result}`. 화면은 이 목록을 순서대로 연출하고(스타일 가이드 15.6절), 오디오 큐도 같은 목록에서 정한다(`FR-69`, `cueMap`). 연출을 건너뛰거나 움직임 줄이기일 때는 이벤트를 모두 적용한 최종 `state`만 쓰면 된다.
+- **연쇄 안전장치**: 한 이동의 연쇄는 최대 30단계에서 멈춘다(무한 루프 방지, 테스트로 보장). 채움은 seed 난수이므로 연쇄가 길게 나오는 것도 재현된다.
+- **테스트**: 모양별 매치 표본(3/4/5/L/T), 특수 타일 조합, 블록 피해 규칙(인접·특수·이동당 1), 고리 진행 순서(깨자마자 클리어면 진행 없음), 섞기 불변식, seed 재현성(같은 입력 두 번), 속성 기반 무작위 이동 1만 회에서 불변식(맞춰진 줄 없음·타일 수 보존·블록 수 감소 없음) 확인. 커버리지 90%(`NFR-10`).
+- **성능**: 한 이동의 엔진 계산 ≤ 8ms(7×8 보드, 중급 안드로이드 기준 [가정], `NFR-21`). 보드는 1차원 배열 + 정수 종류 코드로 두어 할당을 줄인다.
 
 ---
 
@@ -240,15 +325,19 @@ opis-edu-game/
 | 경로 | 화면 | 요구사항 |
 |---|---|---|
 | `/welcome` | 첫 실행 안내(3장 + 소리 설정) | `SCR-01`, `FR-35`, `FR-42` |
-| `/` | 홈 | `SCR-02`, `FR-01` |
-| `/play/:scenarioId` | 플레이(단계는 상태기계가 관리, URL 쿼리 `?step=`는 표시용) | `SCR-03`~`SCR-08`, `FR-02`~`FR-07`, `FR-43` |
+| `/` | `/map`으로 이동(`replace`) — 홈 화면 설치의 `start_url`은 `/`로 유지(`FR-44`) | `SCR-12` |
+| `/map` | 발전소 지도 홈: 발전소 목차 + 오늘의 OE + 이어하기 | `SCR-12`, `FR-61`, `FR-63`, `FR-64` |
+| `/map/:siteId` | 발전소 부지 평면도(호기 구역·스테이지 지점·코스 경로, `?course=CRS-01`은 경로 강조) | `SCR-12`, `FR-61`, `FR-62` |
+| `/stage/:stageId` | 스테이지 소개 → 퍼즐 → 결과 → 실제 기록 → 교훈 카드. 단계는 상태기계(`VO-21`)가 관리하고 URL 쿼리 `?step=`은 표시용·새로고침 복원용. 아카이브 사건 상세에서 들어올 수 있다 | `SCR-13`~`SCR-17`, `SCR-07`, `FR-50`~`FR-60`, `FR-65`, `FR-43` |
+| ~~`/play/:scenarioId`~~ (폐기) | v0.6: 플레이. v0.7에서 `/stage/:stageId`로 이동(`replace`)하는 호환 경로만 둔다(옛 링크 대비) | |
 | `/collection`, `/collection/:principleCode` | 도감 | `SCR-09`, `FR-17`, `FR-18` |
 | `/principles`, `/principles/:code` | 원칙·속성 소개 | `FR-22` |
 | `/archive`, `/archive/:incidentId` | 아카이브 | `SCR-10`, `FR-19` |
-| `/courses/:courseId` | 코스 | `FR-20` |
+| ~~`/courses/:courseId`~~ (폐기) | v0.6: 코스 화면. 코스는 지도 위 경로가 되었으므로 `/map/:siteId?course=`로 이동(`replace`)하는 호환 경로만 둔다 | `FR-62`(대체) |
 | `/settings`, `/about` | 설정·정보 | `SCR-11`, `FR-30`~`FR-34`, `FR-42` |
-- 첫 실행이면 `/welcome`으로 보낸다. 하단 탭: 홈·도감·아카이브·설정. 플레이 중에는 탭 숨김.
-- 라우트별 코드 분할(`React.lazy`): 아카이브·도감·레이더 차트는 지연 로딩(`NFR-03`).
+- 첫 실행이면 `/welcome`으로 보낸다. 하단 탭: 지도·도감·아카이브·설정. 스테이지 화면에서는 탭 숨김.
+- 라우트별 코드 분할(`React.lazy`): `/stage/:stageId`(퍼즐 엔진·보드·타일 SVG 포함, ≤120KB gzip, `NFR-25`)·아카이브·도감·레이더 차트는 지연 로딩(`NFR-03`). 지도는 첫 화면이므로 지연 로딩하지 않고 평면도 SVG만 발전소를 고를 때 받는다.
+
 
 ### 7.2 PWA/오프라인 결정 [기본값 적용, 변경 가능]
 - **MVP에서 웹 앱 매니페스트는 쓰고(`FR-44` 홈 화면 설치, 사용자 결정 2026-12-16), 서비스 워커는 쓰지 않는다.** 이유: AI Studio 미리보기(iframe)와 캐시 충돌 위험, 콘텐츠 갱신 시 오래된 캐시 문제, MVP 요구(`NFR-09`)는 "진행 중 시나리오를 끝까지"뿐이다.
@@ -258,6 +347,19 @@ opis-edu-game/
 - **설치 환경**: 배포된 Cloud Run URL(HTTPS)에서만 설치를 보장한다. AI Studio 미리보기(iframe)는 보장하지 않는다.
 - `NFR-09` 충족 방식: 플레이 시작 시 시나리오 JSON 전체를 받아 메모리에 두고, 진행은 네트워크 없이 처리, 저장은 localStorage. 소리 로딩 실패는 무시(`NFR-16`).
 - 전체 오프라인 플레이(`FR-24`)는 Next. 그때 `public/data`와 `public/audio`를 contentVersion 단위로 사전 캐시한다.
+
+### 7.3 퍼즐 렌더링 방식 (v0.7 신규) [기본값 적용, 변경 가능: DOM/CSS grid + transform으로 시작, 필요하면 Canvas 교체]
+
+| 후보 | 장점 | 단점 |
+|---|---|---|
+| **DOM + CSS grid(칸 배치) + `transform` 애니메이션 (선택)** | 접근성(`role="grid"`, 포커스, 스크린리더)이 기본 제공, 한글 글자·SVG 글리프가 선명, Tailwind 토큰·`prefers-reduced-motion`·고대비 모드와 바로 연동, 추가 의존성 0(`NFR-25`, AI Studio 단일 패키지 가볍게 유지), 디버깅·E2E 쉬움 | 노드 수가 많으면 느려질 수 있음 |
+| Canvas 2D | 노드 수와 무관하게 일정한 비용, 파티클에 유리 | 접근성 계층(숨은 DOM)·글자·포커스를 직접 구현, 반응형·고대비·확대 대응 비용, 테스트 어려움 |
+| WebGL/PixiJS 등 | 연출 확장성 | 번들 +100KB 이상(gzip), 접근성·글자 문제 동일, 이 프로젝트의 "차분한 종이 연출"에는 과함 |
+
+- **선택 이유**: 이 게임은 최대 타일 56개 + 블록 8개(`NFR-20`)이고, 연출은 이동·투명도·크기 변화뿐(스타일 가이드 15.6절)이라 DOM으로 충분하다. 접근성(WCAG 2.2 AA, `FR-67`)이 필수 요구라 DOM이 가장 싸다. 파티클·번쩍임을 쓰지 않는 디자인(톤 원칙 T2, 스타일 가이드 15.1절 G3·G5)이 Canvas의 장점을 쓸 곳을 없앤다.
+- **구현 규칙**: 타일은 `position: absolute`, 칸 위치는 `transform: translate3d(x, y, 0)`로만 바꾼다(레이아웃 유발 속성 `top/left/width/height` 변경 금지). 이동·낙하·소거는 엔진 이벤트(6.3절)를 받아 Web Animations API(`element.animate`) 또는 `motion` 라이브러리로 실행한다. React는 이동 한 번(이벤트 묶음)이 끝날 때 한 번만 상태를 반영한다(프레임마다 렌더 금지). `will-change: transform`은 처리 중인 타일에만 걸고 끝나면 제거한다. 타일에 그림자·`filter`·`backdrop-filter`를 쓰지 않는다(합성 비용, 스타일 가이드 13절 금지와 일치).
+- **교체 기준**: 작업 66의 실기기 측정에서 `NFR-20`(프레임 시간 95퍼센타일 ≤ 16.7ms)을 못 맞추고 원인이 노드 수·합성이면 Canvas 2D 렌더러로 바꾼다. 엔진이 이벤트만 내보내므로 렌더러만 교체하면 되고, 접근성용 숨은 DOM 격자는 유지한다.
+- **입력**: Pointer Events 하나로 터치·마우스·펜을 처리한다(끌기·탭). 키보드는 보드 격자에 `roving tabindex`로 커서 하나만 탭 정지점으로 둔다. 상세 규칙은 스타일 가이드 15.9절.
 
 ---
 
@@ -420,6 +522,9 @@ opis-edu-game/
 | 소리 재생 | Web Audio 자체 래퍼 | [기본값 적용, 변경 가능] |
 | 소리 기본값 | 전체 켬, 효과음 60%, 배경음악 30%, 첫 동작 전 무음 | [기본값 적용, 변경 가능] |
 | `data-src/` 위치 | 정본 CSV만 앱 저장소. PDF·HWP는 별도 저장소 `opis-edu-data`, 로컬 링크, 개발 완료 후 원복(12.4절) | [결정 2026-12-16] PRD `PQ-11` |
+| 퍼즐 렌더링 | DOM/CSS grid + transform(WAAPI), 교체 기준 `NFR-20` 미달 시 Canvas 2D(7.3절) | [기본값 적용, 변경 가능] 설계 방향(2026-12-16) |
+| 퍼즐 엔진 | `src/game/puzzle/` 순수 함수 + seed 난수 + 이벤트 목록, 이어하기는 입력 재생(6.2·6.3절) | [기본값 적용, 변경 가능] |
+| 균형 시뮬레이션 | Node `scripts/stage-sim.ts`(`npm run stage:sim`), Python 릴리스는 리포트만 읽음(5.5절) | [기본값 적용, 변경 가능] |
 | 2016-07-25 한울5 | 부상만 있는 사건으로 유지(제외 안 함). 원문 없음 → 시나리오 불가, 카드·아카이브만(`BR-37`) | [결정] 사용자 확인(2026-12-16), 보고서 PDF 없음, `OQ-14` |
 
 ---
@@ -428,11 +533,15 @@ opis-edu-game/
 
 | 요구사항 | 주 모듈 |
 |---|---|
-| `FR-01` 홈·오늘의 OE | `src/features/home`, `src/game/dailyPick.ts` |
-| `FR-02`~`FR-07`, `FR-09` 플레이 루프·이어하기 | `src/features/play/*`, `src/game/scenarioMachine.ts`, `scoring.ts`, `breakpointJudge.ts`, `mastery.ts` |
+| `FR-61`~`FR-63` 지도·코스 경로·오늘의 OE (v0.7) | `src/features/map`, `src/game/dailyPick.ts`, `src/game/mapUnlock.ts`, `public/map/*.svg` |
+| `FR-50`, `FR-58`~`FR-60`, `FR-64`, `FR-65` 스테이지 흐름·결과·기록·교훈·이어하기 | `src/features/stage/*`, `src/game/stageMachine.ts`, `src/game/mastery.ts`, `src/lib/storage` |
+| `FR-51`~`FR-57`, `FR-66` 퍼즐 규칙 | `src/game/puzzle/*`, `src/features/stage/board`, `src/components/tile` |
+| `FR-67`, `FR-68` 접근 가능한 조작·규칙 안내 | `src/features/stage/board`(키보드·`aria-live`), `src/features/onboarding` |
+| `FR-69` 퍼즐 효과음 | `src/lib/audio`, `src/features/stage/cueMap.ts`, `content/audio/cues.yaml` |
+| `CP-11` 스테이지 소스·균형 | `scripts/preprocess/verify.py`(확장), `scripts/stage-sim.ts`, `shared/schemas/stage.schema.json` |
+| `FR-01`~`FR-09`, `FR-20`, `FR-40` (폐기) | 위 행으로 대체 — `src/features/home`·`play`·`courses`, `scenarioMachine`, `scoring`, `breakpointJudge`, `courseUnlock`은 만들지 않는다 |
 | `FR-17`·`FR-18` 도감·레이더 | `src/features/collection`, `src/components/RadarChart` |
 | `FR-19` 아카이브 | `src/features/archive` |
-| `FR-20` 코스 | `src/features/courses`, `src/game/courseUnlock.ts` |
 | `FR-21` 용어 | `src/components/GlossaryTerm` |
 | `FR-22` 원칙·속성 소개 | `src/features/principles` |
 | `FR-30`·`FR-31` 저장·내보내기 | `src/lib/storage` |
@@ -455,4 +564,5 @@ opis-edu-game/
 | v0.6 | 2026-12-16 | 7.2절 홈 화면 설치(`FR-44`): 매니페스트 도입, 서비스 워커 보류 결정(근거 미검증 표시), 8절 매니페스트 캐시 | 사용자 요청 — 폰 홈 화면 설치 |
 | v0.4 | 2026-12-16 | 작업 1 Import 결과(12.3절, Force push 전), `frame-ancestors` 지정 안 함 결정(11절). 작업 2 테스트 도구 구성(10절), 작업 3 서버 모듈 구성·`index.html` no-cache·`dist/` 키 검사 방식(8·10절), 3절 `server/`·`scripts/check-dist-secrets.ts`·`tests/fixtures/` 반영 |
 | v0.3 | 2026-12-16 | AI Studio 플랫폼 조사 반영: 2절 출처 URL 수정·Force push [가정] 표시, 3절 파일 수 예산, 8절 `PORT`·빌드 스크립트 Python 금지·`metadata.json`, 12.2절 Import 전 관문·바이너리 비교, 12.4절 신설, 13절 `data-src/` 위치 재검토. 교차검토 반영: 선행 문서 버전(도메인 v0.7, PRD v0.6), 14장에 `FR-09`, 글꼴 3종, 소리 이용 조건 근거에 PRD `AI-13` 추가: `data-src/` 위치 결정(PRD `PQ-11`) — 3절·12.2절·12.4절·13절. |
+| v0.7 | 2026-12-16 | **퍼즐 전환(도메인 v0.8·PRD v0.8 동기화)**: A8 원칙(엔진 순수성), 3절 트리(`src/game/puzzle`, `components/tile`, `public/map`, `scripts/stage-sim.ts`, `features` 갱신), 4.1 ID(`stageId`·`blockId`), 4.2절 `stages/<stageId>.json`·`map.json`, **4.4절 스테이지 JSON 개요·검증 규칙**, 5.5절 CP-11(검증 확장·균형 시뮬레이션), 6.1·6.2절(상태 계층, 저장 스키마 `stages`·`inputLog`·이어하기 재생, 숙련도 계산), **6.3절 퍼즐 엔진**, 7.1절 라우트(`/map`, `/map/:siteId`, `/stage/:stageId`, 옛 경로 이동), **7.3절 렌더링 선택(DOM/CSS grid 먼저)**, 13·14절. 안전문화·승인 흐름·소리·저장 원칙·서버·보안은 그대로 | 사용자 결정 — 게임 방식을 퍼즐+발전소 지도로 전환 |
 | v0.5 | 2026-12-16 | 작업 5~9 구현 반영. **스키마**: `shared/schemas/*.schema.json`은 JSON Schema draft-07(ajv 기본·Python `jsonschema` 공통), 공유 정의는 파일마다 `definitions`에 복제(교차 파일 `$ref` 없음). ajv는 `strict` 모드에서 `strictRequired`만 끔(plants 근거 kind별 if/then 필수 필드 때문). 표본은 `tests/fixtures/schema-samples.json` 하나를 pytest·Vitest가 함께 씀. TS 타입 일치는 `shared/types/fieldSpecs.ts`의 `FieldSpec<T>`(tsc가 타입 키를 강제) + `tests/contract/types.test.ts`(스키마 properties·required와 비교). `tests/contract/publicData.test.ts`는 아직 만들 작업이 남은 파일을 작업 번호와 함께 "없음"으로 보고한다. **4.2절 차이**(필드 추가·이름 확정): principles의 원칙은 `nameKo` 대신 `labelEn`(도메인 `ENT-07` 표기, 원문에 한국어 원칙명 없음)과 `attributeCodes[]`; incidents에 `sourceDocumentFormat`, status 값 `CONFIRMED`/`UNDER_INVESTIGATION`, 출력 수치 null 허용; plants에 `source`, 호기 `aliases[]`(옛 호기명), 선택 필드를 null로 표기; scenario의 `difficulty`는 정수 1~3, `briefing`은 호기·일시·당시 상태·원자로 출력·계통만(원인·정지 유형·등급 없음, `FR-02`) [기본값 적용, 변경 가능]. **사건 목록 위치**: 사망사고 제외(작업 11)·릴리스(작업 13) 전에는 `public/data/incidents.json`을 만들지 않고 `.cache/incidents.draft.json`에만 쓴다(`BR-12`). **인벤토리**: 파일 396개 모두 매칭, 이름 줄인 2개는 `data-src/README.md` 표로, 1개는 CSV 제목의 `'C'` 기호가 파일 이름에서 빠져 `QUOTE_STRIPPED` 규칙으로 맞춤(검토 권장), 같은 파일을 두 사건이 쓰는 경우 3건. `SHA256SUMS`에는 CSV도 포함. **별칭 근거**: 정본 CSV 행(시설=현재 호기, 제목=옛 명칭)을 `OPIS_LIST_ROW` 근거로 쓰고 빌드가 CSV로 다시 확인(`BR-08`, 명칭 변경 공식 공고 URL은 미첨부 — `OQ-07`). **크기**: `plants.json` 22.5KB(gzip 2.7KB)로 4.2절 예산 10KB를 넘음(비압축 기준이면 초과) — 작업 47에서 예산 기준(gzip 여부) 확인 필요. 3절 트리에 `paths.py`·`schemas.py`·`opiscsv.py`·`inventory.py`, `SHA256SUMS`·`INVENTORY.md` 추가 |
